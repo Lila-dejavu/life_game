@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" id="favicon">
+<title>人生棋盤 · 預覽 / Le plateau de la vie · Aperçu</title>
+<style>
+:root{--sig:#c0392b;--ink:#33241a;--line:#7a4a21;--purple:#5b3a6e;--cream:#fff8e7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#4e8f35;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+#app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#8fd45e,#6db544);overflow:hidden;box-shadow:0 0 0 4px #3c6e27}
+img{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.hidden{display:none!important}
+header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:3px solid #3f284e;background:rgba(91,58,110,.92);color:var(--cream)}
+#gameTitle{font-size:18px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+#langBtn{border:2px solid var(--sig);color:var(--sig);background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;flex:0 0 auto}
+main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:9px 10px;overflow:hidden}
+main.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column}
+.screen.on{display:flex}
+h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
+.small{font-size:12px;color:#8a7358;line-height:1.5}
+.panel{background:rgba(255,250,235,.94);border:3px solid rgba(90,55,25,.55);border-radius:8px;padding:9px}
+/* home: MaoMao's single hero illustration (all 16 characters celebrating in a
+   French town square), text-only stage select below. The frame keeps the
+   picture's exact 8/5 ratio and the image is contain-fit, so nobody is ever
+   cropped or stretched; on short screens the frame narrows instead, which
+   keeps every stage button on one screen. Auto margins centre the group
+   vertically and collapse to 0 when space is tight. */
+#groupPhoto{flex:0 0 auto;width:min(100%,calc((100dvh - 372px)*1.6));aspect-ratio:8/5;margin:auto auto 4px;border:3.5px solid rgba(60,40,20,.85);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(40,25,10,.4);background:#bfe3f2}
+#homeHero{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+#homePick{margin:6px 0 8px}
+#stageGrid{margin-bottom:auto}
+#stageGrid{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,62px);gap:9px}
+.stageCard{border:3px solid var(--line);background:rgba(255,250,235,.94);border-radius:8px;box-shadow:0 3px 0 rgba(60,40,20,.35);padding:5px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.stageCard:active{border-color:var(--sig)}
+.stageCard .sName{font-size:19px;font-weight:700;line-height:1.25}
+.stageCard .sSub{font-size:11.5px;color:#8a7358;line-height:1.35}
+.stageCard .sState{font-weight:700;color:var(--sig)}
+.stageCard.locked{opacity:.55;cursor:default;background:rgba(238,238,230,.9)}
+.stageCard.locked .sState{color:#8a7358}
+/* character select */
+#selHead,#genderHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#selHead h2,#genderHead h2{margin:0}
+/* gender select: two big cards */
+#genderGrid{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:10px;margin:9px 0 2px}
+.genderCard{border:3px solid var(--line);border-radius:10px;box-shadow:0 3px 0 rgba(60,40,20,.35);padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:14px;min-height:0;text-align:left}
+.genderCard.boy{background:rgba(238,244,251,.95)}
+.genderCard.girl{background:rgba(253,240,236,.95)}
+.genderCard:active{border-color:var(--sig)}
+.genderCard img{flex:0 0 40%;min-width:0;height:100%;min-height:0}
+.genderCard .gText{flex:0 1 auto;min-width:0}
+.genderCard .gName{font-size:30px;font-weight:700;line-height:1.25}
+.genderCard .gSub{font-size:13px;color:#8a7358;line-height:1.4;margin-top:3px}
+.chip{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.chip.sig{border-color:var(--sig);color:var(--sig)}
+#charGrid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.charCell{border:2.5px solid rgba(122,74,33,.65);background:rgba(255,250,235,.92);border-radius:7px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;min-height:0}
+.charCell img{flex:1 1 auto;min-height:0;width:100%}
+.charCell .cName{font-size:13px;font-weight:700;line-height:1.35}
+.charCell.sel{border-color:var(--sig);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sig);background:#fdf0ec}
+#previewPanel{flex:0 0 auto;display:flex;flex-direction:column;gap:4px}
+#previewTop{display:flex;gap:12px;align-items:stretch;height:178px}
+.charStage{position:relative;background:radial-gradient(ellipse 72% 15% at 50% 93%,rgba(90,55,25,.28),rgba(90,55,25,0) 70%),linear-gradient(#fffdf4,#f7e8bd);border:2.5px solid var(--line);border-radius:8px;overflow:visible;flex:0 0 auto}
+.charStage>img{position:absolute;inset:4% 6%;width:88%;height:92%}
+#previewStage{width:124px}
+#previewCap{position:absolute;left:50%;transform:translateX(-50%);bottom:3px;background:rgba(255,248,231,.92);border:1.5px solid rgba(122,74,33,.6);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;color:#5b4632;white-space:nowrap}
+#previewSide{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px}
+#previewName{font-size:19px;font-weight:700}
+#nameInput{width:100%;font-size:16px;padding:7px 11px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+#nameInput:focus{outline:2px solid var(--sig);border-color:var(--sig)}
+/* emotion overlay: drawn symbol only above the head, never an icon font, no word */
+.emo{position:absolute;top:-4px;right:-6px;z-index:3;display:flex;align-items:center;background:#fff;border:2px solid var(--line);border-radius:50%;padding:2px;box-shadow:0 2px 0 rgba(60,40,20,.3);animation:emoPop .35s ease}
+.emo svg{width:19px;height:19px;flex:0 0 auto}
+.emo.mini{padding:0;border-radius:50%;top:-9px;right:-7px}
+.emo.mini svg{width:17px;height:17px}
+@keyframes emoPop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.emo,.pawnWrap .pawn{animation:none}}
+
+/* players setup */
+#countGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 4px}
+.countBtn{border:3px solid var(--line);background:rgba(255,250,235,.94);border-radius:10px;padding:13px 2px;font-size:19px;font-weight:700;box-shadow:0 3px 0 rgba(60,40,20,.35)}
+.countBtn.sel{border-color:var(--sig);background:#fdf0ec;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--sig);color:var(--sig)}
+#slotList{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.slotRow{display:flex;align-items:center;gap:10px;background:rgba(255,250,235,.94);border:2.5px solid rgba(122,74,33,.6);border-radius:10px;padding:9px 12px}
+.slotRow .pDot{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;line-height:26px;text-align:center;flex:0 0 auto;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.slotRow .slotName{font-size:16px;font-weight:700;flex:1 1 auto}
+.slotRow .seg{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;flex:0 0 auto}
+.slotRow .seg button{border:0;background:#fff;padding:7px 16px;font-size:14.5px;font-weight:700;color:#8a7358}
+.slotRow .seg button.on{background:var(--sig);color:#fff}
+#playersNote{font-size:13px;color:#5b4632;line-height:1.6;margin:8px 2px}
+#playersNote.warn{color:var(--sig);font-weight:700}
+#rosterBar,#rosterBar2{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0 0}
+#rosterBar:empty,#rosterBar2:empty{display:none}
+.rosterChip{display:flex;align-items:center;gap:5px;background:rgba(255,250,235,.92);border:2px solid rgba(122,74,33,.55);border-radius:999px;padding:2px 10px 2px 5px;font-size:12px;font-weight:700}
+.rosterChip img{width:22px;height:28px}
+.charCell{position:relative}
+.charCell.taken{opacity:.45;cursor:default}
+.charCell.taken img{filter:grayscale(.7)}
+.charCell .takenTag{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-8deg);background:rgba(51,36,26,.88);color:var(--cream);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+#hudAttrsTitle{font-size:12.5px;font-weight:700;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* board, cat-street style: the map fills everything between the header
+   and the dice area (no player-card row on top). One background picture fills the whole
+   board area (cat-street style) and the square tiles loop over it;
+   the centre of the loop simply reveals that same background -- there
+   is no separate centre picture and no inset frame. The world is a
+   grid of square cells (baby 4x4, preschool 6x5, elementary 10x10);
+   tiles are the perimeter cells, one right against the next with a
+   3px seam. Every tile is exactly cell x cell px at
+   any zoom -- never stretched to fit a picture. When the world is
+   bigger than the viewport it pans (drag) and zooms (pinch / wheel /
+   buttons); a minimap in the corner shows the whole loop and every
+   pawn. The round / whose-turn / age line lives only in the dice area. */
+#scr-board{flex:1 1 auto;min-height:0}
+#boardLayout{flex:1 1 auto;min-height:0;position:relative;display:grid;grid-template:"scene" minmax(0,1fr)/minmax(0,1fr)}
+#boardScene{grid-area:scene;position:relative;min-height:0;border-radius:10px;overflow:hidden;border:3px solid rgba(60,40,20,.75);box-shadow:0 4px 14px rgba(40,25,10,.4);background:#8fca5f;background-size:cover;background-position:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#boardScene.dragging{cursor:grabbing}
+#boardWorld{position:absolute;left:0;top:0;z-index:1;transform-origin:0 0}
+#boardScene.anim #boardWorld{transition:transform .55s ease}
+#board{position:absolute;inset:0;z-index:2}
+.tile{position:absolute;border-radius:calc(var(--cell)*.12);border:2.5px solid rgba(90,55,25,.85);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.8),0 2px 5px rgba(50,30,10,.45);display:flex;align-items:center;justify-content:center;z-index:2}
+.tile.sunny{background:linear-gradient(150deg,#fff3b0,#ffd94d 85%)}
+.tile.cloudy{background:linear-gradient(150deg,#f2f7fc,#a9c2d8 85%)}
+.tile.lifeY{background:linear-gradient(150deg,#fff8d6,#f6c453 85%)}
+.tile.lifeB{background:linear-gradient(150deg,#e3f0fd,#6ea3dd 85%)}
+.tile.schoolY{background:linear-gradient(150deg,#fff3b0,#ffd94d 85%)}
+.tile.schoolB{background:linear-gradient(150deg,#f2f7fc,#a9c2d8 85%)}
+.tile.hobbyY{background:linear-gradient(150deg,#ffe3c2,#f59e4c 85%)}
+.tile.hobbyB{background:linear-gradient(150deg,#e6defc,#9a86d8 85%)}
+.tile .tIcon{width:auto;height:78%;max-width:84%;aspect-ratio:1;pointer-events:none}
+.tile.here{border-color:var(--sig);z-index:3;animation:hereRing 1.1s ease-in-out infinite alternate}
+@keyframes hereRing{from{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.85),0 0 0 3px #fff,0 0 0 6px var(--sig),0 2px 6px rgba(50,30,10,.5)}to{box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.85),0 0 0 4px #fff,0 0 0 9px rgba(192,57,43,.65),0 2px 8px rgba(50,30,10,.5)}}
+#startMark{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border-radius:24%;border:3px dashed rgba(255,248,231,.95);box-shadow:0 0 0 2px rgba(90,55,25,.55);background:rgba(51,36,26,.18);z-index:2}
+#startMark span{position:absolute;left:50%;top:104%;transform:translateX(-50%);background:rgba(51,36,26,.88);color:var(--cream);border-radius:999px;padding:0 7px;font-size:10px;font-weight:700;line-height:1.6;white-space:nowrap}
+.pawnWrap{position:absolute;transform:translate(-50%,-96%);aspect-ratio:2/3;z-index:7;pointer-events:none;transition:left .5s ease,top .5s ease}
+.pawnWrap .pawn{height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(50,30,10,.55));animation:pawnBob .95s ease-in-out infinite alternate}
+.pawnWrap.hopping .pawn{animation:pawnHop .56s ease-in-out}
+.pawnWrap .pBase{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:52%;height:8%;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:.55;box-shadow:0 2px 4px rgba(50,30,10,.35);z-index:-1}
+.pawnWrap.cur .pBase{opacity:.8;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5.5px var(--sig),0 2px 5px rgba(50,30,10,.45)}
+.pawnWrap.dim{opacity:.92}
+@keyframes pawnBob{from{transform:translateY(0)}to{transform:translateY(-4%)}}
+@keyframes pawnHop{0%{transform:translateY(0)}45%{transform:translateY(-26%)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.pawnWrap .pawn,.tile.here{animation:none}.pawnWrap{transition:none}}
+/* minimap: bottom-left, translucent, loop + pawn dots only; tap or drag
+   on it to jump the camera there. Zoom/focus controls sit above it. */
+#minimap{position:absolute;left:8px;bottom:8px;z-index:9;width:98px;border:2.5px solid rgba(255,248,231,.85);border-radius:8px;overflow:hidden;background:rgba(38,52,30,.78);box-shadow:0 3px 10px rgba(30,20,8,.5);cursor:pointer;touch-action:none}
+.miniTile{position:absolute;border:1px solid rgba(90,55,25,.65);border-radius:2px;opacity:.88}
+.miniPawn{position:absolute;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:4}
+.miniPawn.cur{width:16px;height:16px;box-shadow:0 0 0 2px var(--sig),0 1px 3px rgba(0,0,0,.5);z-index:5}
+#boardControls{position:absolute;left:8px;bottom:116px;z-index:9;display:flex;gap:6px}
+#boardControls button{width:36px;height:36px;border-radius:50%;border:2.5px solid rgba(90,55,25,.8);background:rgba(255,250,235,.94);font-size:17px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(30,20,8,.45);padding:0}
+#boardControls button:active{background:#fdf0ec;border-color:var(--sig)}
+@media (prefers-reduced-motion:reduce){#boardScene.anim #boardWorld{transition:none}}
+/* big dice: rolls in the middle of the scene, then docks top-right while hopping */
+#diceOverlay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:10;width:282px;max-width:92%;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;transition:left .45s ease,top .45s ease,transform .45s ease,width .45s ease}
+#diceOverlay.docked{left:calc(100% - 12px);top:12px;transform:translate(-100%,0);width:162px}
+#diceCube{width:108px;height:108px;flex:0 0 auto;border-radius:24px;background:linear-gradient(145deg,#fffdf4,#f3e0ba);border:4px solid #7a1f16;box-shadow:0 9px 20px rgba(50,30,10,.5),inset 0 0 0 3px rgba(255,255,255,.75);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);place-items:center;padding:14px;transition:width .45s ease,height .45s ease,border-radius .45s ease,padding .45s ease}
+#diceOverlay.docked #diceCube{width:74px;height:74px;border-radius:17px;padding:9px}
+#diceCube .pip{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#e8735f,#c0392b 72%);box-shadow:inset 0 -2px 3px rgba(90,15,5,.55);transition:width .45s ease,height .45s ease}
+#diceOverlay.docked #diceCube .pip{width:14px;height:14px}
+#diceText{max-width:100%;text-align:center;background:rgba(70,42,92,.94);color:var(--cream);border:2px solid rgba(255,248,231,.65);border-radius:999px;padding:7px 16px;font-size:18px;font-weight:700;line-height:1.35;box-shadow:0 4px 12px rgba(40,20,50,.45);opacity:0;transform:scale(.7);transition:opacity .22s ease,transform .22s ease,font-size .45s ease,padding .45s ease,max-width .45s ease}
+#diceOverlay.landed #diceText{opacity:1;transform:scale(1)}
+#diceOverlay.docked #diceText{max-width:100%;font-size:13.5px;padding:5px 11px}
+#diceOverlay.rolling #diceCube{animation:diceRoll .15s ease-in-out infinite alternate}
+#diceOverlay.landed:not(.docked) #diceCube{animation:diceLand .38s ease}
+@keyframes diceRoll{from{transform:rotate(-13deg) translateY(3px) scale(.96)}to{transform:rotate(12deg) translateY(-9px) scale(1.03)}}
+@keyframes diceLand{0%{transform:scale(1.22) rotate(-4deg)}55%{transform:scale(.94)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#diceOverlay.rolling #diceCube,#diceOverlay.landed:not(.docked) #diceCube{animation:none}#diceOverlay,#diceCube,#diceText{transition:none}}
+/* player panel: opaque, bottom-right of the map. The camera math
+   reserves its rectangle (and the minimap's) so a landing pawn is
+   never underneath it. The round line stays in the dice area. */
+#diceInfo{color:var(--cream);text-align:center;font-size:13.5px;font-weight:700;line-height:1.4}
+#diceInfo .dNote{display:block;font-size:12px;font-weight:400;color:#f0e2c8}
+#actionBar.boardFoot{flex-direction:column;gap:6px}
+#hudAttrs{position:absolute;right:8px;bottom:8px;z-index:9;width:166px;background:#fff8e7;border:2.5px solid rgba(90,55,25,.7);border-radius:10px;padding:7px 10px 8px;box-shadow:0 3px 10px rgba(30,20,8,.5)}
+#hudAttrsTitle{margin:0 0 3px;max-width:none}
+#attrBox{display:grid;grid-template-columns:1fr 1fr;gap:1px 9px}
+.attrRow{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.35}
+.attrRow .aName{flex:0 0 58px;font-weight:700;white-space:nowrap}
+.attrRow .aVal{flex:0 0 24px;text-align:right;font-weight:700}
+.attrRow .bar{flex:1;height:8px;background:#eadfc9;border-radius:99px;overflow:hidden}
+#hudAttrs .attrRow{gap:4px;font-size:11.5px;line-height:1.45;min-width:0}
+#hudAttrs .attrRow .aName{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#hudAttrs .attrRow .aVal{flex:none;text-align:right}
+#hudAttrs .attrRow .bar{display:none}
+.bar i{display:block;height:100%;background:var(--sig);border-radius:99px;transition:width .5s}
+#boardSidePanel{display:none}
+#boardStage{width:150px;height:225px;margin:0 auto}
+/* event scene (DX style: framed scene on top, dialogue box below).
+   The scene is the only flexible row: it absorbs leftover height, so the
+   dialogue, choices and attrs always fit on one screen without overlap. */
+#scr-event{gap:7px}
+#eventScene{position:relative;flex:1 1 auto;min-height:96px;border-radius:12px;overflow:hidden;border:3.5px solid rgba(60,40,20,.85);box-shadow:0 4px 14px rgba(40,25,10,.4);background:#8a6a4a}
+#eventBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%;image-rendering:auto}
+/* only the current player stands in the scene; sprite art has transparent
+   padding, so these heights put the visible figure at ~60% of the scene */
+#eventCast{position:absolute;inset:0;pointer-events:none}
+.castFig{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);height:80%;z-index:3}
+#eventScene.stage-baby .castFig{height:88%}
+/* group event: everyone stands on the ground at the same size, current
+   player only marked by the emotion bubble, never giant */
+#eventScene.cast-all .castFig{height:64%}
+#eventScene.cast-all.stage-baby .castFig{height:72%}
+.castFig .ground{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);width:115%;height:8%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(40,25,10,.42),rgba(40,25,10,0) 70%)}
+.castBody{position:relative;height:100%;transform-origin:50% 96%}
+.castBody>img{position:relative;height:100%;width:auto;display:block;filter:drop-shadow(0 4px 3px rgba(50,30,10,.45))}
+/* emotion in motion, protagonist only: happy = two clear jumps landing back
+   on the same spot; sad / angry / sleepy = struck unsteady, swaying side to
+   side from the feet with shrinking tilts and a slight sink, feet planted,
+   never lying down, ending upright. JS picks the first tilt toward the
+   middle of the scene, and group events sway smaller, so the head never
+   swings past the scene edge. */
+.castFig.emo-jump,.castFig.emo-sway-r,.castFig.emo-sway-l{z-index:8!important}
+.castFig.emo-jump .castBody{animation:emoJump 1.15s ease-in-out}
+.castFig.emo-jump .ground{animation:emoGroundJump 1.15s ease-in-out}
+.castFig.emo-sway-r .castBody{animation:emoSwayR 1.3s ease-in-out}
+.castFig.emo-sway-l .castBody{animation:emoSwayL 1.3s ease-in-out}
+#eventScene.cast-all .castFig.emo-sway-r .castBody{animation-name:emoSwayRSmall}
+#eventScene.cast-all .castFig.emo-sway-l .castBody{animation-name:emoSwayLSmall}
+.castFig.emo-sway-r .ground,.castFig.emo-sway-l .ground{animation:emoGroundSway 1.3s ease-in-out}
+@keyframes emoJump{0%{transform:translateY(0) scale(1,1)}10%{transform:translateY(1.2%) scale(1.05,.95)}30%{transform:translateY(-17%) scale(.98,1.02)}47%{transform:translateY(0) scale(1.05,.95)}57%{transform:translateY(1%) scale(1.04,.96)}76%{transform:translateY(-15%) scale(.98,1.02)}93%{transform:translateY(0) scale(1.04,.96)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes emoGroundJump{0%{transform:translateX(-50%) scaleX(1);opacity:1}30%{transform:translateX(-50%) scaleX(.7);opacity:.6}47%{transform:translateX(-50%) scaleX(1.06);opacity:1}76%{transform:translateX(-50%) scaleX(.74);opacity:.65}93%,100%{transform:translateX(-50%) scaleX(1);opacity:1}}
+@keyframes emoSwayR{0%{transform:translateY(0) rotate(0)}14%{transform:translateY(1.2%) rotate(16deg)}36%{transform:translateY(1.6%) rotate(-12deg)}58%{transform:translateY(1%) rotate(7deg)}78%{transform:translateY(.4%) rotate(-3deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes emoSwayL{0%{transform:translateY(0) rotate(0)}14%{transform:translateY(1.2%) rotate(-16deg)}36%{transform:translateY(1.6%) rotate(12deg)}58%{transform:translateY(1%) rotate(-7deg)}78%{transform:translateY(.4%) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes emoSwayRSmall{0%{transform:translateY(0) rotate(0)}14%{transform:translateY(1%) rotate(10deg)}36%{transform:translateY(1.3%) rotate(-8deg)}58%{transform:translateY(.8%) rotate(5deg)}78%{transform:translateY(.3%) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes emoSwayLSmall{0%{transform:translateY(0) rotate(0)}14%{transform:translateY(1%) rotate(-10deg)}36%{transform:translateY(1.3%) rotate(8deg)}58%{transform:translateY(.8%) rotate(-5deg)}78%{transform:translateY(.3%) rotate(2deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes emoGroundSway{0%{transform:translateX(-50%) scaleX(1)}14%,36%{transform:translateX(-50%) scaleX(1.1)}100%{transform:translateX(-50%) scaleX(1)}}
+/* emotion bubble: fixed square size (~1.5x the old symbol-only bubble) so
+   the shrink-to-fit width of the figure can never squeeze it into an oval,
+   however short the scene gets. It is a sibling of the animated body, not a
+   child, and its own motion below is translation only — it follows the
+   head's position through jumps and sways without inheriting the body's
+   squash, stretch or tilt, so frame and symbol keep their proportions. */
+#eventBubble{position:absolute;top:-4%;left:70%;z-index:5;width:60px;height:60px;aspect-ratio:1/1;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid var(--line);border-radius:50%;padding:6px;box-shadow:0 3px 0 rgba(60,40,20,.35);animation:bubbleIn .18s ease-out}
+#eventScene.cast-all #eventBubble{top:-24%;left:58%;width:50px;height:50px;padding:4px}
+#eventBubble svg{display:block;width:42px;height:42px;flex:0 0 auto}
+#eventScene.cast-all #eventBubble svg{width:34px;height:34px}
+#eventBubble::after{content:"";position:absolute;left:14px;bottom:-10px;width:14px;height:14px;background:#fff;border-right:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg) skew(12deg,12deg)}
+#eventBubble.bubble-left::after{left:auto;right:14px}
+@keyframes bubbleIn{from{opacity:0}to{opacity:1}}
+/* bubble follow-through: --figH (set in JS from the figure's laid-out
+   height) scales the head's travel. Jump offsets add the squash/stretch
+   head drop to the body's translateY; sway offsets are the head-centre arc
+   of the body's rotation about the feet plus its sink. Translation only. */
+#eventBubble.bubble-jump{animation:bubbleIn .18s ease-out,emoBubbleJump 1.15s ease-in-out}
+#eventBubble.bubble-sway-r{animation:bubbleIn .18s ease-out,emoBubbleSwayR 1.3s ease-in-out}
+#eventBubble.bubble-sway-l{animation:bubbleIn .18s ease-out,emoBubbleSwayL 1.3s ease-in-out}
+#eventScene.cast-all #eventBubble.bubble-sway-r{animation-name:bubbleIn,emoBubbleSwayRSmall}
+#eventScene.cast-all #eventBubble.bubble-sway-l{animation-name:bubbleIn,emoBubbleSwayLSmall}
+@keyframes emoBubbleJump{0%{transform:translate(0,0)}10%{transform:translate(0,calc(var(--figH,160px)*.0525))}30%{transform:translate(0,calc(var(--figH,160px)*-.186))}47%{transform:translate(0,calc(var(--figH,160px)*.0405))}57%{transform:translate(0,calc(var(--figH,160px)*.0424))}76%{transform:translate(0,calc(var(--figH,160px)*-.166))}93%{transform:translate(0,calc(var(--figH,160px)*.0324))}100%{transform:translate(0,0)}}
+@keyframes emoBubbleSwayR{0%{transform:translate(0,0)}14%{transform:translate(calc(var(--figH,160px)*.223),calc(var(--figH,160px)*.043))}36%{transform:translate(calc(var(--figH,160px)*-.168),calc(var(--figH,160px)*.034))}58%{transform:translate(calc(var(--figH,160px)*.099),calc(var(--figH,160px)*.016))}78%{transform:translate(calc(var(--figH,160px)*-.042),calc(var(--figH,160px)*.005))}100%{transform:translate(0,0)}}
+@keyframes emoBubbleSwayL{0%{transform:translate(0,0)}14%{transform:translate(calc(var(--figH,160px)*-.223),calc(var(--figH,160px)*.043))}36%{transform:translate(calc(var(--figH,160px)*.168),calc(var(--figH,160px)*.034))}58%{transform:translate(calc(var(--figH,160px)*-.099),calc(var(--figH,160px)*.016))}78%{transform:translate(calc(var(--figH,160px)*.042),calc(var(--figH,160px)*.005))}100%{transform:translate(0,0)}}
+@keyframes emoBubbleSwayRSmall{0%{transform:translate(0,0)}14%{transform:translate(calc(var(--figH,160px)*.141),calc(var(--figH,160px)*.022))}36%{transform:translate(calc(var(--figH,160px)*-.113),calc(var(--figH,160px)*.021))}58%{transform:translate(calc(var(--figH,160px)*.071),calc(var(--figH,160px)*.011))}78%{transform:translate(calc(var(--figH,160px)*-.028),calc(var(--figH,160px)*.004))}100%{transform:translate(0,0)}}
+@keyframes emoBubbleSwayLSmall{0%{transform:translate(0,0)}14%{transform:translate(calc(var(--figH,160px)*-.141),calc(var(--figH,160px)*.022))}36%{transform:translate(calc(var(--figH,160px)*.113),calc(var(--figH,160px)*.021))}58%{transform:translate(calc(var(--figH,160px)*-.071),calc(var(--figH,160px)*.011))}78%{transform:translate(calc(var(--figH,160px)*.028),calc(var(--figH,160px)*.004))}100%{transform:translate(0,0)}}
+#eventPlate{position:absolute;left:9px;bottom:9px;z-index:9;background:rgba(27,32,84,.92);color:var(--cream);border:2px solid rgba(255,248,231,.7);border-radius:8px;padding:4px 11px 5px;box-shadow:0 3px 8px rgba(20,15,50,.45)}
+#eventPlate .plName{font-size:15px;font-weight:700;line-height:1.3}
+#eventPlate .plSub{font-size:11px;color:#cfd6ff;line-height:1.35}
+#eventType{position:absolute;left:9px;top:9px;z-index:4;padding:2px 11px;border-radius:999px;font-size:12px;font-weight:700;background:#f6e3bd;color:#8a5a12;border:1.5px solid #d9a441;box-shadow:0 2px 5px rgba(50,30,10,.35)}
+#eventType.blue{background:#d9e4ee;color:#3d5a76;border-color:#7d9db8}
+#dialogBox{flex:0 0 auto;background:linear-gradient(160deg,#27338f,#1b2060);border:3px solid #e8ecff;border-radius:12px;box-shadow:0 0 0 2px #7a1f16,0 5px 14px rgba(25,20,70,.45);padding:9px 14px 10px;color:#fff}
+#eventTitle{font-size:17.5px;line-height:1.35;margin:0;color:#ffe082}
+#eventWhen{font-size:12px;color:#b9c2ff;margin-top:1px}
+#eventText{font-size:15px;line-height:1.55;margin:5px 0 0}
+#choiceWrap{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.choiceBtn{position:relative;display:block;width:100%;text-align:left;padding:10px 14px 10px 32px;border:2.5px solid var(--line);border-radius:12px;background:rgba(255,250,235,.97);font-size:15px;line-height:1.45;box-shadow:0 2px 0 rgba(60,40,20,.3)}
+.choiceBtn::before{content:"";position:absolute;left:13px;top:50%;transform:translateY(-50%);border-left:10px solid var(--sig);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;opacity:0}
+.choiceBtn:active,.choiceBtn.picked{border-color:var(--sig);background:#fdf0ec}
+.choiceBtn.picked{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--sig);font-weight:700}
+.choiceBtn.picked::before,.choiceBtn:active::before{opacity:1}
+.choiceBtn:disabled{cursor:default;color:inherit}
+#resultWrap{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+#resultText{font-size:15px;line-height:1.55;background:rgba(255,250,235,.97);border:2.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.fxList{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.fxList li{font-size:12.5px;background:#fff;border:1.5px solid rgba(122,74,33,.55);border-radius:999px;padding:2px 10px;line-height:1.55}
+.fxList .up{color:#2e7d4f;font-weight:700}
+.fxList .down{color:#b03a2e;font-weight:700}
+#eventAttrPanel{flex:0 0 auto;padding:5px 12px}
+#eventAttrBox{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}
+#eventAttrBox .attrRow{font-size:11.5px;gap:4px}
+#eventAttrBox .attrRow .aName{flex:none}
+#eventAttrBox .attrRow .bar{display:none}
+#eventAttrBox .attrRow .aVal{flex:none}
+/* short usable height (the app chrome above/below leaves ~610px on a phone):
+   the scene is the flexible row and shrinks first, then paddings and type
+   tighten in two steps, so dialogue, choices/result, fx tags, the attr row
+   and the footer button always fit on one screen with nothing clipped.
+   The emotion bubble keeps its fixed size at every step. */
+@media (max-height:700px){
+ header{padding:5px 12px}
+ #gameTitle{font-size:16.5px}
+ #langBtn{padding:3px 14px;font-size:13.5px}
+ main{padding:7px 10px}
+ footer{padding:7px 12px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .bigBtn{padding:10px;font-size:15.5px}
+ .ghostBtn{padding:9px 16px}
+ #scr-event{gap:5px}
+ #eventScene{min-height:88px}
+ #dialogBox{padding:7px 12px 8px}
+ #eventTitle{font-size:16px}
+ #eventWhen{font-size:11.5px}
+ #eventText{font-size:14px;line-height:1.45}
+ #resultText{font-size:14px;line-height:1.45;padding:8px 12px}
+ #resultWrap{gap:6px}
+ #choiceWrap{gap:6px}
+ .choiceBtn{padding:8px 12px 8px 30px;font-size:14px;line-height:1.4}
+ .fxList{gap:4px}
+ .fxList li{font-size:12px;padding:1px 9px;line-height:1.5}
+ #eventAttrPanel{padding:4px 10px}
+ #eventAttrBox{gap:2px 7px}
+ #eventAttrBox .attrRow{font-size:11px;line-height:1.35}
+}
+@media (max-height:660px){
+ header{padding:4px 12px}
+ #gameTitle{font-size:16px}
+ #langBtn{padding:2px 13px;font-size:13px}
+ main{padding:6px 10px}
+ footer{padding:6px 12px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .bigBtn{padding:9px 10px;font-size:15px}
+ .ghostBtn{padding:8px 14px;font-size:14px}
+ #scr-event{gap:4px}
+ #eventScene{min-height:78px}
+ #eventPlate{left:7px;bottom:7px;padding:3px 9px 4px}
+ #eventPlate .plName{font-size:13.5px}
+ #eventPlate .plSub{font-size:10px}
+ #dialogBox{padding:6px 11px 7px}
+ #eventTitle{font-size:15.5px}
+ #eventWhen{font-size:11px}
+ #eventText{font-size:13.5px;line-height:1.42;margin-top:3px}
+ #resultText{font-size:13.5px;line-height:1.42;padding:7px 11px}
+ #resultWrap{gap:5px}
+ #choiceWrap{gap:5px}
+ .choiceBtn{padding:7px 11px 7px 28px;font-size:13.5px;line-height:1.38}
+ .fxList li{font-size:11.5px;padding:1px 8px;line-height:1.45}
+ #eventAttrPanel{padding:3px 9px}
+ #eventAttrBox .attrRow{font-size:10.5px;line-height:1.3}
+}
+@media (max-height:620px){
+ header{padding:3px 12px}
+ #gameTitle{font-size:15px}
+ #langBtn{padding:2px 12px;font-size:12.5px}
+ main{padding:5px 9px}
+ footer{padding:5px 12px calc(5px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .bigBtn{padding:8px 10px;font-size:14.5px}
+ .ghostBtn{padding:7px 13px;font-size:13.5px}
+ #scr-event{gap:3px}
+ #eventScene{min-height:72px}
+ #dialogBox{padding:5px 10px 6px}
+ #eventTitle{font-size:15px}
+ #eventWhen{font-size:10.5px}
+ #eventText{font-size:13px;line-height:1.38;margin-top:2px}
+ #resultText{font-size:13px;line-height:1.38;padding:6px 10px}
+ #resultWrap{gap:4px}
+ #choiceWrap{gap:4px}
+ .choiceBtn{padding:6px 10px 6px 26px;font-size:13px;line-height:1.35}
+ .fxList{gap:3px}
+ .fxList li{font-size:11px;padding:0 8px;line-height:1.4}
+ #eventAttrPanel{padding:2px 8px}
+ #eventAttrBox .attrRow{font-size:10px;line-height:1.25}
+}
+@media (prefers-reduced-motion:reduce){#eventBubble,.castFig .castBody,.castFig .ground{animation:none}}
+/* summary */
+#summaryTop{display:flex;gap:11px;align-items:stretch}
+#summaryStage{width:118px;height:158px}
+#summaryHead{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#summaryTitle{font-size:18px;line-height:1.4;margin:0}
+.summaryCard{background:rgba(255,250,235,.94);border:2px solid rgba(122,74,33,.6);border-radius:12px;padding:10px 14px;margin:9px 0}
+.summaryCard h3{margin:2px 0 7px;font-size:15px;color:var(--sig)}
+.summaryCard ul{margin:4px 0;padding-left:19px}
+.summaryCard li{line-height:1.65;font-size:14px}
+.summaryCard p{margin:4px 0;line-height:1.65;font-size:14px}
+#summaryGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.sumCard{background:rgba(255,250,235,.94);border:3px solid rgba(122,74,33,.6);border-radius:12px;padding:10px 12px;min-width:0}
+.sumCard .sumTop{display:flex;gap:9px;align-items:center}
+.sumCard .sumTop img{width:52px;height:70px;flex:0 0 auto}
+.sumCard .sumName{font-size:16.5px;font-weight:700;line-height:1.3}
+.sumCard .sumSub{font-size:11.5px;color:#8a7358;line-height:1.4}
+.sumCard h3{margin:9px 0 5px;font-size:13.5px;color:var(--sig)}
+.sumCard p{margin:3px 0;line-height:1.6;font-size:13px}
+.sumCard ul{margin:3px 0;padding-left:17px}
+.sumCard li{line-height:1.6;font-size:12.5px}
+.sumCard .attrRow{font-size:12px}
+/* footer */
+footer{flex:0 0 auto;display:flex;gap:9px;align-items:stretch;padding:9px 12px calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:3px solid #3f284e;background:rgba(91,58,110,.94)}
+.bigBtn{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;line-height:1.25;padding:13px 10px;border:3px solid #7a1f16;border-radius:8px;box-shadow:0 4px 0 #7a1f16;background:var(--sig);color:#fff;font-size:16.5px;font-weight:700}
+.bigBtn:disabled{background:#cdbfa5;border-color:#a08b62;box-shadow:0 4px 0 #a08b62;cursor:default}
+.ghostBtn{flex:0 0 auto;padding:12px 18px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:15px;font-weight:700}
+footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:center;line-height:1.5}
+#diceSvg{width:26px;height:26px;flex:0 0 auto}
+/* desktop: board centred with status + dice beside it, other screens stay a centred column */
+@media (min-width:900px){
+ #app{max-width:1060px}
+ main{padding:12px 16px}
+ main>.screen{width:min(640px,100%);margin-inline:auto}
+ main>#scr-board{width:100%}
+ footer{justify-content:center}
+ footer .bigBtn{flex:0 1 440px}
+ footer .ver{flex:0 1 auto}
+ #app.boardDesktop footer{display:none}
+ #scr-board{flex:1 1 auto;min-height:0}
+ #boardLayout{flex:1 1 auto;min-height:0;margin-block:0;grid-template:"scene side" minmax(0,1fr)/minmax(0,1fr) 336px;column-gap:20px}
+ #boardScene{grid-area:scene;min-height:0}
+ #hudAttrs{width:198px;padding:10px 14px 9px}
+ #hudAttrsTitle{font-size:14px}
+ #hudAttrs .attrRow{font-size:12.5px}
+ #minimap{width:112px}
+ #boardSidePanel{grid-area:side;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;padding-top:12px}
+ #boardDiceSlot{display:flex;flex-direction:column;gap:10px}
+ #boardDiceSlot #diceInfo{background:rgba(70,42,92,.88);border:2px solid rgba(255,248,231,.55);border-radius:10px;padding:8px 12px;box-shadow:0 3px 8px rgba(40,20,50,.35);font-size:14.5px}
+ #boardDiceSlot .bigBtn{flex:1 1 auto;padding:16px 10px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div id="gameTitle">人生棋盤</div>
+  <button id="langBtn" type="button" aria-label="Français / 中文"></button>
+</header>
+<main id="mainScroll">
+  <section class="screen on" id="scr-home">
+    <div id="groupPhoto"><img id="homeHero" alt=""></div>
+    <h2 id="homePick"></h2>
+    <div id="stageGrid"></div>
+  </section>
+  <section class="screen" id="scr-players">
+    <div id="genderHead"><h2 id="playersTitle"></h2><span class="chip sig" id="playersStageChip"></span></div>
+    <div id="countGrid"></div>
+    <div id="slotList"></div>
+    <p id="playersNote"></p>
+  </section>
+  <section class="screen" id="scr-gender">
+    <div id="genderHead"><h2 id="genderTitle"></h2><span class="chip sig" id="genderStageChip"></span></div>
+    <div id="rosterBar"></div>
+    <div id="genderGrid"></div>
+  </section>
+  <section class="screen" id="scr-select">
+    <div id="selHead"><h2 id="selTitle"></h2><span class="chip sig" id="selStageChip"></span></div>
+    <div id="rosterBar2"></div>
+    <div id="charGrid"></div>
+    <div class="panel" id="previewPanel">
+      <div id="previewTop">
+        <div class="charStage" id="previewStage"><img id="previewImg" alt=""><div id="previewCap"></div></div>
+        <div id="previewSide">
+          <div id="previewName"></div>
+          <input id="nameInput" maxlength="12" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="scr-board">
+    <div id="boardLayout">
+      <div id="boardScene">
+        <div id="boardWorld"><div id="board"></div></div>
+        <div id="minimap" role="button" aria-label="小地圖"></div>
+        <div id="hudAttrs"><div id="hudAttrsTitle"></div><div id="attrBox"></div></div>
+        <div id="boardControls">
+          <button type="button" id="zoomOutBtn" aria-label="−">−</button>
+          <button type="button" id="zoomInBtn" aria-label="+">+</button>
+          <button type="button" id="focusBtn" aria-label="◎">◎</button>
+        </div>
+        <div id="diceOverlay" class="hidden" role="status" aria-live="polite"><div id="diceCube"></div><div id="diceText"></div></div>
+      </div>
+      <div id="boardSidePanel">
+        <div class="charStage" id="boardStage"><img id="boardChar" alt=""></div>
+        <div id="boardDiceSlot"></div>
+      </div>
+    </div>
+  </section>
+  <section class="screen" id="scr-event">
+    <div id="eventScene">
+      <img id="eventBg" alt="">
+      <div id="eventCast"></div>
+      <div id="eventPlate"><div class="plName" id="plateName"></div><div class="plSub" id="plateSub"></div></div>
+      <span id="eventType"></span>
+    </div>
+    <div id="dialogBox">
+      <h2 id="eventTitle"></h2>
+      <div id="eventWhen"></div>
+      <p id="eventText"></p>
+    </div>
+    <div id="choiceWrap"></div>
+    <div id="resultWrap" class="hidden">
+      <div id="resultText"></div>
+      <ul class="fxList" id="fxList"></ul>
+    </div>
+    <div class="panel" id="eventAttrPanel"><div id="eventAttrBox"></div></div>
+  </section>
+  <section class="screen" id="scr-summary">
+    <h2 id="summaryTitle"></h2>
+    <p class="small" id="summaryIntro" style="margin:0"></p>
+    <div id="summaryGrid"></div>
+  </section>
+</main>
+<footer id="actionBar"></footer>
+</div>
+<!-- Multi-file build: assets-1.js .. assets-9.js merge every image
+     (272 characters + hero/board/scene art) into window.ASSETS as data URIs,
+     in order; the game script below only looks images up in that map. -->
+<script src="assets-1.js"></script>
+<script src="assets-2.js"></script>
+<script src="assets-3.js"></script>
+<script src="assets-4.js"></script>
+<script src="assets-5.js"></script>
+<script src="assets-6.js"></script>
+<script src="assets-7.js"></script>
+<script src="assets-8.js"></script>
+<script src="assets-9.js"></script>
+<script>
+document.getElementById("favicon").href=window.ASSETS["assets/chars/char-girl-7-age-preschool.webp"];
+document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
+</script>
+<script>
+"use strict";
+/* 人生棋盤預覽 v0.7.16 — 1–4 人一起玩＋獨立事件場景版（主角＋NPC／團體同場）。
+   v0.7.12 數值再平衡（Lila 定案）：五屬性從 8 開始（個人差異 ±1、均值 8），
+   心情獨立起始 60、只由事件本身增減（v0.7.13 拿掉自動向 55 平復）、不進考試加權；家人親近起始 60、朋友 30，
+   v0.7.14 陰天/藍格逐條審：挫折本身要有減項（被笑心情-、午睡睡不著健康-），
+   應對可以挽回學到東西，但選項不可全正，驗證器自動檢查。
+   v0.7.15 事件邏輯驗證器全覆蓋：每個事件必填情境標籤 tag（受傷/生病/
+   被罵被提醒/失敗挫折/努力學習/熬夜/玩耍放鬆/探索發現/成功得獎/吵架衝突/
+   和好/陪伴幫助/等待落空/害怕不安/疲累睡不好/日常小事），依標籤規則表
+   TAG_RULES 檢查每個選項的增減方向，沒標籤、未知標籤、方向不合因果
+   啟動時逐條 console.error 報錯（事件 id＋原因）；新標籤要同時寫規則
+   才准用。現有 89 個事件全數標記、0 違規，玩法畫面不變。
+   v0.7.16 首頁換毛毛的歡樂大集結插圖（16 人法國小鎮廣場，完整顯示
+   不裁不拉伸）取代圖素團體照拼貼；階段文字按鈕不變。
+   也不直接進考試加權。沒有遞減公式、沒有階段軟上限、沒有「漲一項必跌一項」
+   的配平：每一條事件選項的增減都按因果邏輯逐條判斷——讀書只漲學習不必跌
+   社交，跟朋友玩心情和親近一起漲，受傷健康和心情一起跌，熬夜讀書健康跌是
+   因為熬夜。曲線靠起始低、幅度符合事件本身、事件正負比例合理來校準。
+   模擬驗收（四型玩家各 1000 局，嬰兒 12＋學齡前 18＋小學 36 回合用真實事件池；
+   中學／高中各假設 36 回合、每回合約一個月，事件寫法模型：主增益多為 +1、
+   次增益保留、失敗生病受傷全額扣、社交選項不是每回合都有）：
+   均衡型均值 小學 41.8／中學 51.8／高中 60.9；專精型（好奇）主屬性
+   63.6／76.0／88.3，滿分 0.9%；社交型主屬性 66.6／77.4／88.0，滿分 0.3%；
+   隨機型均值 32.2／39.7／47.1。中學高中不會人人 100，考試有鑑別度。
+   親近值未來影響（中學階段實作）：中學家人親近緩衝考試壓力、朋友介紹
+   戀愛對象；高中衝刺支援與模擬考互助；成年育兒與危機支援、工作內推；
+   老年探訪照護，結局獨立關係軸。
+   圖庫：286 張圖在 assets-*.js 的 window.ASSETS 對照表（272 張角色圖鍵為原 assets/chars 路徑，
+   首頁大圖／棋盤底圖／事件場景 14 張鍵為 inline/...），index.html 依序載入後才跑主程式。
+   每人年齡 8 張＋職業 9 張，共 272 張（男生無圍巾、girl-7 薄荷重畫）。
+   可玩：嬰兒 12 回合、學齡前 18 回合、小學 36 回合（一年級到六年級）；其餘階段尚未開放。 */
+const $=id=>document.getElementById(id);
+const AGES=["baby","preschool","elementary","middle","high","young","middleaged","elderly"];
+const JOBS=["doctor","nurse","police","firefighter","chef","teacher","engineer","programmer","politician"];
+const CHARS=[];
+for(let i=1;i<=8;i++)CHARS.push("boy-"+i);
+for(let i=1;i<=8;i++)CHARS.push("girl-"+i);
+const STAGES=[
+ {key:"baby",age:"baby",rounds:12,tiles:[...Array(7).fill("sunny"),...Array(5).fill("cloudy")],rep:"girl-7",
+  bg:window.ASSETS["inline/board-baby.webp"],grid:[4,4],cell:96,pawnH:154},
+ {key:"preschool",age:"preschool",rounds:18,tiles:[...Array(7).fill("sunny"),...Array(5).fill("cloudy"),...Array(3).fill("lifeY"),...Array(3).fill("lifeB")],rep:"boy-1",
+  bg:window.ASSETS["inline/board-preschool.webp"],grid:[5,6],cell:96,pawnH:154},
+ {key:"elementary",age:"elementary",rounds:36,rep:"girl-1",
+  tiles:[...Array(8).fill("schoolY"),...Array(6).fill("schoolB"),...Array(6).fill("hobbyY"),...Array(3).fill("hobbyB"),...Array(8).fill("lifeY"),...Array(5).fill("lifeB")],
+  bg:window.ASSETS["inline/board-elementary.webp"],grid:[10,10],cell:96,pawnH:154},
+ {key:"middle",age:"middle",rep:"boy-4"},
+ {key:"high",age:"high",rep:"girl-5"},
+ {key:"university",age:"young",rep:"boy-8"}
+];
+/* Loop track on a square-cell grid, cat-street style: baby 4x4 (12),
+   preschool 5x6 (18), elementary 10x10 (36), every cell 96x96 world px
+   in every stage (stage size is absorbed by loop size and default
+   zoom). Tiles are the perimeter
+   cells -- every tile exactly cell x cell px on all four sides, one
+   against the next with a 3px seam, never stretched. One background
+   picture fills the whole board area under the tiles, so the loop's
+   centre and the area outside the loop are that same picture; the
+   board's shape comes from the grid, not from the picture. Order runs
+   along the bottom left to right, up the right side, back along the
+   top, and down the left side. The dashed start square sits in the
+   bottom-left interior cell, so the first hop lands on the corner tile.
+   cfg.cells holds each tile's [col,row], cfg.points its centre in world
+   px, cfg.start the start centre in world px. */
+STAGES.forEach(cfg=>{
+ if(!cfg.grid)return;
+ const [cols,rows]=cfg.grid,cells=[];
+ for(let c=0;c<cols;c++)cells.push([c,rows-1]);
+ for(let r=rows-2;r>=1;r--)cells.push([cols-1,r]);
+ for(let c=cols-1;c>=0;c--)cells.push([c,0]);
+ for(let r=1;r<=rows-2;r++)cells.push([0,r]);
+ cfg.cells=cells;
+ cfg.worldW=cols*cfg.cell;cfg.worldH=rows*cfg.cell;
+ cfg.points=cells.map(([c,r])=>[(c+.5)*cfg.cell,(r+.5)*cfg.cell]);
+ cfg.start=[1.5*cfg.cell,(rows-1.5)*cfg.cell];
+});
+function charSrc(id,kind,key){return window.ASSETS["assets/chars/char-"+id+"-"+kind+"-"+key+".webp"]||"";}
+function stageCfg(key){return STAGES.find(s=>s.key===key);}
+function genderOf(id){return id.indexOf("girl")===0?"girl":"boy";}
+
+const T={
+zh:{title:"人生棋盤 v0.7.16",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+ stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"]],
+ playable:"開始",locked:"尚未開放",ver:"預覽 v0.7.16 · 1–4 人一起玩 · 事件場景 · 嬰兒＋學齡前＋小學可玩",
+ continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
+ pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
+ selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:"給他取個名字（可留空）",
+ startLife:"開始遊戲",
+ ageNames:{baby:"嬰兒",preschool:"學齡前",elementary:"小學",middle:"中學",high:"高中",young:"青年",middleaged:"中年",elderly:"老年"},
+ jobNames:{doctor:"醫生",nurse:"護理師",police:"警察",firefighter:"消防員",chef:"廚師",teacher:"老師",engineer:"工程師",programmer:"程式設計師",politician:"政治家"},
+ round:(r,n)=>"第 "+r+" / "+n+" 回合",
+ ageBaby:m=>m<12?m+" 個月大":"1 歲 "+(m-12)+" 個月",
+ agePreFull:m=>(3+Math.floor(m/12))+" 歲"+(m%12?" "+(m%12)+" 個月":""),
+ dice:"擲骰子",zoomIn:"放大地圖",zoomOut:"縮小地圖",focusMe:"回到目前玩家",minimap:"小地圖，點一下跳到那裡",diceResult:n=>"骰到 "+n+" 點，走 "+n+" 步",rolled:n=>"骰到 "+n+" 點，走 "+n+" 步。",seasonFlip:"季節變了，這一格換了天氣。",
+ startNote:"擲骰子，往前走一格看看。",startTile:"起點",
+ tileSunny:"晴天",tileCloudy:"陰天",tileLifeY:"生活黃",tileLifeB:"生活藍",tileFamilyY:"家庭黃",tileFamilyB:"家庭藍",
+ tileSchoolY:"學校黃",tileSchoolB:"學校藍",tileHobbyY:"興趣黃",tileHobbyB:"興趣藍",tileFlip:"這一格換了活動。",
+ grade:n=>["一年級","二年級","三年級","四年級","五年級","六年級"][n-1],money:"零用錢",
+ allowance:(g,a,b)=>"學年結束，每人領到零用錢 "+a+" €"+(b?"（家人親近的孩子多領 1 €）":"")+"。",interestTitle:"最喜歡的興趣",
+ summaryMoney:v=>"零用錢還剩 "+v+" €",
+ attrs:{health:"健康",curiosity:"好奇",social:"社交",talent:"才能",grit:"毅力",mood:"心情"},
+ seedTalent:"才能種子",seedGrit:"毅力種子",attrsShort:{health:"健康",curiosity:"好奇",social:"社交",talent:"才能",grit:"毅力",mood:"心情"},
+ rel:{family:"家人親近",friend:"朋友親近"},relShort:{family:"家人",friend:"朋友"},
+ friendHelp:["朋友拉你一起玩","朋友跑過來拉著{name}一起，大家笑成一團。"],
+ careNote:"家人照顧著，難受少了一半。",
+ relDecay:{family:"好久沒有和家人一起相處",friend:"好久沒有和朋友一起玩"},
+ chooseReaction:"選一個反應",
+ nextRound:"下一回合",toGate:"走向門口",
+ pickPlayers:"幾個人一起玩？",playerWord:"玩家",human:"真人",cpu:"電腦",
+ atLeastOneHuman:"至少要有一位真人玩家。",cpuAutoNote:"電腦玩家會自動選角色和取名，輪到時會自己擲骰子、選反應。",
+ startPick:"開始選角色",nextPlayerPick:"下一位玩家選角色",taken:"已被選",
+ turnOf:name=>"輪到 "+name,thinking:name=>name+" 正在想…",
+ rollOf:name=>name+" 擲骰子",nextPlayer:name=>"下一位："+name,
+ summaryBabyIntroAll:"兩歲了。",
+ summaryPreIntroAll:"六歲了。",
+ summaryElemIntroAll:"十二歲了。",
+ emo:{happy:"開心",calm:"平靜",sad:"難過",angry:"生氣",sleepy:"想睡"},
+ summaryBabyTitle:"嬰兒期結束，要上幼稚園了",summaryPreTitle:"學齡前結束，要上小學了",summaryElemTitle:"小學畢業了",
+ summaryBabyIntro:"{name} 兩歲了。",
+ summaryPreIntro:"{name} 六歲了。",
+ summaryElemIntro:"{name} 十二歲了。",
+ enterPreschool:"進入學齡前",enterElementary:"進入小學",middleWip:"中學還在準備中，存檔會保留",
+ personality:"他是這樣的孩子",nowAttrs:"現在的樣子",
+ conversion:"帶進小學的東西",convCuriosity:v=>"好奇 → 學習的起點 "+v,
+ convTalent:s=>"才能種子 → 興趣方向："+s,convGrit:s=>"毅力種子 → 學習習慣："+s,
+ convSocial:s=>"社交 → 朋友圈起點："+s,
+ seedStates:{talent0:"還在到處看",talent1:"對聲音有反應",talent2:"喜歡聽音樂、看顏色",talent3:"一聽到喜歡的就專心下來",
+  grit0:"跌倒先哭",grit1:"哭完會自己爬起來",grit2:"跌倒自己爬起來",grit3:"難的事也想再試一次"},
+ interest:{music:"音樂",art:"畫畫",sport:"運動",nature:"自然",craft:"動手做",language:"閱讀與故事",explore:"還在探索"},
+ habit:{low:"需要人陪著開始",mid:"提醒一下就能開始",high:"自己會坐下來試"},
+ circle:{low:"慢熱，先看再靠近",mid:"有幾個熟的朋友",high:"很快就能和人玩在一起"},
+ personalityTags:{music:"喜歡音樂",art:"喜歡顏色和畫畫",sport:"喜歡動來動去",nature:"喜歡看花草和小動物",
+  language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
+  gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
+ personalityNone:"還在慢慢長出自己的樣子。"},
+fr:{title:"Le plateau de la vie v0.7.16",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+ stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"]],
+ playable:"Commencer",locked:"Pas encore ouvert",ver:"Aperçu v0.7.16 · 1 à 4 joueurs · événements en décor · bébé + maternelle + primaire jouables",
+ continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
+ pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
+ selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:"Un prénom (facultatif)",
+ startLife:"Commencer le jeu",
+ ageNames:{baby:"Bébé",preschool:"Maternelle",elementary:"Primaire",middle:"Collège",high:"Lycée",young:"Jeune adulte",middleaged:"Âge mûr",elderly:"Vieillesse"},
+ jobNames:{doctor:"Médecin",nurse:"Infirmier",police:"Policier",firefighter:"Pompier",chef:"Chef cuisinier",teacher:"Enseignant",engineer:"Ingénieur",programmer:"Programmeur",politician:"Politicien"},
+ round:(r,n)=>"Tour "+r+" / "+n,
+ ageBaby:m=>m<12?m+" mois":"1 an et "+(m-12)+" mois",
+ agePreFull:m=>(3+Math.floor(m/12))+" ans"+(m%12?" et "+(m%12)+" mois":""),
+ dice:"Lancer le dé",zoomIn:"Zoomer la carte",zoomOut:"Dézoomer la carte",focusMe:"Revenir au joueur actuel",minimap:"Mini-carte, touchez pour y aller",diceResult:n=>n+" au dé, avance de "+n+(n>1?" cases":" case"),rolled:n=>n+" au dé, avance de "+n+(n>1?" cases":" case")+".",seasonFlip:"La saison a changé, le temps de cette case aussi.",
+ startNote:"Lance le dé et avance d'une case.",startTile:"Départ",
+ tileSunny:"Soleil",tileCloudy:"Nuageux",tileLifeY:"Vie, jaune",tileLifeB:"Vie, bleue",tileFamilyY:"Famille, jaune",tileFamilyB:"Famille, bleue",
+ tileSchoolY:"École, jaune",tileSchoolB:"École, bleue",tileHobbyY:"Passion, jaune",tileHobbyB:"Passion, bleue",tileFlip:"Cette case change d'activité.",
+ grade:n=>n+(n===1?"re année":"e année"),money:"Argent de poche",
+ allowance:(g,a,b)=>"Fin d'année scolaire : chacun reçoit "+a+" € d'argent de poche"+(b?" (1 € de plus pour les enfants proches de leur famille)":"")+".",interestTitle:"Sa passion préférée",
+ summaryMoney:v=>"Argent de poche restant : "+v+" €",
+ attrs:{health:"Santé",curiosity:"Curiosité",social:"Sociabilité",talent:"Talent",grit:"Persévérance",mood:"Humeur"},
+ seedTalent:"Graine de talent",seedGrit:"Graine de persévérance",attrsShort:{health:"Santé",curiosity:"Curios.",social:"Sociab.",talent:"Talent",grit:"Persév.",mood:"Humeur"},
+ rel:{family:"Famille",friend:"Amis"},relShort:{family:"Famille",friend:"Amis"},
+ friendHelp:["Un ami t'entraîne avec lui","Un ami accourt et entraîne {name} avec lui, tout le monde rit."],
+ careNote:"La famille prend soin de lui, ça fait moitié moins mal.",
+ relDecay:{family:"longtemps sans moment en famille",friend:"longtemps sans jouer avec les amis"},
+ chooseReaction:"Choisis une réaction",
+ nextRound:"Tour suivant",toGate:"Vers la porte",
+ pickPlayers:"Combien de joueurs ?",playerWord:"Joueur",human:"Humain",cpu:"Ordinateur",
+ atLeastOneHuman:"Il faut au moins un joueur humain.",cpuAutoNote:"Les joueurs ordinateur choisissent leur personnage et leur prénom tout seuls, puis lancent le dé et réagissent à leur tour.",
+ startPick:"Choisir les personnages",nextPlayerPick:"Au joueur suivant de choisir",taken:"Déjà pris",
+ turnOf:name=>"Au tour de "+name,thinking:name=>name+" réfléchit…",
+ rollOf:name=>name+" lance le dé",nextPlayer:name=>"Au suivant : "+name,
+ summaryBabyIntroAll:"Deux ans.",
+ summaryPreIntroAll:"Six ans.",
+ summaryElemIntroAll:"Douze ans.",
+ emo:{happy:"Joyeux",calm:"Calme",sad:"Triste",angry:"Fâché",sleepy:"Assoupi"},
+ summaryBabyTitle:"Les années de bébé se terminent : place à la maternelle",
+ summaryPreTitle:"La maternelle se termine : place à l'école primaire",
+ summaryElemTitle:"Fin de l'école primaire",
+ summaryBabyIntro:"{name} a deux ans.",
+ summaryPreIntro:"{name} a six ans.",
+ summaryElemIntro:"{name} a douze ans.",
+ enterPreschool:"Entrer en maternelle",enterElementary:"Entrer à l'école primaire",middleWip:"Le collège est en préparation, la sauvegarde est conservée",
+ personality:"Voici l'enfant qu'il devient",nowAttrs:"Où il en est",
+ conversion:"Ce qu'il emporte à l'école primaire",convCuriosity:v=>"Curiosité → début des apprentissages : "+v,
+ convTalent:s=>"Graine de talent → centre d'intérêt : "+s,convGrit:s=>"Graine de persévérance → habitude de travail : "+s,
+ convSocial:s=>"Sociabilité → début du cercle d'amis : "+s,
+ seedStates:{talent0:"il regarde partout",talent1:"il réagit aux sons",talent2:"il aime la musique et les couleurs",talent3:"il se concentre dès qu'il aime quelque chose",
+  grit0:"il pleure d'abord quand il tombe",grit1:"après les larmes, il se relève seul",grit2:"il se relève seul quand il tombe",grit3:"il veut réessayer les choses difficiles"},
+ interest:{music:"la musique",art:"le dessin",sport:"le sport",nature:"la nature",craft:"le bricolage",language:"la lecture et les histoires",explore:"encore en exploration"},
+ habit:{low:"il a besoin de compagnie pour commencer",mid:"un petit rappel suffit pour commencer",high:"il s'assoit et essaie tout seul"},
+ circle:{low:"lent à s'approcher, il observe d'abord",mid:"quelques amis proches",high:"il joue vite avec les autres"},
+ personalityTags:{music:"aime la musique",art:"aime les couleurs et le dessin",sport:"aime bouger",nature:"aime les plantes et les petits animaux",
+  language:"aime les histoires et apprendre à parler",craft:"aime fabriquer des choses",brave:"plutôt courageux",shy:"lent à s'ouvrir, proche de sa famille",curious:"veut tout toucher",
+  gentle:"doux, attentif aux visages des autres",stubborn:"très persévérant dans ce qu'il veut",social:"aime être avec les autres",calm:"calme et tranquille",perform:"aime se donner en spectacle"},
+ personalityNone:"sa personnalité se dessine doucement."}
+};
+function t(){return T[L];}
+
+/* ===== drawn symbols (inline SVG, same chunky outline style as the art) ===== */
+const EMO_SVG={
+ happy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 L14.6 8.2 L21.8 8.6 L16.2 13 L18 20 L12 16.2 L6 20 L7.8 13 L2.2 8.6 L9.4 8.2 Z" fill="#f2b705" stroke="#7a4a21" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+ calm:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#ffe9a3" stroke="#7a4a21" stroke-width="1.6"/><circle cx="9" cy="10.5" r="1.3" fill="#33241a"/><circle cx="15" cy="10.5" r="1.3" fill="#33241a"/><path d="M8.5 14.5 Q12 17 15.5 14.5" fill="none" stroke="#33241a" stroke-width="1.6" stroke-linecap="round"/></svg>',
+ sad:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C12 2.5 5 10.5 5 15 a7 7 0 0 0 14 0 C19 10.5 12 2.5 12 2.5 Z" fill="#7db3e8" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="9.3" cy="15" rx="1.7" ry="2.6" fill="#d9ecff"/></svg>',
+ angry:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#c0392b" stroke="#7a1f16" stroke-width="1.3" stroke-linejoin="round"><path d="M12 11 C10.6 7.5 10.8 4 12 1.2 C13.2 4 13.4 7.5 12 11 Z"/><path d="M13 12 C16.5 10.6 20 10.8 22.8 12 C20 13.2 16.5 13.4 13 12 Z"/><path d="M12 13 C13.4 16.5 13.2 20 12 22.8 C10.8 20 10.6 16.5 12 13 Z"/><path d="M11 12 C7.5 13.4 4 13.2 1.2 12 C4 10.8 7.5 10.6 11 12 Z"/></g></svg>',
+ sleepy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18 a4.5 4.5 0 1 1 .8-8.9 A5.5 5.5 0 0 1 18.5 11 4 4 0 0 1 17.5 18 Z" fill="#cfdce8" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 4.5 h4 l-4 4 h4" fill="none" stroke="#3d5a76" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const TILE_SVG={
+ sunny:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#e07b00" stroke-width="2.1" stroke-linecap="round"><path d="M12 1.6 V4.4 M12 19.6 V22.4 M1.6 12 H4.4 M19.6 12 H22.4 M4.7 4.7 L6.7 6.7 M17.3 17.3 L19.3 19.3 M19.3 4.7 L17.3 6.7 M6.7 17.3 L4.7 19.3"/></g><circle cx="12" cy="12" r="5.4" fill="#ffb703" stroke="#b45f06" stroke-width="1.7"/></svg>',
+ cloudy:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.5 a4.3 4.3 0 0 1-.6-8.55 A5.6 5.6 0 0 1 17.2 9.6 4.6 4.6 0 0 1 17.6 19.5 Z" fill="#ffffff" stroke="#4a6a8a" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ lifeY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L21.6 10.4 H18.9 V20.6 a.9.9 0 0 1-.9.9 H6 a.9.9 0 0 1-.9-.9 V10.4 H2.4 Z" fill="#fff3d6" stroke="#7a4a21" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.6 L21.6 10.4 H2.4 Z" fill="#d35400" stroke="#7a4a21" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 21.5 V15.4 a2.2 2.2 0 0 1 4.4 0 V21.5 Z" fill="#a0522d" stroke="#7a4a21" stroke-width="1.4" stroke-linejoin="round"/><circle cx="13.2" cy="18.6" r=".75" fill="#fff3d6"/></svg>',
+ schoolY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 C10 3.8 6.8 3.4 4 4.2 V19 C6.8 18.2 10 18.6 12 20.2 C14 18.6 17.2 18.2 20 19 V4.2 C17.2 3.4 14 3.8 12 5.5 Z" fill="#fff8e7" stroke="#7a4a21" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5 V20.2" stroke="#7a4a21" stroke-width="1.5"/><path d="M6.2 7.6 C7.8 7.2 9.4 7.4 10.6 8 M6.2 11 C7.8 10.6 9.4 10.8 10.6 11.4 M13.4 8 C14.6 7.4 16.2 7.2 17.8 7.6 M13.4 11.4 C14.6 10.8 16.2 10.6 17.8 11" stroke="#c0392b" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>',
+ schoolB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 C10 3.8 6.8 3.4 4 4.2 V19 C6.8 18.2 10 18.6 12 20.2 C14 18.6 17.2 18.2 20 19 V4.2 C17.2 3.4 14 3.8 12 5.5 Z" fill="#eef4fb" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5 V20.2" stroke="#3d5a76" stroke-width="1.5"/><path d="M6.2 7.6 C7.8 7.2 9.4 7.4 10.6 8 M6.2 11 C7.8 10.6 9.4 10.8 10.6 11.4 M13.4 8 C14.6 7.4 16.2 7.2 17.8 7.6 M13.4 11.4 C14.6 10.8 16.2 10.6 17.8 11" stroke="#3d7ac8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>',
+ hobbyY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9 h3.2 a2.6 2.6 0 0 1 5.2 0 h4.6 v3.2 a2.6 2.6 0 0 1 0 5.2 v3.1 h-13 Z" fill="#fff3e0" stroke="#7a4a21" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.3" cy="15.2" r="1.9" fill="#f59e4c"/></svg>',
+ hobbyB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9 h3.2 a2.6 2.6 0 0 1 5.2 0 h4.6 v3.2 a2.6 2.6 0 0 1 0 5.2 v3.1 h-13 Z" fill="#efeafd" stroke="#4a3a76" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.3" cy="15.2" r="1.9" fill="#9a86d8"/></svg>',
+ lifeB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L21.6 10.4 H18.9 V20.6 a.9.9 0 0 1-.9.9 H6 a.9.9 0 0 1-.9-.9 V10.4 H2.4 Z" fill="#eef4fb" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.6 L21.6 10.4 H2.4 Z" fill="#5b7fa6" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 21.5 V15.4 a2.2 2.2 0 0 1 4.4 0 V21.5 Z" fill="#4a6a8a" stroke="#3d5a76" stroke-width="1.4" stroke-linejoin="round"/><circle cx="13.2" cy="18.6" r=".75" fill="#fff3d6"/></svg>'
+};
+function diceSvg(n){
+ const P={1:[[12,12]],2:[[7.5,7.5],[16.5,16.5]],3:[[6.5,6.5],[12,12],[17.5,17.5]],
+  4:[[7.5,7.5],[16.5,7.5],[7.5,16.5],[16.5,16.5]],
+  5:[[6.5,6.5],[17.5,6.5],[12,12],[6.5,17.5],[17.5,17.5]],
+  6:[[7.5,6],[16.5,6],[7.5,12],[16.5,12],[7.5,18],[16.5,18]]};
+ let s='<svg id="diceSvg" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#fff" stroke="#7a1f16" stroke-width="1.8"/>';
+ (P[n]||P[5]).forEach(p=>{s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.3" fill="#c0392b"/>';});
+ return s+"</svg>";
+}
+function emoBadge(emo,mini){
+ const d=document.createElement("div");
+ d.className="emo"+(mini?" mini":"");
+ d.innerHTML=EMO_SVG[emo]||EMO_SVG.calm;
+ d.setAttribute("role","img");
+ d.setAttribute("aria-label",t().emo[emo]||"");
+ return d;
+}
+function setStageChar(stageEl,imgEl,src,emo){
+ imgEl.src=src;
+ stageEl.querySelectorAll(".emo").forEach(e=>e.remove());
+ if(emo)stageEl.appendChild(emoBadge(emo,false));
+}
+
+/* ===== src/events-baby.js ===== */
+/* baby stage events. Format per event:
+   [id, stage, tileType, [titleZh,titleFr], [textZh,textFr],
+    [[labelZh,labelFr,resultZh,resultFr,fx,rel,flag], ...], {tag:"explore"}]
+   fx/rel: comma list like "health+2,mood-1". New stage = new file like this.
+   tag 情境標籤必填（字串或陣列），標籤與增減規則見 TAG_RULES，
+   不符合因果邏輯啟動時自動報錯（v0.7.15）。 */
+const EVENTS_BABY=[
+ ["b-s1","baby","sunny",["窗邊的光影","La lumière près de la fenêtre"],["陽光把窗簾的影子投在牆上，慢慢晃。{name} 躺在小床裡，眼睛睜得大大的。","Le soleil projette l'ombre du rideau sur le mur, elle bouge doucement. {name} est dans son lit, les yeux grands ouverts."],[["盯著看","Regarder fixement","媽媽在旁邊輕聲說話，他看著光影，慢慢安靜下來。","Maman parle doucement à côté, il regarde la lumière et se calme peu à peu.","curiosity+1,mood+2","family+1","curious"],["伸手抓","Tendre la main","小手抓了個空，卻抓到了自己的臉頰，媽媽笑了。","La petite main attrape le vide, puis sa propre joue. Maman rit.","curiosity+1,talent+1","family+1","curious"],["轉頭找媽媽","Chercher maman du regard","他轉頭找到媽媽的臉，立刻笑出來，腳踢個不停。","Il trouve le visage de maman et sourit tout de suite, en donnant des coups de pied.","health+1,social+1,mood+3","family+2","social"]],{"tag":"explore"}],
+ ["b-s2","baby","sunny",["搖鈴的聲音","Le son du hochet"],["爸爸搖了搖木頭搖鈴，聲音清清脆脆。{name} 的頭轉了過去。","Papa secoue un hochet en bois, le son est clair. {name} tourne la tête."],[["盯著搖鈴看","Fixer le hochet","他盯著搖鈴，嘴巴跟著一張一合，像在學聲音。","Il fixe le hochet et ouvre la bouche comme pour imiter le son.","curiosity+1,talent+2","","music"],["伸手要抓","Essayer de l'attraper","小手拍打空氣，爸爸把搖鈴放進他手心，他握得緊緊的。","Les petites mains battent l'air, papa pose le hochet dans sa paume et il le serre fort.","health+1,talent+1","family+1","stubborn"],["聽著聽著睡著","S'endormir en écoutant","聲音像搖籃曲，他眼皮越來越重，睡得很香。","Le son ressemble à une berceuse, ses paupières deviennent lourdes et il dort profondément.","health+2,mood+2","","calm"]],{"tag":"explore"}],
+ ["b-s3","baby","sunny",["媽媽唱歌","Maman chante"],["媽媽抱著{name}輕輕搖，唱一首很慢的歌。窗外是晴天。","Maman berce {name} doucement en chantant une chanson lente. Dehors, il fait beau."],[["安靜聽","Écouter tranquillement","他把臉靠在媽媽肩上，呼吸跟著歌的節奏慢下來。","Il pose sa joue contre l'épaule de maman et sa respiration suit le rythme.","talent+1,mood+2","family+2","music"],["跟著哼出聲","Fredonner avec elle","他發出咿咿呀呀的聲音，媽媽驚喜地把歌唱得更慢，等他跟上。","Il fait de petits sons, et maman, ravie, chante plus lentement pour l'attendre.","social+1,talent+2,mood+2","family+1","music"],["抓媽媽的頭髮","Attraper les cheveux de maman","小手抓了一把頭髮不放，媽媽笑著把{item}的一角塞進他手裡代替。","Il attrape une poignée de cheveux ; en riant, maman lui donne un coin de {item} à tenir à la place.","curiosity+1,mood+2","family+1","curious"]],{"tag":"comfort"}],
+ ["b-s4","baby","sunny",["第一次摸到草地","Première fois sur l'herbe"],["公園裡，媽媽把{name}放在野餐墊上，旁邊就是綠綠的草。","Au parc, maman pose {name} sur une couverture de pique-nique, juste à côté de l'herbe verte."],[["伸手摸草","Toucher l'herbe","草尖刺刺的，他縮了一下，又伸手去摸，摸了好幾次。","L'herbe pique un peu, il retire la main, puis recommence plusieurs fois.","health+1,curiosity+2,grit+1","","nature"],["盯著樹葉看","Regarder les feuilles","風吹過，樹葉沙沙響，他看得入迷，忘了手邊的玩具。","Le vent fait bruisser les feuilles, il les regarde, fasciné, et oublie son jouet.","health+1,curiosity+1,mood+2","","nature"],["爬向媽媽","Ramper vers maman","他爬過野餐墊，爬進媽媽懷裡，草地還是太大了。","Il rampe sur la couverture jusqu'aux bras de maman : l'herbe, c'est encore trop grand.","health+1,social+1,mood+2","family+1","shy"]],{"tag":"explore"}],
+ ["b-s5","baby","sunny",["包巾角","Le coin du lange"],["{name} 睡醒了，手裡緊緊抓著{item}，那是他最熟悉的顏色。","{name} se réveille en serrant {item} dans sa main : c'est sa couleur la plus familière."],[["抓著不放","Le garder serré","媽媽抱他起來，他還是抓著那一角，安心地靠著媽媽。","Maman le prend dans ses bras, il garde le coin serré et se blottit contre elle, rassuré.","grit+1,mood+2","family+1","calm"],["把臉埋進去聞","Enfouir le visage dedans","布上有家裡的味道，他聞了聞，露出笑容。","Le tissu sent la maison, il le respire et sourit.","curiosity+1,mood+2","family+1","gentle"],["揮來揮去玩","L'agiter pour jouer","他揮著布角，眼睛追著{color}的影子跑，笑出聲來。","Il agite le coin de tissu, ses yeux suivent l'ombre {color} et il rit aux éclats.","health+1,talent+1,mood+2","","art"]],{"tag":"comfort"}],
+ ["b-s6","baby","sunny",["鏡子裡的寶寶","Le bébé dans le miroir"],["爸爸抱{name}照鏡子。鏡子裡有一個寶寶，髮型和他一模一樣。","Papa tient {name} devant le miroir. Dedans, il y a un bébé avec la même coiffure, exactement comme lui."],[["對鏡子笑","Sourire au miroir","鏡子裡的寶寶也笑，他笑得更大聲，爸爸跟著笑。","Le bébé du miroir sourit aussi, il rit plus fort, et papa rit avec lui.","social+1,mood+3","family+1","social"],["伸手拍鏡子","Taper sur le miroir","小手拍在涼涼的玻璃上，鏡子裡的手也拍過來。","Sa petite main tape le verre froid, et la main du miroir tape aussi.","curiosity+1,talent+1","","curious"],["轉頭看爸爸","Regarder papa","他看看鏡子，又看看爸爸，好像在確認哪個是真的。","Il regarde le miroir, puis papa, comme pour vérifier lequel est le vrai.","curiosity+1,social+1","family+2","curious"]],{"tag":"explore"}],
+ ["b-s7","baby","sunny",["舉高高","En l'air !"],["爸爸把{name}舉得高高的，又慢慢放下來。{name} 的腳在空中踢。","Papa soulève {name} très haut, puis le redescend doucement. Ses pieds battent l'air."],[["笑出聲","Rire aux éclats","他笑得停不下來，爸爸的手臂酸了也不想停。","Il rit sans s'arrêter, et papa continue malgré ses bras fatigués.","social+1,mood+4","family+2","brave"],["緊張地抓爸爸的手","Serrer les mains de papa","他抓緊爸爸的手指，眼睛睜大，落下來時鬆了一口氣。","Il serre les doigts de papa, les yeux écarquillés, puis soupire de soulagement en redescendant.","grit+1,mood-1","family+1","brave"],["哭了起來","Se mettre à pleurer","太高了，他哭起來，媽媽接過去輕輕拍，慢慢平靜。","C'est trop haut, il pleure ; maman le prend et le calme en le tapotant doucement.","social+1,mood-4","family+2","shy"]],{"tag":"play"}],
+ ["b-s8","baby","sunny",["第一口副食品","Première cuillère"],["小碗裡是南瓜泥，顏色像太陽。媽媽舀了一小匙，送到{name}嘴邊。","Dans le petit bol, une purée de potiron couleur de soleil. Maman en prend une petite cuillère et l'approche de la bouche de {name}."],[["張嘴吃掉","Ouvrir la bouche","他吃下去，眉毛皺了一下，然後張嘴要第二口。","Il avale, fronce les sourcils, puis ouvre la bouche pour une deuxième cuillère.","health+2,curiosity+1,mood+2","family+1","brave"],["用手抓碗","Attraper le bol","小手伸進碗裡，南瓜泥抹得到處都是，媽媽哭笑不得。","Sa main plonge dans le bol, la purée va partout, maman ne sait pas si elle doit rire ou pleurer.","curiosity+2,talent+1,mood+2","family+1","curious"],["轉頭躲開","Tourner la tête","他把頭轉開，嘴巴閉得緊緊的，今天不要新味道。","Il tourne la tête, bouche fermée : pas de nouveau goût aujourd'hui.","grit+1,mood-2","family+1","stubborn"]],{"tag":"explore"}],
+ ["b-s9","baby","sunny",["貓咪走過","Le chat passe"],["家裡的貓慢慢走過客廳，尾巴高高豎著。{name} 在地墊上看著牠。","Le chat de la maison traverse lentement le salon, la queue bien droite. {name} le regarde depuis son tapis."],[["盯著貓看","Fixer le chat","貓停下來看他，他也看貓，誰都不先移開眼睛。","Le chat s'arrête et le regarde, il regarde le chat, aucun des deux ne détourne les yeux.","curiosity+1,mood+1","","nature"],["伸手想摸","Tendre la main","小手伸出去，貓輕輕聞了聞，繞開走了，他愣了一下。","Il tend la main, le chat la renifle doucement puis s'éloigne, et il reste un peu surpris.","health+1,curiosity+1,social+1,mood-1","","gentle"],["興奮地拍地墊","Taper le tapis, tout excité","他拍著地墊咯咯笑，貓嚇了一跳，跳上沙發看他。","Il tape le tapis en riant, le chat sursaute et monte sur le canapé pour l'observer.","health+1,mood+3","","sport"]],{"tag":"explore"}],
+ ["b-s10","baby","sunny",["洗澡的水花","Les éclaboussures du bain"],["溫水裡，{name} 坐在小澡盆中，水面漂著一隻黃色小鴨。","Dans l'eau tiède, {name} est assis dans sa petite baignoire, un canard jaune flotte à la surface."],[["拍水花","Éclabousser","他拍出好大一片水花，自己先嚇到，然後笑起來。","Il fait une grande éclaboussure, se fait peur, puis se met à rire.","health+1,mood+3","","sport"],["抓小鴨","Attraper le canard","他抓住小鴨捏了捏，鴨子叫了一聲，他眼睛亮起來。","Il attrape le canard et le serre, le canard couine et ses yeux s'illuminent.","health+1,curiosity+2,talent+1","","curious"],["安靜泡著","Rester tranquille dans l'eau","他安安靜靜泡著，看水從指縫流走，像在想事情。","Il reste tranquille, regardant l'eau couler entre ses doigts, comme s'il réfléchissait.","health+1,grit+1,mood+2","","calm"]],{"tag":"play"}],
+ ["b-c1","baby","cloudy",["半夜醒來","Réveil en pleine nuit"],["夜裡三點，{name} 哭著醒來。窗外下著雨，房間暗暗的。","À trois heures du matin, {name} se réveille en pleurant. Il pleut dehors, la chambre est sombre."],[["大聲哭","Pleurer fort","媽媽很快就來了，抱著他搖，哭聲慢慢變小。","Maman arrive vite, le berce, et les pleurs diminuent doucement.","social+1,mood-4","family+2","shy"],["抓著包巾角哼哼","Gémir en serrant le lange","他抓著{item}哼哼唧唧，爸爸拍著他的背，他又睡著了。","Il gémit en serrant {item}, papa lui tapote le dos et il se rendort.","health-1,grit+1,mood-2","family+1","calm"],["睜眼看天花板","Regarder le plafond","他不哭了，睜著眼睛看天花板上的影子，看著看著睡著。","Il arrête de pleurer et regarde les ombres au plafond jusqu'à s'endormir.","health-1,curiosity+1,grit+1,mood-2","","calm"]],{"tag":"scared"}],
+ ["b-c2","baby","cloudy",["打預防針","Le vaccin"],["診所裡有陌生的味道。護士阿姨笑著，針筒在燈下閃了一下。","Le cabinet sent une odeur inconnue. L'infirmière sourit, la seringue brille sous la lumière."],[["大哭一場","Pleurer très fort","針扎下去，他大哭，媽媽抱緊他，在他耳邊一直說話。","L'aiguille pique, il pleure très fort, maman le serre et lui parle sans arrêt à l'oreille.","health-1,mood-5","family+2","shy"],["哭兩聲就停","Pleurer deux fois puis s'arrêter","他哭了兩聲，盯著護士阿姨的臉看，忘了哭。","Il pleure deux fois, puis fixe le visage de l'infirmière et oublie de pleurer.","health-1,grit+1,mood-3","","brave"],["緊抓媽媽的衣服","Serrer le vêtement de maman","小手抓著媽媽的衣服不放，身體抖了一下，忍住了。","Ses petites mains serrent le vêtement de maman, son corps tremble un peu, mais il tient bon.","health-1,grit+1,mood-4","family+1","stubborn"]],{"tag":"hurt"}],
+ ["b-c3","baby","cloudy",["肚子不舒服","Mal au ventre"],["{name} 的小臉皺成一團，腳縮起來，肚子脹脹的。","Le petit visage de {name} se crispe, ses jambes se replient : son ventre est gonflé."],[["哭著踢腳","Pleurer en donnant des coups de pied","爸爸幫他按摩肚子，慢慢地，他放了一個屁，舒服了。","Papa lui masse le ventre, et doucement, un petit pet le soulage.","health-2,mood-4","family+2","social"],["哼哼唧唧忍著","Gémir en tenant bon","他哼哼唧唧，媽媽抱著他走來走去，搖著搖著睡著了。","Il gémit, maman le promène dans ses bras et il s'endort en étant bercé.","health-2,grit+1,mood-4","family+1","calm"],["抓著包巾角","Serrer le coin du lange","他抓著{item}，臉埋進去，哭聲悶悶的，慢慢平靜。","Il serre {item} et enfouit son visage dedans, ses pleurs étouffés se calment peu à peu.","health-3,mood-4","family+1","gentle"]],{"tag":"sick"}],
+ ["b-c4","baby","cloudy",["陌生人抱抱","Dans les bras d'un inconnu"],["親戚來家裡做客，笑著伸手要抱{name}。那張臉他沒見過。","Un parent vient à la maison et tend les bras en souriant pour prendre {name}. Ce visage, il ne le connaît pas."],[["轉頭躲進媽媽懷裡","Se cacher contre maman","他把臉埋進媽媽肩膀，誰都不要，媽媽笑著說他認人了。","Il enfouit son visage dans l'épaule de maman, il ne veut personne d'autre, et maman rit : il reconnaît les gens maintenant.","social+1,mood-3","family+2","shy"],["盯著陌生人看","Fixer l'inconnu","他盯著那張臉看很久，像在研究，客人都被看得不好意思。","Il fixe ce visage longtemps, comme pour l'étudier, au point de gêner l'invité.","curiosity+1,social+1,mood-1","","curious"],["被抱過去也沒哭","Se laisser prendre sans pleurer","他被抱過去，看看媽媽，又看看客人，安安靜靜的。","On le prend dans les bras, il regarde maman, puis l'invité, tout tranquille.","social+1,grit+1,mood-1","","brave"]],{"tag":"scared"}],
+ ["b-c5","baby","cloudy",["學爬跌倒","Tomber en rampant"],["{name} 努力往前爬，想去拿遠處的球，手一滑，臉朝下趴在地墊上。","{name} rampe de toutes ses forces vers la balle au loin, sa main glisse et il tombe face contre le tapis."],[["哭著等媽媽","Pleurer en attendant maman","媽媽把他抱起來檢查，沒事，只是嚇到了。","Maman le prend et vérifie : rien de grave, juste une petite peur.","health-2,mood-4","family+2","shy"],["自己爬起來再試","Se relever et réessayer","他愣了一下，撐起身體，又往球的方向爬。","Il reste un moment immobile, puis se redresse et rampe encore vers la balle.","health-2,grit+2,mood-3","","stubborn"],["趴著看球","Rester allongé à regarder la balle","他趴在地墊上看球，休息一下，想想怎麼過去。","Il reste allongé sur le tapis à regarder la balle, se repose et réfléchit à comment y arriver.","health-2,curiosity+1,mood-2","","calm"]],{"tag":"hurt"}],
+ ["b-c6","baby","cloudy",["發燒的夜晚","Une nuit de fièvre"],["{name} 的額頭熱熱的，臉紅紅的，整個人軟軟的靠在媽媽身上。","Le front de {name} est chaud, ses joues sont rouges, il est tout mou contre maman."],[["黏著媽媽不放","Rester collé à maman","媽媽整夜抱著他，量體溫、擦汗，天亮時燒退了。","Maman le garde dans ses bras toute la nuit, prend sa température, essuie sa sueur, et au matin la fièvre est tombée.","health-3,mood-5","family+2","gentle"],["睡睡醒醒","Dormir par petits bouts","他睡一下醒一下，爸爸輪流抱著，輕輕拍他的背。","Il dort par petits bouts, papa prend le relais en lui tapotant doucement le dos.","health-3,grit+1,mood-5","family+2","calm"],["抓著包巾角睡","Dormir en serrant le lange","他抓著{item}，聞著熟悉的味道，睡得安穩一點。","Il serre {item}, respire son odeur familière et dort un peu plus paisiblement.","health-4,mood-4","family+1","calm"]],{"tag":"sick"}],
+ ["b-c7","baby","cloudy",["玩具被拿走","Le jouet pris"],["表姐來玩，拿走了{name}手裡的搖鈴。{name} 的手還舉在半空中。","Sa cousine vient jouer et prend le hochet des mains de {name}. Sa main reste en l'air."],[["大哭抗議","Pleurer pour protester","他大哭，表姐嚇一跳，把搖鈴還給他，還摸摸他的頭。","Il pleure très fort, sa cousine, surprise, lui rend le hochet et lui caresse la tête.","social+1,mood-2","","stubborn"],["看著表姐玩","Regarder sa cousine jouer","他看著表姐搖鈴，眼睛跟著聲音跑，好像也覺得好玩。","Il regarde sa cousine secouer le hochet, ses yeux suivent le son, comme s'il trouvait ça amusant aussi.","curiosity+1,social+1,mood-1","","gentle"],["去拿別的玩具","Prendre un autre jouet","他爬去拿旁邊的積木，玩了一會兒，眼睛還是瞄著搖鈴。","Il rampe jusqu'aux cubes à côté et joue un moment, les yeux toujours vers le hochet.","talent+1,grit+1,mood-1","","calm"]],{"tag":"argue"}],
+ ["b-c8","baby","cloudy",["雷聲","Le tonnerre"],["窗外轟隆一聲，雨打在玻璃上。{name} 全身抖了一下。","Un grand bruit dehors, la pluie tape contre la vitre. {name} sursaute de tout son corps."],[["哭著找媽媽","Pleurer en cherchant maman","媽媽抱著他站在窗邊，說那是天空在打鼓，哭聲慢慢停了。","Maman le tient près de la fenêtre et dit que c'est le ciel qui joue du tambour, les pleurs s'arrêtent peu à peu.","social+1,mood-4","family+2","shy"],["盯著窗外看","Regarder par la fenêtre","他盯著雨看，第二聲雷來時，他只是眨了眨眼。","Il regarde la pluie, et au deuxième coup de tonnerre, il cligne seulement des yeux.","curiosity+1,grit+1,mood-1","","brave"],["抓緊包巾角","Serrer fort le lange","他抓緊{item}，把臉靠在爸爸胸口，聽爸爸的心跳。","Il serre {item} et pose sa joue contre la poitrine de papa, à écouter son cœur.","grit+1,mood-2","family+2","gentle"]],{"tag":"scared"}]
+];
+
+/* ===== src/events-preschool.js ===== */
+/* preschool stage events. Format per event:
+   [id, stage, tileType, [titleZh,titleFr], [textZh,textFr],
+    [[labelZh,labelFr,resultZh,resultFr,fx,rel,flag], ...], {tag:"explore"}]
+   fx/rel: comma list like "health+2,mood-1". New stage = new file like this.
+   tag 情境標籤必填（字串或陣列），標籤與增減規則見 TAG_RULES，
+   不符合因果邏輯啟動時自動報錯（v0.7.15）。 */
+const EVENTS_PRESCHOOL=[
+ ["p-s1","preschool","sunny",["幼稚園的院子","La cour de la maternelle"],["院子裡有滑梯和沙坑，幾個小朋友在追泡泡。{name}站在門口，懷裡抱著{item}。","Dans la cour, il y a un toboggan et un bac à sable, des enfants courent après des bulles. {name} est près de la porte, {item} serré contre lui."],[["跑去追泡泡","Courir après les bulles","他跑進人群，和一個小朋友一起跳起來抓泡泡，兩個人笑成一團。","Il court dans le groupe et saute avec un autre enfant pour attraper les bulles, ils rient tous les deux.","health+2,social+2,mood+3","friend+2","social"],["先去玩沙","Aller d'abord au bac à sable","他在沙坑裡堆了一座小山，旁邊的小朋友遞給他一把鏟子。","Il construit une petite montagne de sable, et l'enfant à côté lui tend une pelle.","health+1,curiosity+1,talent+1","friend+1","art"],["站在旁邊看","Rester à côté pour regarder","他站在旁邊看大家玩，老師蹲下來陪他看了一會兒，他慢慢走近。","Il regarde les autres jouer, la maîtresse s'accroupit près de lui un moment, puis il s'approche doucement.","social+1,grit+1,mood-1","","shy"]],{"tag":"play"}],
+ ["p-s2","preschool","sunny",["畫畫課","Le cours de dessin"],["桌上有好多顏料。老師說：畫你最喜歡的東西。{name}拿起畫筆。","Il y a plein de peintures sur la table. La maîtresse dit : dessine ce que tu aimes le plus. {name} prend un pinceau."],[["畫一條紅色小毯子","Dessiner un doudou rouge","他畫了長長的{color}線條，說這是我的{item}，老師把畫貼在牆上。","Il dessine un long trait {color} et dit : c'est {item}. La maîtresse accroche le dessin au mur.","talent+2,mood+2","","art"],["畫全家人","Dessiner toute la famille","他畫了爸爸媽媽和自己，手牽著手，還畫了貓。","Il dessine papa, maman et lui-même main dans la main, et aussi le chat.","social+1,talent+2,mood+2","","gentle"],["把顏料混在一起","Mélanger toutes les couleurs","所有顏色混成深咖啡色，他盯著看，說這是夜晚的顏色。","Toutes les couleurs deviennent marron foncé, il regarde et dit : c'est la couleur de la nuit.","curiosity+2,talent+1,mood+2","","curious"]],{"tag":"study"}],
+ ["p-s3","preschool","sunny",["唱歌律動","Chanter et bouger"],["音樂響起來，小朋友們跟著老師拍手轉圈。{name}站在中間。","La musique commence, les enfants tapent des mains et tournent avec la maîtresse. {name} est au milieu."],[["大聲唱","Chanter fort","他唱得最大聲，雖然歌詞一半是自己編的，大家都笑了。","Il chante le plus fort, même si la moitié des paroles sont inventées, et tout le monde rit.","health+1,social+1,talent+2,mood+3","friend+2","music"],["專心跟動作","Suivre les gestes avec attention","他盯著老師的手，一步一步跟，居然全跟上了。","Il regarde les mains de la maîtresse et suit pas à pas, sans se tromper.","health+1,talent+2,grit+1","","stubborn"],["在旁邊打拍子","Battre la mesure sur le côté","他不跳舞，坐在旁邊用手打拍子，老師說他是小鼓手。","Il ne danse pas, il bat la mesure assis sur le côté, la maîtresse dit qu'il est le petit tambour.","social+1,talent+2,mood+3","","music"]],{"tag":"play"}],
+ ["p-s4","preschool","sunny",["種豆子","Planter un haricot"],["每個人分到一顆豆子和一個小杯子。{name}把豆子埋進土裡，澆了水。","Chacun reçoit un haricot et un petit gobelet. {name} enterre le haricot dans la terre et l'arrose."],[["每天去看","Aller le voir tous les jours","他每天第一件事就是去看杯子，第三天，冒出一點綠芽。","Chaque matin, il va d'abord voir son gobelet, et le troisième jour, une petite pousse verte apparaît.","health+1,curiosity+2,grit+1","","nature"],["幫朋友的也澆水","Arroser aussi celui de son ami","朋友請假，他幫忙澆了兩杯，老師說他很細心。","Son ami est absent, il arrose les deux gobelets, la maîtresse dit qu'il est attentionné.","health+1,curiosity+1,social+1","friend+2","gentle"],["挖出來看看","Le déterrer pour regarder","他忍不住挖出來看豆子變怎樣，老師笑著幫他重新埋好。","Il ne peut pas s'empêcher de le déterrer pour voir, la maîtresse l'aide en riant à le replanter.","health+1,curiosity+2,mood-2","","curious"]],{"tag":"explore"}],
+ ["p-s5","preschool","sunny",["院子裡跑步","Courir dans la cour"],["老師說跑到大樹那邊再跑回來。小朋友們排成一排，{name}蹲好姿勢。","La maîtresse dit de courir jusqu'au grand arbre et de revenir. Les enfants s'alignent, {name} se met en position."],[["拚命跑","Courir de toutes ses forces","他跑得臉紅紅的，不是第一名，但是笑得最開心。","Il court le visage tout rouge, il n'est pas premier, mais c'est lui qui rit le plus.","health+3,mood+3","","sport"],["陪跑得慢的朋友","Accompagner l'ami plus lent","他放慢腳步陪朋友一起跑，兩個人一起到終點。","Il ralentit pour courir avec son ami, et ils arrivent ensemble.","health+2,social+2,mood+3","friend+2","gentle"],["跑到一半看螞蟻","S'arrêter pour regarder les fourmis","他蹲下來看螞蟻搬餅乾屑，老師喊他才想起還在比賽。","Il s'accroupit pour regarder les fourmis porter des miettes, et la maîtresse doit l'appeler pour qu'il se souvienne de la course.","health+1,curiosity+1,mood+2","","nature"]],{"tag":"play"}],
+ ["p-s6","preschool","sunny",["說故事時間","L'heure de l'histoire"],["老師翻開大繪本，講一隻小熊找媽媽的故事。{name}坐在最前面。","La maîtresse ouvre un grand album et raconte l'histoire d'un petit ours qui cherche sa maman. {name} est assis devant."],[["聽得入迷","Écouter, fasciné","他眼睛眨都不眨，故事講完還坐著不動，像還在森林裡。","Il ne cligne même pas des yeux, et quand l'histoire finit, il reste assis comme s'il était encore dans la forêt.","curiosity+1,talent+2","","language"],["舉手問問題","Lever la main pour poser une question","他問：小熊為什麼不哭？老師想了想，認真回答他。","Il demande : pourquoi le petit ours ne pleure pas ? La maîtresse réfléchit et lui répond sérieusement.","curiosity+2,social+1,talent+1","","curious"],["學小熊走路","Imiter la marche de l'ours","休息時間他學小熊走路給大家看，全班笑翻了。","Pendant la pause, il imite la marche de l'ours devant tout le monde, toute la classe éclate de rire.","social+1,talent+1,mood+3","friend+2","perform"]],{"tag":"study"}],
+ ["p-s7","preschool","sunny",["積木塔","La tour de cubes"],["{name}和朋友一起疊積木，塔越來越高，快要碰到他的下巴了。","{name} empile des cubes avec son ami, la tour monte de plus en plus haut, presque jusqu'à son menton."],[["小心放上最後一塊","Poser le dernier cube avec soin","他屏住呼吸放上去，塔晃了晃，站住了，兩個人歡呼。","Il retient son souffle et le pose, la tour tremble puis tient, ils poussent un cri de joie.","talent+1,grit+1,mood+3","friend+2","stubborn"],["故意推倒重來","La faire tomber pour recommencer","他笑著推倒塔，說再蓋一座更大的，朋友也跟著笑。","Il fait tomber la tour en riant et dit qu'ils vont en construire une plus grande, son ami rit aussi.","social+1,mood+3","friend+2","brave"],["在塔旁邊蓋房子","Construire une maison à côté","他不疊高了，在旁邊蓋小房子，說塔是燈塔，房子要有人住。","Il arrête de monter et construit une petite maison à côté : la tour est un phare, il faut quelqu'un pour y habiter.","curiosity+1,talent+2","","art"]],{"tag":"play"}],
+ ["p-s8","preschool","sunny",["幫忙澆花","Aider à arroser les fleurs"],["老師請{name}幫忙澆窗邊的花。小水壺有點重，他雙手抱著。","La maîtresse demande à {name} d'arroser les fleurs près de la fenêtre. Le petit arrosoir est un peu lourd, il le tient à deux mains."],[["慢慢澆每一盆","Arroser chaque pot doucement","他一盆一盆慢慢澆，沒有灑出來，老師說他可以當小園丁。","Il arrose chaque pot doucement sans en renverser, la maîtresse dit qu'il peut être le petit jardinier.","health+1,curiosity+1,grit+1","","nature"],["澆太多，水流出來","Trop arroser, l'eau déborde","水從盆底流出來，他趕快拿抹布擦，老師說沒關係，植物喝飽了。","L'eau coule sous le pot, il prend vite un chiffon, la maîtresse dit que ce n'est pas grave, la plante a bien bu.","health+1,curiosity+1,grit+1,mood-1","","gentle"],["聞聞花香","Sentir les fleurs","他湊近聞花，說有太陽的味道，把{item}也湊過去給花聞。","Il approche son nez des fleurs et dit qu'elles sentent le soleil, puis il approche aussi {item} pour les faire sentir.","curiosity+1,mood+2","","nature"]],{"tag":"comfort"}],
+ ["p-s9","preschool","sunny",["生日派對","La fête d'anniversaire"],["班上有小朋友生日，老師端出蛋糕，大家唱生日快樂歌。","C'est l'anniversaire d'un enfant de la classe, la maîtresse apporte un gâteau et tout le monde chante."],[["大聲唱生日歌","Chanter fort la chanson","他唱得最大聲，壽星把第一塊蛋糕分給他。","Il chante le plus fort, et l'enfant dont c'est l'anniversaire lui donne la première part.","social+1,talent+1,mood+3","friend+2","music"],["把自己的餅乾分一半","Partager son biscuit en deux","他把點心餅乾掰一半給旁邊沒分到的小朋友。","Il casse son biscuit en deux pour l'enfant à côté qui n'en a pas eu.","social+2,mood+2","friend+2","gentle"],["盯著蠟燭看","Fixer les bougies","燭光搖啊搖，他看得入迷，差點忘了吹蠟燭要許願。","La flamme des bougies danse, il la regarde, fasciné, et oublie presque le vœu.","curiosity+1,mood+2","","calm"]],{"tag":"play"}],
+ ["p-c1","preschool","cloudy",["不想上學的早上","Un matin sans envie d'école"],["今天早上，{name}抱著媽媽的腿不放，說不要去幼稚園。","Ce matin, {name} s'accroche à la jambe de maman et dit qu'il ne veut pas aller à la maternelle."],[["哭著被老師牽進去","Entrer en pleurant, tenu par la maîtresse","老師牽他進去，他哭了一會兒，看到積木就慢慢停了。","La maîtresse le conduit à l'intérieur, il pleure un moment, puis voit les cubes et se calme peu à peu.","grit+1,mood-5","family+1","shy"],["說好放學第一個來接","Promettre de venir le chercher en premier","媽媽答應放學第一個到，他擦擦眼淚，自己走進教室。","Maman promet d'arriver la première à la sortie, il essuie ses larmes et entre seul dans la classe.","grit+2,mood-2","family+2","stubborn"],["帶著小毯子進教室","Entrer avec le doudou","他把{item}抱在懷裡進教室，像帶著家一起上學。","Il entre en serrant {item} contre lui, comme s'il emportait la maison à l'école.","grit+1,mood-2","family+1","gentle"]],{"tag":"scared"}],
+ ["p-c2","preschool","cloudy",["玩具被搶走","Le jouet arraché"],["{name}正在玩的紅色小車，被旁邊的小朋友一把拿走。","La petite voiture rouge avec laquelle {name} joue est prise d'un coup par l'enfant à côté."],[["大聲說那是我的","Dire fort : c'est à moi","他大聲說出來，老師走過來，讓兩個人輪流玩。","Il le dit fort, la maîtresse vient et ils jouent à tour de rôle.","social+1,grit+1,mood-2","friend+1","brave"],["哭著找老師","Pleurer et chercher la maîtresse","他哭著去找老師，老師陪他一起去把車要回來。","Il va pleurer près de la maîtresse, qui l'accompagne récupérer la voiture.","social+1,mood-4","","shy"],["去玩別的，等一下再回來","Jouer ailleurs et revenir plus tard","他先去玩積木，過一會兒小車沒人玩了，他默默拿回來。","Il va jouer aux cubes, et plus tard, quand personne n'utilise la voiture, il la reprend doucement.","curiosity+1,talent+1,grit+1,mood-1","","calm"]],{"tag":["argue","reconcile"]}],
+ ["p-c3","preschool","cloudy",["跌倒擦傷","Tomber et s'écorcher"],["在院子裡跑的時候，{name}跌倒了，膝蓋擦破皮，滲出一點血。","En courant dans la cour, {name} tombe et s'écorche le genou, ça saigne un petit peu."],[["哭著讓老師擦藥","Pleurer pendant que la maîtresse soigne","老師幫他擦藥貼繃帶，他哭著看，擦完就不哭了。","La maîtresse nettoie et met un pansement, il pleure en regardant, puis s'arrête.","health-2,mood-5","","shy"],["忍住眼淚自己站起來","Retenir ses larmes et se relever","他吸吸鼻子自己站起來，走去找老師，說我跌倒了。","Il renifle, se relève tout seul et va voir la maîtresse : je suis tombé.","health-2,grit+2,mood-4","","stubborn"],["朋友扶他起來","Son ami l'aide à se relever","朋友跑過來扶他，陪他去保健室，路上一直說話分散注意。","Son ami accourt pour l'aider et l'accompagne à l'infirmerie en parlant tout le long pour le distraire.","health-2,social+1,mood-3","friend+2","gentle"]],{"tag":"hurt"}],
+ ["p-c4","preschool","cloudy",["朋友不跟他玩","L'ami ne veut pas jouer"],["最好的朋友今天說要跟別人玩，不跟{name}玩。{name}站在原地。","Son meilleur ami dit qu'aujourd'hui il joue avec quelqu'un d'autre, pas avec {name}. {name} reste planté là."],[["自己去玩沙","Aller jouer seul au sable","他自己去沙坑，堆了一座城堡，後來有別的小朋友加入。","Il va seul au bac à sable, construit un château, et d'autres enfants finissent par le rejoindre.","health+1,social+1,grit+1,mood-2","friend+1","calm"],["去問為什麼","Aller demander pourquoi","他走過去問為什麼，朋友說今天想玩別的，明天再一起。","Il va demander pourquoi, son ami dit qu'il veut jouer à autre chose aujourd'hui, et demain ensemble.","social+1,grit+1,mood-2","friend+1","brave"],["坐在旁邊看大家玩","S'asseoir et regarder les autres","他坐在旁邊看，心裡酸酸的，老師遞給他一本繪本。","Il s'assoit et regarde, le cœur un peu serré, la maîtresse lui donne un album.","talent+1,mood-5","","shy"]],{"tag":"wait"}],
+ ["p-c5","preschool","cloudy",["午睡睡不著","Impossible de dormir à la sieste"],["午睡時間，教室暗暗的，大家都睡了，{name}睜著眼睛，想媽媽。","C'est l'heure de la sieste, la classe est sombre, tout le monde dort, {name} garde les yeux ouverts et pense à maman."],[["抱著小毯子躺好","Rester allongé en serrant le doudou","他抱著{item}，聞著家裡的味道，慢慢睡著了。","Il serre {item}, respire l'odeur de la maison et s'endort doucement.","health-1,grit+1,mood-2","family+1","calm"],["小聲哼歌","Fredonner doucement","他小聲哼媽媽唱過的歌，哼著哼著眼皮重了。","Il fredonne doucement la chanson de maman, et ses paupières deviennent lourdes.","health-1,talent+1,mood-1","family+1","music"],["躺著想事情","Réfléchir en restant allongé","他想著放學要跟媽媽說什麼，想了一串，睡著了。","Il prépare tout ce qu'il racontera à maman après l'école, et s'endort en y pensant.","health-1,curiosity+1,grit+1,mood-2","family+1","language"]],{"tag":"tired"}],
+ ["p-c6","preschool","cloudy",["畫不好","Le dessin raté"],["{name}想畫一隻貓，畫出來卻像一團毛線。旁邊的小朋友笑了。","{name} veut dessiner un chat, mais ça ressemble à une pelote de laine. L'enfant à côté rit."],[["把毛線畫成貓的玩具","Transformer la pelote en jouet du chat","他在旁邊補畫一隻小貓，說毛線是貓的玩具，老師說好有想像力。","Il dessine un petit chat à côté et dit que la pelote est son jouet, la maîtresse trouve ça plein d'imagination.","talent+2,grit+1,mood-1","","art"],["撕掉重畫","Déchirer et recommencer","他把紙揉掉，重新畫，這次慢慢畫，貓的耳朵出來了。","Il froisse la feuille et recommence lentement, cette fois les oreilles du chat apparaissent.","talent+1,grit+2,mood-2","","stubborn"],["難過地停筆","Poser le crayon, triste","他停下來看自己的畫，老師蹲下來說，貓本來就喜歡毛線呀。","Il s'arrête et regarde son dessin, la maîtresse s'accroupit : les chats aiment les pelotes, tu sais.","curiosity+1,talent+1,mood-4","","gentle"]],{"tag":"fail"}],
+ ["p-c7","preschool","cloudy",["下雨天不能出去","Jour de pluie, pas de cour"],["外面下大雨，今天不能去院子玩。小朋友們趴在窗邊看雨。","Il pleut fort dehors, impossible d'aller dans la cour aujourd'hui. Les enfants regardent la pluie à la fenêtre."],[["在窗上畫畫","Dessiner sur la vitre embuée","他在霧霧的玻璃上畫了一個太陽，說這樣就有晴天了。","Il dessine un soleil sur la vitre embuée et dit : comme ça, il fait beau.","talent+2,mood-1","","art"],["聽雨的聲音","Écouter le bruit de la pluie","他安靜聽雨打窗戶的聲音，說像很多小鼓。","Il écoute tranquillement la pluie contre la vitre et dit que ça ressemble à plein de petits tambours.","curiosity+1,talent+1,mood-2","","music"],["在教室搭帳篷","Faire une cabane dans la classe","他和朋友用椅子和布搭帳篷，在裡面講悄悄話。","Avec son ami, il fait une cabane avec des chaises et un tissu, et ils se racontent des secrets dedans.","health-1,curiosity+1,social+1,mood+2","friend+2","social"]],{"tag":["wait","play"]}],
+ ["p-ly1","preschool","lifeY",["全家野餐","Pique-nique en famille"],["星期天，爸爸媽媽帶{name}去公園野餐，墊子是{color}的，和{item}一樣。","Dimanche, papa et maman emmènent {name} pique-niquer au parc, la couverture est {color}, comme {item}."],[["幫忙擺食物","Aider à disposer la nourriture","他把飯糰一個一個排好，說這是食物火車。","Il aligne les boulettes de riz une par une et dit que c'est le train de la nourriture.","health+1,curiosity+1,social+1,mood+2","family+2","gentle"],["在草地上打滾","Rouler dans l'herbe","他滾來滾去，{item}也跟著滾，爸爸笑著拍照。","Il roule dans tous les sens, {item} roule avec lui, papa prend des photos en riant.","health+2,mood+3","family+2","sport"],["餵鴿子","Nourrir les pigeons","他把麵包屑撒在地上，鴿子圍過來，他屏住呼吸看。","Il répand des miettes de pain, les pigeons s'approchent et il retient son souffle pour les regarder.","health+1,curiosity+1,mood+2","family+1","nature"]],{"tag":"comfort"}],
+ ["p-ly2","preschool","lifeY",["和媽媽做餅乾","Faire des biscuits avec maman"],["廚房裡香香的。媽媽讓{name}用模型壓餅乾，一個星星、一個月亮。","La cuisine sent bon. Maman laisse {name} découper des biscuits avec des moules : une étoile, une lune."],[["認真壓每一個","Découper chacun avec soin","他壓得很認真，邊邊都整整齊齊，媽媽說他有耐心。","Il découpe avec beaucoup de soin, les bords sont nets, maman dit qu'il est patient.","talent+2,grit+1","family+2","stubborn"],["偷吃一口麵團","Goûter la pâte en cachette","他偷吃一小口，被媽媽發現，兩個人笑起來。","Il goûte un petit bout en cachette, maman le surprend et ils rient tous les deux.","social+1,mood+3","family+1","brave"],["做一個小毯子形狀的","En faire un en forme de doudou","他捏了一條長長的餅乾，說這是{item}，烤出來彎彎的。","Il façonne un long biscuit et dit que c'est {item}, il sort du four tout courbé.","talent+2,mood+2","family+1","art"]],{"tag":"comfort"}],
+ ["p-ly3","preschool","lifeY",["爸爸的腳踏車","Le vélo de papa"],["爸爸修好腳踏車，把{name}放在後座，沿著河邊慢慢騎。","Papa a réparé le vélo, il installe {name} sur le siège arrière et pédale doucement le long de la rivière."],[["張開手臂吹風","Ouvrir les bras dans le vent","風吹著他的臉，{item}飄起來，他說自己在飛。","Le vent souffle sur son visage, {item} flotte, il dit qu'il vole.","talent+1,mood+4","family+2","brave"],["數橋有幾座","Compter les ponts","他數經過的橋，數到五就亂了，爸爸陪他重數。","Il compte les ponts, se trompe après cinq, et papa recompte avec lui.","curiosity+2","family+1","curious"],["緊緊抱著爸爸","Serrer papa très fort","他抱緊爸爸的腰，臉貼在爸爸背上，覺得很安全。","Il serre la taille de papa et pose sa joue contre son dos, il se sent en sécurité.","social+1,mood+3","family+2","gentle"]],{"tag":"comfort"}],
+ ["p-ly4","preschool","lifeY",["奶奶來訪","La visite de mamie"],["奶奶提著一袋橘子來，坐在沙發上，要講她小時候的故事。","Mamie arrive avec un sac d'oranges, s'assoit sur le canapé et veut raconter des histoires de son enfance."],[["坐在奶奶旁邊聽","S'asseoir près de mamie pour écouter","他靠著奶奶聽，奶奶的手暖暖的，故事裡有河和牛。","Il écoute contre mamie, sa main est chaude, l'histoire parle d'une rivière et d'une vache.","curiosity+2,talent+1,mood+2","family+2","language"],["問好多問題","Poser plein de questions","他問個不停，奶奶笑著說你跟你媽媽小時候一樣。","Il pose des questions sans arrêt, mamie rit et dit qu'il est comme sa maman petite.","curiosity+2,social+1,talent+1","family+2","curious"],["把小毯子給奶奶看","Montrer le doudou à mamie","他把{item}拿給奶奶，奶奶摸了摸，說這顏色襯你。","Il montre {item} à mamie, elle le touche et dit que cette couleur lui va bien.","social+1,mood+2","family+2","gentle"]],{"tag":"comfort"}],
+ ["p-ly5","preschool","lifeY",["朋友來家裡玩","Un ami vient jouer à la maison"],["幼稚園的朋友第一次來家裡。{name}把玩具都搬出來，像開商店。","Son ami de maternelle vient à la maison pour la première fois. {name} sort tous ses jouets, comme un magasin."],[["把最喜歡的玩具借他","Lui prêter son jouet préféré","他把紅色小車借給朋友，兩個人在地板上賽車。","Il prête sa petite voiture rouge à son ami et ils font des courses sur le sol.","health+1,social+2,mood+3","friend+2","gentle"],["帶朋友參觀房間","Faire visiter sa chambre","他帶朋友看他的床、他的畫、他的{item}掛的地方。","Il montre à son ami son lit, ses dessins et l'endroit où pend {item}.","curiosity+1,social+1","friend+2","social"],["一起躲進被子帳篷","Se cacher sous une cabane de couvertures","兩個人躲在被子裡講悄悄話，媽媽送餅乾進來。","Ils se cachent sous les couvertures pour se raconter des secrets, maman leur apporte des biscuits.","social+1,mood+3","friend+2","social"]],{"tag":"play"}],
+ ["p-ly6","preschool","lifeY",["新鞋子","Les nouvelles chaussures"],["舊鞋太小了。媽媽帶{name}買新鞋，店裡有一雙{color}的。","Les anciennes chaussures sont trop petites. Maman emmène {name} en acheter, il y en a une paire {color} dans le magasin."],[["選和小毯子同色的","Choisir la couleur du doudou","他選了{color}那雙，說和{item}是一套的，走路都用跳的。","Il choisit la paire {color} et dit qu'elle va avec {item}, il marche en sautillant.","talent+1,mood+3","family+1","art"],["在店裡試跑","Essayer de courir dans le magasin","他在店裡小跑一圈，說這雙跑得快，媽媽笑著結帳。","Il fait un petit tour en courant dans le magasin et dit que celles-ci courent vite, maman paie en riant.","health+2,mood+3","family+1","sport"],["捨不得舊鞋","Avoir du mal à quitter les anciennes","他抱著舊鞋，媽媽說我們把它洗乾淨收起來，當紀念。","Il serre ses anciennes chaussures, maman dit qu'ils vont les laver et les garder en souvenir.","grit+1,mood-1","family+2","gentle"]],{"tag":"daily"}],
+ ["p-lb1","preschool","lifeB",["感冒在家","Rhume à la maison"],["{name}感冒了，鼻子塞住，整天躺在沙發上，{item}蓋在身上。","{name} est enrhumé, le nez bouché, il reste toute la journée sur le canapé avec {item} sur lui."],[["乖乖喝水休息","Boire de l'eau et se reposer","他喝了很多水，睡了一覺，傍晚精神好一點了。","Il boit beaucoup d'eau, fait une sieste, et le soir il va un peu mieux.","health-2,mood-4","family+2","calm"],["要媽媽講故事","Demander une histoire à maman","媽媽講了三個故事，他聽著聽著睡著了。","Maman raconte trois histoires, il s'endort en écoutant.","health-3,talent+1,mood-3","family+2","language"],["想去幼稚園玩","Vouloir aller jouer à la maternelle","他說想去上學，媽媽說身體好了再去，朋友會等你。","Il dit qu'il veut aller à l'école, maman répond qu'il ira quand il ira mieux, ses amis l'attendront.","health-4,grit+1,mood-4","family+1","social"]],{"tag":"sick"}],
+ ["p-lb2","preschool","lifeB",["爸媽吵架了","Papa et maman se disputent"],["晚上，爸爸媽媽在廚房說話聲音越來越大。{name}在房間裡聽見了。","Le soir, les voix de papa et maman deviennent de plus en plus fortes dans la cuisine. {name} les entend depuis sa chambre."],[["抱著小毯子躲進被子","Se cacher sous la couverture avec le doudou","他抱著{item}躲進被子，過一會兒聲音停了，媽媽來親他晚安。","Il se cache sous la couverture en serrant {item}, les voix s'arrêtent, et maman vient lui dire bonne nuit.","grit+1,mood-5","family-1","gentle"],["走出去站在中間","Sortir et se placer entre eux","他走出去站在兩個人中間，爸爸媽媽愣住，聲音小下來，抱了抱他。","Il sort et se place entre eux, papa et maman s'arrêtent, baissent la voix et le prennent dans leurs bras.","social+1,grit+1,mood-3","family+1","brave"],["第二天問媽媽","Demander à maman le lendemain","第二天他問媽媽你們為什麼吵架，媽媽蹲下來說，大人也會意見不同，但我們愛你。","Le lendemain, il demande pourquoi ils se sont disputés, maman s'accroupit et explique que les adultes aussi ne sont pas toujours d'accord, mais qu'ils l'aiment.","curiosity+1,social+1,mood-2","family+2","curious"]],{"tag":["argue","comfort"]}],
+ ["p-lb3","preschool","lifeB",["小毯子不見了","Le doudou a disparu"],["放學回家，{name}發現{item}不見了。書包裡沒有，懷裡也沒有。","En rentrant de l'école, {name} découvre que {item} a disparu. Pas dans le cartable, pas dans ses bras."],[["哭著要回去找","Pleurer et vouloir y retourner","爸爸陪他走回幼稚園，在院子的長椅上找到了，他抱著不放。","Papa l'accompagne à la maternelle, on la retrouve sur le banc de la cour, il la serre sans la lâcher.","grit+1,mood-2","family+2","stubborn"],["仔細想放在哪裡","Réfléchir à où il l'a laissée","他想了想，說午睡時放在枕頭邊，老師第二天幫他找到了。","Il réfléchit et dit qu'il l'a laissée près de l'oreiller à la sieste, la maîtresse la retrouve le lendemain.","curiosity+1,grit+1,mood-3","","calm"],["晚上睡不著","Ne pas arriver à dormir le soir","沒有{item}他睡不著，媽媽把自己的小毯子借他，說先代替一晚。","Sans {item}, il n'arrive pas à dormir, maman lui prête le sien pour une nuit.","health-1,mood-5","family+2","gentle"]],{"tag":"fail"}],
+ ["p-lb4","preschool","lifeB",["好朋友搬家了","Le meilleur ami déménage"],["老師說，{name}最好的朋友要搬到很遠的城市，下星期就不來了。","La maîtresse dit que le meilleur ami de {name} déménage dans une ville lointaine et ne viendra plus la semaine prochaine."],[["畫一張畫送他","Lui offrir un dessin","他畫了兩個人手牽手，朋友把畫收進書包，說會貼在新房間。","Il dessine deux enfants main dans la main, son ami met le dessin dans son cartable et dit qu'il l'accrochera dans sa nouvelle chambre.","social+1,talent+1,mood-2","friend+2","art"],["最後一天一起玩沙","Jouer au sable le dernier jour","最後一天他們一起堆了最大的城堡，誰都沒說再見。","Le dernier jour, ils construisent le plus grand château de sable, sans se dire au revoir.","social+1,mood-3","friend+2","gentle"],["回家哭了一場","Pleurer en rentrant à la maison","他回家哭了，媽媽抱著他，說想念一個人，表示你們是真的好朋友。","Il pleure en rentrant, maman le serre et dit que si quelqu'un nous manque, c'est que c'était un vrai ami.","grit+1,mood-5","family+2","gentle"]],{"tag":"wait"}],
+ ["p-lb5","preschool","lifeB",["媽媽加班晚歸","Maman rentre tard du travail"],["天黑了，媽媽還沒回家。爸爸煮了麵，{name}一直看門口。","Il fait nuit et maman n'est pas encore rentrée. Papa a fait des nouilles, {name} regarde sans arrêt la porte."],[["幫爸爸擺碗筷","Aider papa à mettre la table","他把碗筷擺好，留一個位置給媽媽，說媽媽回來就能吃。","Il met la table et garde une place pour maman, pour qu'elle puisse manger dès son retour.","social+1,grit+1,mood-2","family+2","gentle"],["在門口等","Attendre près de la porte","他坐在門口小椅子上等，聽到鑰匙聲就跳起來。","Il attend assis sur la petite chaise près de la porte, et saute dès qu'il entend la clé.","grit+1,mood-4","family-2","stubborn"],["畫一張畫放桌上","Laisser un dessin sur la table","他畫了媽媽回家的樣子放在桌上，自己先去睡了。","Il dessine maman qui rentre, laisse le dessin sur la table et va se coucher.","talent+2,mood-1","family+1","art"]],{"tag":"wait"}]
+];
+
+/* ===== src/events-elementary.js ===== */
+/* elementary stage events: 36 rounds, grades 1-6.
+   Tile types: schoolY/schoolB (learning, teacher, classmates),
+   hobbyY/hobbyB (interests), lifeY/lifeB (family, pocket money, body).
+   Same row format as baby/preschool, plus a 7th meta object:
+   {scene:"classroom|yard|hobby|home", cast:"all", npc:["middleaged","girl"],
+    tag:"study"}  tag 情境標籤必填，規則見 TAG_RULES（v0.7.15）。
+   fx may include money+3 / money-2 (pocket money in euros).
+   flag may be an interest key (music/art/sport/nature/craft/language):
+   it also accumulates into p.interests for the stage summary. */
+const EVENTS_ELEMENTARY=[
+ ["e-sy1","elementary","schoolY",["開學第一天","La rentrée"],["教室裡坐滿新同學，老師請每個人站起來介紹自己。輪到{name}了。","La classe est pleine de nouveaux camarades, la maîtresse demande à chacun de se présenter. C'est au tour de {name}."],[["大聲說出名字和喜歡的東西","Dire fort son prénom et ce qu'on aime","他說完，全班拍手，旁邊的同學對他笑。","Après sa présentation, toute la classe applaudit et le camarade à côté lui sourit.","social+2,mood+3","friend+2","social"],["小聲說，說完趕快坐下","Le dire doucement et se rasseoir vite","聲音有點小，老師溫柔地請他再說一次，這次大家都聽見了。","Sa voix est un peu petite, la maîtresse lui demande gentiment de répéter, et cette fois tout le monde entend.","social+1,grit+1,mood-2","","shy"],["先介紹書包上的小毯子","Présenter d'abord le doudou du cartable","他說這是陪他上學的{item}，好幾個同學說自己也有。","Il dit que {item} l'accompagne à l'école, et plusieurs camarades disent qu'ils en ont un aussi.","social+1,mood+2","friend+1","gentle"]],{"scene":"classroom","cast":"all","tag":"daily"}],
+ ["e-sy2","elementary","schoolY",["學寫自己的名字","Écrire son prénom"],["老師在黑板上寫字，{name}握著鉛筆，一筆一畫學寫自己的名字。","La maîtresse écrit au tableau, {name} tient son crayon et apprend à écrire son prénom, trait par trait."],[["慢慢寫，寫得很整齊","Écrire lentement et proprement","他寫完抬頭看，老師在旁邊畫了一顆小星星。","Quand il relève la tête, la maîtresse dessine une petite étoile à côté.","curiosity+1,talent+1,grit+2,mood+2","","stubborn"],["寫錯了擦掉重寫","Effacer et recommencer","橡皮擦擦出一個小洞，他換一頁重新寫，這次對了。","La gomme fait un petit trou, il change de page et recommence, cette fois c'est juste.","curiosity+1,grit+1,mood-3","","stubborn"],["在旁邊畫一個小圖案","Dessiner un petit motif à côté","名字旁邊多了一朵花，老師說這是他的簽名。","Une fleur apparaît à côté du prénom, la maîtresse dit que c'est sa signature.","talent+2,mood+2","","art"]],{"scene":"classroom","tag":"study"}],
+ ["e-sy3","elementary","schoolY",["數學小測驗","Le petit contrôle de maths"],["桌上是加法測驗，{name}看著題目，手指在桌下偷偷數。","Sur la table, un contrôle d'additions. {name} regarde les questions et compte discrètement sous la table."],[["一題一題慢慢算","Calculer lentement, une par une","他算得很慢，但每一題都檢查過，交卷時很有把握。","Il calcule lentement mais vérifie chaque réponse, et rend sa copie avec confiance.","curiosity+2,grit+2,mood+1","","calm"],["先寫會的，難的放最後","Commencer par les faciles","他先寫完簡單的，最後回頭想難題，居然想出來了。","Il finit d'abord les faciles, puis revient aux difficiles et trouve la réponse.","curiosity+3,mood+3","","curious"],["寫完幫旁邊同學檢查","Aider le camarade à côté à vérifier","他小聲提醒同學一題算錯了，同學改過來，說謝謝。","Il signale doucement une erreur à son camarade, qui corrige et dit merci.","curiosity+1,social+1","friend+2","gentle"]],{"scene":"classroom","npc":["elementary",null],"tag":"study"}],
+ ["e-sy4","elementary","schoolY",["老師請他幫忙","La maîtresse demande de l'aide"],["下課時，老師請{name}幫忙把作業本發給全班，還說他做事很可靠。","À la récréation, la maîtresse demande à {name} de distribuer les cahiers à toute la classe, en disant qu'on peut compter sur lui."],[["一本一本發好","Distribuer chaque cahier avec soin","他照名字一本一本發，沒有發錯，老師點點頭。","Il distribue les cahiers un par un, sans se tromper, la maîtresse approuve.","social+1,grit+1,mood+2","","gentle"],["發的時候跟同學打招呼","Saluer chaque camarade en distribuant","他發一本說一句話，教室裡笑聲不斷。","Il dit un mot à chacun en distribuant, et la classe rit beaucoup.","social+1,mood+2","friend+1","social"],["有點緊張，發得很慢","Être un peu nerveux et aller lentement","他發得很慢，但全部發完了，心裡鬆一口氣。","Il va lentement, mais il termine tout et soupire de soulagement.","grit+1,mood-2","","shy"]],{"scene":"classroom","npc":["middleaged","girl"],"tag":"comfort"}],
+ ["e-sy5","elementary","schoolY",["交換貼紙","Échanger des autocollants"],["下課時間，同學拿出一本貼紙簿，問{name}要不要交換。","À la récréation, un camarade sort son album d'autocollants et demande à {name} s'il veut échanger."],[["用最喜歡的那張交換","Échanger son autocollant préféré","他有點捨不得，但換到一張閃亮的，兩個人都很開心。","Il hésite un peu, mais reçoit un autocollant brillant, et tous les deux sont ravis.","social+1,mood+2","friend+2","gentle"],["先看對方有什麼再決定","Regarder d'abord ce qu'il propose","他一頁一頁慢慢看，選了一張小貓的。","Il regarde page par page et choisit un petit chat.","curiosity+1,social+1","friend+1","nature"],["把多的一張送給他","Lui offrir un autocollant en double","他把重複的那張送出去，同學說下次換他送。","Il offre son double, et son camarade dit que la prochaine fois ce sera son tour.","social+1,mood+2","friend+2","gentle"]],{"scene":"yard","npc":["elementary",null],"tag":"play"}],
+ ["e-sy6","elementary","schoolY",["朗讀課文","Lire le texte à voix haute"],["國語課，老師請{name}站起來朗讀課文，全班安靜下來。","En cours de lecture, la maîtresse demande à {name} de lire le texte à voix haute, toute la classe se tait."],[["慢慢讀，聲音清楚","Lire lentement, d'une voix claire","他讀得很順，老師說他的聲音讓故事活起來了。","Il lit avec fluidité, la maîtresse dit que sa voix fait vivre l'histoire.","social+1,talent+2,mood+2","","language"],["讀錯一個字，停下來重讀","Se tromper, s'arrêter et relire","他停下來看清楚再讀，老師說這樣很好。","Il s'arrête, regarde bien et relit, la maîtresse dit que c'est très bien.","grit+1,mood-2","","stubborn"],["學故事裡動物的聲音","Imiter la voix de l'animal de l'histoire","他學小熊說話，全班笑出來，老師也笑了。","Il imite la voix du petit ours, toute la classe rit, la maîtresse aussi.","social+1,talent+1,mood+3","friend+2","perform"]],{"scene":"classroom","tag":"study"}],
+ ["e-sy7","elementary","schoolY",["班級合唱練習","La répétition de la chorale"],["音樂教室裡，全班一起練習校慶要唱的歌，{name}站在第二排。","Dans la salle de musique, toute la classe répète la chanson de la fête de l'école, {name} est au deuxième rang."],[["跟著大家一起唱","Chanter avec tout le monde","聲音合在一起很好聽，他唱得越來越大聲。","Les voix ensemble sont belles, il chante de plus en plus fort.","social+1,talent+2,mood+2","friend+1","music"],["專心聽自己的聲部","Écouter attentivement sa partie","他仔細聽旁邊同學的聲音，慢慢跟上節奏。","Il écoute bien la voix du camarade à côté et suit le rythme peu à peu.","talent+3,grit+1","","music"],["唱錯了跟著笑","Se tromper et rire avec les autres","他唱錯一句，自己先笑出來，老師說沒關係，再來一次。","Il se trompe sur une phrase et rit le premier, la maîtresse dit que ce n'est pas grave, on recommence.","social+1,talent+1,mood+2","friend+1","brave"]],{"scene":"hobby","cast":"all","tag":"study"}],
+ ["e-sy8","elementary","schoolY",["自然課的種子","Les graines du cours de sciences"],["自然課上，每個人分到一杯土和幾顆種子。{name}把種子埋好，寫上名字。","En sciences, chacun reçoit un pot de terre et quelques graines. {name} les enterre et écrit son prénom."],[["每天澆水記錄","Arroser et noter chaque jour","他每天記錄高度，筆記本畫滿小芽。","Il note la hauteur chaque jour, son cahier se remplit de petites pousses.","health+1,curiosity+2,talent+1,grit+1","","nature"],["和同學比賽誰長得快","Comparer avec un camarade","兩個人每天量，笑著說自己的比較高。","Ils mesurent chaque jour en riant, chacun dit que la sienne est plus grande.","curiosity+1,social+1,mood+2","friend+1","nature"],["對著種子說話","Parler aux graines","他小聲說快快長大，同學聽見也跟著說。","Il murmure : poussez vite, et son camarade l'entend et fait pareil.","health+1,curiosity+1,mood+2","","gentle"]],{"scene":"classroom","tag":"study"}],
+ ["e-sb1","elementary","schoolB",["忘記帶作業","Le devoir oublié"],["早上打開書包，{name}發現作業本留在家裡的桌上。老師正走進教室。","En ouvrant son cartable le matin, {name} découvre que son cahier de devoirs est resté sur la table à la maison. La maîtresse entre dans la classe."],[["主動跟老師說","Le dire tout de suite à la maîtresse","他小聲說明，老師說下次記得，明天補交。","Il explique doucement, la maîtresse dit de ne pas oublier la prochaine fois et de le rendre demain.","social+1,grit+1,mood-3","","brave"],["緊張得不敢說","Ne pas oser le dire","他整堂課坐立不安，放學才鼓起勇氣說出來。","Il reste inquiet pendant tout le cours, et trouve le courage de le dire après l'école.","grit+1,mood-5","","shy"],["下課打電話回家","Appeler à la maison à la récréation","媽媽說會送來，他鬆一口氣，說下次自己檢查書包。","Maman dit qu'elle va l'apporter, il est soulagé et promet de vérifier son cartable lui-même.","social+1,grit+1,mood-1","family+2","calm"]],{"scene":"classroom","npc":["middleaged","girl"],"tag":"punish"}],
+ ["e-sb2","elementary","schoolB",["考試粗心","Une erreur d'inattention"],["測驗發回來，{name}發現有兩題不是不會，是看錯題目。","Le contrôle est rendu, {name} voit que deux réponses sont fausses non par ignorance, mais parce qu'il a mal lu les questions."],[["把錯題抄下來訂正","Recopier et corriger les erreurs","他一題一題訂正，寫下下次要圈出關鍵字。","Il corrige une par une et note de souligner les mots importants la prochaine fois.","curiosity+1,grit+2,mood-2","","stubborn"],["難過地把考卷收起來","Ranger la copie, triste","他把考卷折好放進書包，回家路上一直想。","Il plie la copie dans son cartable et y pense tout le chemin du retour.","grit+1,mood-5","","calm"],["去問老師怎麼檢查","Demander à la maîtresse comment vérifier","老師教他做完先遮住答案重算一次，他點點頭。","La maîtresse lui apprend à cacher ses réponses et à recalculer, il approuve.","curiosity+2,social+1,mood-1","","curious"]],{"scene":"classroom","tag":"fail"}],
+ ["e-sb3","elementary","schoolB",["和朋友吵架","Une dispute avec un ami"],["下課玩遊戲時，{name}和最好的朋友為了規則吵起來，兩個人都不說話了。","À la récréation, {name} se dispute avec son meilleur ami à propos des règles du jeu, et ils ne se parlent plus."],[["先開口說對不起","Dire pardon en premier","他走過去說對不起，朋友愣了一下，也說自己也有錯。","Il va le voir et dit pardon, son ami, surpris, dit qu'il a aussi eu tort.","social+2,grit+1,mood-1","friend+1","brave"],["等對方先來找他","Attendre que l'autre vienne","他等了一天，心裡悶悶的，隔天朋友遞給他一顆糖。","Il attend une journée, le cœur serré, et le lendemain son ami lui donne un bonbon.","social+1,mood-4","friend-2","stubborn"],["請老師幫忙說清楚","Demander à la maîtresse d'aider","老師讓兩個人輪流說，說完發現是誤會。","La maîtresse les laisse parler à tour de rôle, et ils découvrent que c'était un malentendu.","curiosity+1,social+1,mood-1","friend+1","gentle"]],{"scene":"yard","npc":["elementary",null],"tag":["argue","reconcile"]}],
+ ["e-sb4","elementary","schoolB",["上課被提醒","Rappelé à l'ordre en classe"],["上課時{name}一直和旁邊同學說話，老師停下來看著他。","Pendant le cours, {name} parle sans arrêt avec son voisin, la maîtresse s'arrête et le regarde."],[["馬上安靜，專心聽課","Se taire et écouter","他坐好聽課，發現後面的內容其實很有趣。","Il s'assoit bien et écoute, et découvre que la suite est en fait très intéressante.","curiosity+1,grit+1,mood-3","","calm"],["臉紅，低頭看課本","Rougir et baisser la tête","他臉熱熱的，整堂課不敢再說話。","Ses joues chauffent, il n'ose plus parler de tout le cours.","grit+1,mood-5","","shy"],["下課去跟老師道歉","S'excuser auprès de la maîtresse","他下課去說對不起，老師說知道就好。","À la récréation, il va s'excuser, la maîtresse dit que c'est bien de le reconnaître.","social+1,grit+1,mood-3","","brave"]],{"scene":"classroom","npc":["middleaged","girl"],"tag":"punish"}],
+ ["e-sb5","elementary","schoolB",["午餐打翻了","Le déjeuner renversé"],["餐廳裡，{name}端著餐盤走，湯灑出來，衣服濕了一片。","À la cantine, {name} porte son plateau, la soupe se renverse et mouille ses vêtements."],[["自己拿抹布擦乾淨","Prendre un chiffon et nettoyer","他擦桌子擦地板，同學幫忙拿紙巾。","Il essuie la table et le sol, un camarade apporte des serviettes.","health+1,social+1,grit+1,mood-2","friend+2","gentle"],["站在原地想哭","Rester planté, au bord des larmes","他愣住，老師走過來輕聲說沒關係，先去換衣服。","Il reste figé, la maîtresse vient et dit doucement que ce n'est pas grave, d'abord changer de vêtements.","social+1,mood-4","","shy"],["笑著說湯也想放假","Rire : la soupe voulait des vacances","他一句話逗笑旁邊的人，大家一起幫忙收拾。","Sa phrase fait rire les voisins, et tout le monde aide à ranger.","social+1,mood-1","friend+2","perform"]],{"scene":"classroom","cast":"all","tag":"fail"}],
+ ["e-sb6","elementary","schoolB",["默寫錯很多","Beaucoup de fautes à la dictée"],["默寫本發回來，紅字比黑字還多。{name}看著本子，肩膀垂下來。","Le cahier de dictée est rendu, il y a plus de rouge que de noir. {name} regarde son cahier, les épaules tombantes."],[["回家每天練五個字","S'entraîner à la maison, cinq mots par jour","他每天練一點，下一週錯字少了一半。","Il s'entraîne un peu chaque jour, et la semaine suivante il y a moitié moins de fautes.","curiosity+2,grit+3,mood-2","","stubborn"],["把本子藏進書包最底下","Cacher le cahier au fond du cartable","他不想給媽媽看，但晚上還是拿出來了，媽媽沒有罵他。","Il ne veut pas le montrer à maman, mais le soir il le sort quand même, et maman ne le gronde pas.","social+1,mood-4","family+2","shy"],["問同學怎麼記字","Demander à un camarade comment mémoriser","同學教他把字拆開編故事，他覺得很有趣。","Son camarade lui apprend à découper les mots en histoires, il trouve ça amusant.","curiosity+2,social+1,talent+1,mood-2","friend+1","language"]],{"scene":"home","npc":["middleaged","girl"],"tag":"fail"}],
+ ["e-sb7","elementary","schoolY",["新同學還不熟","Le nouveau camarade"],["班上來了新同學，坐在{name}旁邊，整天不太說話。","Un nouveau camarade arrive dans la classe, assis à côté de {name}, il parle très peu de la journée."],[["主動介紹學校","Lui faire visiter l'école","他帶新同學看圖書館和操場，新同學慢慢笑了。","Il lui montre la bibliothèque et la cour, le nouveau commence à sourire.","social+2,mood+2","friend+2","gentle"],["借他一枝鉛筆","Lui prêter un crayon","新同學忘記帶鉛筆，他默默遞過去一枝。","Le nouveau a oublié son crayon, il lui en tend un en silence.","social+1,mood+1","friend+2","gentle"],["先觀察，怕說錯話","Observer d'abord, de peur de mal dire","他觀察了一天，發現新同學也喜歡畫畫，明天再聊。","Il observe une journée et découvre que le nouveau aime aussi dessiner, ils parleront demain.","curiosity+1,social+1,mood-1","","shy"]],{"scene":"classroom","npc":["elementary",null],"tag":"comfort"}],
+ ["e-hy1","elementary","hobbyY",["敲木琴","Le xylophone"],["音樂課，老師發下木琴。{name}敲下第一個音，聲音清清亮亮。","En musique, la maîtresse distribue des xylophones. {name} frappe la première note, le son est clair et lumineux."],[["照著譜慢慢敲","Suivre la partition lentement","他一格一格敲，整首曲子敲完了。","Il frappe note par note et termine toute la mélodie.","talent+3,grit+1,mood+1","","music"],["自己編一段旋律","Inventer une petite mélodie","他敲出下雨的聲音，老師請他敲給全班聽。","Il joue le bruit de la pluie, la maîtresse lui demande de jouer pour toute la classe.","talent+2,mood+3","","music"],["和同學合奏","Jouer en duo avec un camarade","兩個人一人敲一半，配合得剛剛好。","Chacun joue une moitié, et ça s'accorde parfaitement.","social+1,talent+2,mood+2","friend+2","music"]],{"scene":"hobby","tag":"study"}],
+ ["e-hy2","elementary","hobbyY",["畫校園","Dessiner l'école"],["美術課到校園寫生。{name}坐在大樹下，看著校舍和花圃。","Le cours d'art se fait dans la cour. {name} est assis sous le grand arbre, devant le bâtiment et les fleurs."],[["畫大樹和校舍","Dessiner l'arbre et le bâtiment","他畫得很仔細，連窗邊的花都畫進去。","Il dessine avec soin, même les fleurs aux fenêtres.","health+1,curiosity+1,talent+3","","art"],["畫同學玩耍的樣子","Dessiner les camarades qui jouent","畫裡全是跑來跑去的人，老師說很有生命力。","Son dessin est plein d'enfants qui courent, la maîtresse dit qu'il est plein de vie.","health+1,social+1,talent+2","friend+1","art"],["用很多很多顏色","Utiliser plein de couleurs","天空是粉紅色的，他說這是他心裡的學校。","Le ciel est rose, il dit que c'est l'école dans son cœur.","talent+2,mood+2","","art"]],{"scene":"yard","tag":"explore"}],
+ ["e-hy3","elementary","hobbyY",["足球練習","L'entraînement de football"],["放學後，{name}參加足球練習。教練說今天練傳球。","Après l'école, {name} va à l'entraînement de football. L'entraîneur dit qu'aujourd'hui on travaille les passes."],[["認真練傳球","Travailler les passes avec soin","他傳得越來越準，隊友對他比讚。","Ses passes deviennent de plus en plus précises, ses coéquipiers lèvent le pouce.","health+3,social+1,mood+2","friend+2","sport"],["拚命跑，追每一顆球","Courir après chaque ballon","他跑得滿頭汗，笑得最開心。","Il court en transpirant, et rit plus que tout le monde.","health+3,mood+3","","sport"],["幫忙撿球、擺角錐","Aider à ramasser les ballons","他幫教練收器材，教練說他是好幫手。","Il aide l'entraîneur à ranger le matériel, qui dit qu'il est un bon assistant.","health+2,social+1,mood+1","","gentle"]],{"scene":"yard","cast":"all","tag":"play"}],
+ ["e-hy4","elementary","hobbyY",["種向日葵","Planter un tournesol"],["{name}在花圃角落種下向日葵種子，每天放學都去看。","{name} plante des graines de tournesol au coin du parterre et va les voir chaque jour après l'école."],[["量一量長多高","Mesurer sa hauteur","他用手掌量，發現比昨天高了一點。","Il mesure avec sa main et voit qu'elle a grandi un peu depuis hier.","health+1,curiosity+2,grit+1","","nature"],["畫下它每天的樣子","La dessiner chaque jour","筆記本裡有一排小向日葵，越畫越大。","Dans son cahier, une rangée de petits tournesols de plus en plus grands.","curiosity+1,talent+2","","art"],["請朋友一起澆水","Arroser avec un ami","兩個人輪流澆水，約好開花時一起看。","Ils arrosent à tour de rôle et se promettent de regarder la fleur ensemble.","health+1,curiosity+1,social+1,mood+2","friend+2","nature"]],{"scene":"yard","tag":"explore"}],
+ ["e-hy5","elementary","hobbyY",["紙飛機比賽","Le concours d'avions en papier"],["下課時間，大家摺紙飛機比賽誰飛得遠。{name}摺了一架尖尖的。","À la récréation, tout le monde plie des avions en papier pour voir qui vole le plus loin. {name} en plie un bien pointu."],[["仔細調整機翼","Ajuster les ailes avec soin","他試飛三次，調整角度，第四次飛過整片操場。","Il essaie trois fois, ajuste l'angle, et la quatrième fois l'avion traverse toute la cour.","health+1,curiosity+1,grit+1,mood+3","","craft"],["教同學怎麼摺","Apprendre aux camarades à plier","他一步一步教，旁邊圍了一圈人。","Il explique étape par étape, entouré d'un cercle de camarades.","social+1,talent+1","friend+1","craft"],["在機身上畫圖案","Dessiner sur l'avion","他的飛機畫了星星，飛起來像流星。","Son avion est décoré d'étoiles, il vole comme une étoile filante.","talent+2,mood+2","","art"]],{"scene":"yard","cast":"all","tag":"play"}],
+ ["e-hy6","elementary","hobbyY",["圖書角的恐龍書","Le livre de dinosaures"],["圖書角新到一本恐龍圖鑑，{name}翻開就停不下來。","Un nouveau livre sur les dinosaures arrive au coin bibliothèque, {name} l'ouvre et ne peut plus s'arrêter."],[["借回家慢慢看","L'emprunter pour la maison","他登記借書，晚上在被窩裡看完一整章。","Il l'emprunte et lit un chapitre entier sous la couette le soir.","curiosity+3,talent+1,mood+2","","language"],["把恐龍畫下來","Dessiner les dinosaures","他照著圖鑑畫了一隻長脖子恐龍，貼在教室牆上。","Il dessine un dinosaure au long cou d'après le livre et l'accroche au mur de la classe.","curiosity+1,talent+2","","art"],["講給同學聽","Le raconter aux camarades","下課他講恐龍的故事，圍了一圈聽眾。","À la récréation, il raconte les dinosaures, entouré d'auditeurs.","social+1,talent+1,mood+2","friend+1","language"]],{"scene":"hobby","tag":"explore"}],
+ ["e-hy7","elementary","hobbyY",["做木頭小船","Fabriquer un petit bateau en bois"],["勞作課用木片和膠水做小船。{name}把船帆塗成紅色，和{item}一樣。","En travaux manuels, on fabrique un petit bateau avec des morceaux de bois et de la colle. {name} peint la voile en rouge, comme {item}."],[["慢慢黏，黏得很牢","Coller lentement et solidement","他的船放進水裡真的浮起來了，全班歡呼。","Son bateau flotte vraiment sur l'eau, toute la classe applaudit.","talent+2,grit+1,mood+3","","craft"],["幫同學扶著木片","Tenir les morceaux pour un camarade","他幫忙扶，同學黏，兩艘船一起完成。","Il tient pendant que son camarade colle, les deux bateaux sont finis ensemble.","social+1,talent+2","friend+2","craft"],["在船身寫上名字","Écrire son prénom sur la coque","他寫下名字，說這是他的第一艘船。","Il écrit son prénom et dit que c'est son premier bateau.","talent+1,mood+2","","craft"]],{"scene":"hobby","tag":"study"}],
+ ["e-hb1","elementary","hobbyB",["練琴練不好","Le piano difficile"],["回家練琴，同一段彈了十次還是錯。{name}的手停在琴鍵上。","À la maison, le même passage de piano est faux après dix essais. Les mains de {name} s'arrêtent sur les touches."],[["放慢速度，一小節一小節練","Ralentir, mesure par mesure","他放慢十倍，終於彈順了，鬆一口氣。","Il ralentit beaucoup, et finit par le jouer sans faute, soulagé.","talent+2,grit+2,mood-2","","music"],["先休息，去喝杯水","Faire une pause et boire de l'eau","他休息五分鐘回來，手指好像自己記住了。","Il fait une pause de cinq minutes, et ses doigts semblent s'en souvenir tout seuls.","talent+1,mood-1","","calm"],["氣得想放棄","Avoir envie d'abandonner","他趴在鋼琴上，媽媽說不想彈就先停一天，明天再說。","Il pose la tête sur le piano, maman dit d'arrêter pour aujourd'hui et de voir demain.","grit+1,mood-5","family+1","stubborn"]],{"scene":"hobby","npc":["middleaged","girl"],"tag":"fail"}],
+ ["e-hb2","elementary","hobbyB",["畫畫比賽沒得獎","Pas de prix au concours de dessin"],["畫畫比賽公布結果，{name}的畫沒有被選上。得獎的畫貼在走廊上。","Les résultats du concours de dessin sont affichés, le dessin de {name} n'a pas été choisi. Les dessins primés sont dans le couloir."],[["仔細看得獎的畫","Regarder attentivement les dessins primés","他一張一張看，發現人家顏色塗得很均勻。","Il les regarde un par un et voit que les couleurs sont très régulières.","curiosity+1,grit+1,mood-3","","art"],["把自己的畫帶回家貼牆上","Ramener son dessin et l'accrocher à la maison","媽媽把畫貼在冰箱上，說這是她最喜歡的。","Maman accroche le dessin sur le frigo et dit que c'est son préféré.","social+1,mood-1","family+2","art"],["難過一整天","Être triste toute la journée","他整天悶悶的，晚上決定下次再試。","Il reste morose toute la journée, et le soir décide de réessayer la prochaine fois.","grit+1,mood-5","","stubborn"]],{"scene":"classroom","tag":"fail"}],
+ ["e-hb3","elementary","hobbyB",["足球比賽輸了","Le match perdu"],["班際足球賽，{name}的班級以一分之差輸了。大家坐在草地上喘氣。","Au tournoi de football entre classes, la classe de {name} perd d'un seul point. Tout le monde souffle sur l'herbe."],[["和隊友擊掌，說下次贏回來","Taper dans la main des coéquipiers","他一個一個擊掌，說下次我們贏回來。","Il tape dans la main de chacun et dit : la prochaine fois, on gagnera.","health+1,social+1,grit+1,mood-2","friend+2","sport"],["坐在草地上哭","Pleurer assis sur l'herbe","他哭了一會兒，隊友坐在旁邊陪他，什麼都不說。","Il pleure un moment, ses coéquipiers restent assis près de lui sans rien dire.","health+1,social+1,mood-5","friend+1","gentle"],["想想輸在哪裡","Réfléchir à la défaite","他想了想，說我們傳球太慢，下次要練。","Il réfléchit et dit : nos passes étaient trop lentes, il faudra s'entraîner.","health+1,curiosity+1,grit+1,mood-3","","sport"]],{"scene":"yard","cast":"all","tag":"fail"}],
+ ["e-hb4","elementary","hobbyB",["花枯了","La fleur fanée"],["放假回來，{name}種的花枯了，葉子垂垂的。","Après les vacances, la fleur plantée par {name} est fanée, les feuilles pendent."],[["澆水看看能不能救","Arroser pour essayer de la sauver","他澆了水等三天，冒出一片新葉子。","Il arrose et attend trois jours, une nouvelle feuille apparaît.","curiosity+1,grit+1,mood-1","","nature"],["把種子收集起來","Récolter les graines","他小心收好種子，說春天再種一次。","Il garde les graines avec soin et dit qu'il replantera au printemps.","curiosity+1,grit+1,mood-2","","nature"],["難過地把花盆洗乾淨","Laver le pot, triste","他洗乾淨花盆，放在窗邊，等下一次。","Il lave le pot et le pose près de la fenêtre, en attendant la prochaine fois.","grit+1,mood-4","","gentle"]],{"scene":"yard","tag":"fail"}],
+ ["e-hb5","elementary","hobbyB",["模型倒了","La maquette tombée"],["{name}花了一個星期做的城堡模型，被風吹倒了，塔斷成兩截。","La maquette de château que {name} a faite en une semaine est tombée à cause du vent, la tour est cassée en deux."],[["慢慢修好它","La réparer lentement","他黏了又黏，塔站回來了，還多了一扇窗。","Il recolle patiemment, la tour tient à nouveau, avec une fenêtre en plus.","talent+1,grit+3,mood-3","","craft"],["改建成別的東西","La transformer en autre chose","倒掉的城堡變成山洞，裡面住著小龍。","Le château tombé devient une grotte où vit un petit dragon.","curiosity+1,talent+2,mood-2","","craft"],["哭著不想再做了","Pleurer et ne plus vouloir continuer","他哭了很久，爸爸陪他坐著，說作品壞了，心意還在。","Il pleure longtemps, papa reste près de lui et dit que l'œuvre est cassée, mais l'intention reste.","social+1,mood-5","family+2","gentle"]],{"scene":"home","npc":["middleaged","boy"],"tag":"fail"}],
+ ["e-hb6","elementary","hobbyB",["借的書弄濕了","Le livre emprunté mouillé"],["下雨天，書包進水，{name}借的圖書館書濕了一角。","Un jour de pluie, l'eau entre dans le cartable et mouille un coin du livre emprunté à la bibliothèque par {name}."],[["主動跟圖書館老師說","Le dire à la bibliothécaire","他小聲說明，老師說晾乾就好，下次用塑膠袋裝。","Il explique doucement, elle dit de le faire sécher et d'utiliser un sac plastique la prochaine fois.","social+1,grit+1,mood-3","","brave"],["回家用吹風機慢慢吹乾","Le sécher lentement à la maison","他一頁一頁吹乾，書變得皺皺的，但能看了。","Il sèche page par page, le livre est froissé mais lisible.","curiosity+1,grit+1,mood-2","","craft"],["用零用錢賠一本新的","Racheter un exemplaire avec son argent de poche","他拿出存的零用錢，雖然心疼，但心裡踏實了。","Il sort son argent de poche économisé, ça lui fait mal au cœur, mais il se sent en paix.","grit+1,mood-3,money-4","","stubborn"]],{"scene":"hobby","tag":"fail"}],
+ ["e-hb7","elementary","hobbyB",["跳繩一直絆倒","La corde à sauter qui accroche"],["體育課跳繩，{name}跳三下就絆倒，旁邊同學已經跳五十下了。","En sport, à la corde à sauter, {name} trébuche après trois sauts, pendant que son voisin en est déjà à cinquante."],[["放慢節奏重新來","Recommencer plus lentement","他數著一、二、三，慢慢跳到十下。","Il compte un, deux, trois, et arrive lentement à dix sauts.","health+1,grit+2,mood-2","","sport"],["請同學教他訣竅","Demander le truc à un camarade","同學說手腕轉小圈，他試了，真的比較順。","Son camarade dit de tourner les poignets en petits cercles, il essaie et ça marche mieux.","health+1,social+1,mood-1","friend+2","sport"],["坐在旁邊看大家跳","S'asseoir et regarder les autres","他看了一會兒，發現大家跳繩的姿勢都不一樣。","Il regarde un moment et remarque que chacun saute différemment.","curiosity+1,mood-4","","calm"]],{"scene":"yard","tag":"fail"}],
+ ["e-ly1","elementary","lifeY",["第一筆零用錢","Le premier argent de poche"],["星期天，媽媽給{name}零用錢，說這是你的，自己決定怎麼用。","Dimanche, maman donne à {name} son argent de poche et dit : c'est à toi, décide toi-même comment l'utiliser."],[["全部存進撲滿","Tout mettre dans la tirelire","他把錢投進撲滿，搖一搖，聽見叮噹聲，笑了。","Il met l'argent dans la tirelire, la secoue, entend le tintement et sourit.","grit+1,mood+2","family+1","calm"],["買一本想要很久的貼紙","Acheter les autocollants voulus depuis longtemps","他買了貼紙，貼在筆記本封面，每天看都開心。","Il achète les autocollants et les colle sur son cahier, il est content chaque fois qu'il le voit.","talent+1,mood+3,money-2","","art"],["一半存起來，一半花","Économiser la moitié, dépenser l'autre","他分好兩堆，說這樣兩邊都開心。","Il fait deux tas et dit que comme ça, les deux côtés sont contents.","grit+1,mood+2,money-1","","curious"]],{"scene":"home","npc":["middleaged","girl"],"tag":"daily"}],
+ ["e-ly2","elementary","lifeY",["幫鄰居澆花","Arroser les fleurs de la voisine"],["鄰居奶奶出門旅行，請{name}幫忙澆陽台的花，說會給他一點零用錢。","La voisine part en voyage et demande à {name} d'arroser les fleurs de son balcon, contre un peu d'argent de poche."],[["每天認真澆","Arroser sérieusement chaque jour","他每天去澆，花開得很好，奶奶回來給他零用錢和餅乾。","Il y va chaque jour, les fleurs sont belles, et à son retour la voisine lui donne de l'argent et des biscuits.","grit+1,mood+2,money+3","","nature"],["澆花的時候跟花說話","Parler aux fleurs en arrosant","他邊澆邊說話，覺得花好像聽得懂。","Il parle aux fleurs en arrosant, comme si elles comprenaient.","curiosity+1,mood+3,money+3","","gentle"],["請朋友一起幫忙，分一半給他","Demander à un ami et partager","兩個人一起澆，零用錢一人一半，奶奶說你們真懂事。","Ils arrosent à deux et partagent l'argent, la voisine dit qu'ils sont très raisonnables.","social+1,mood+2,money+2","friend+2","gentle"]],{"scene":"yard","npc":["elementary",null],"tag":"comfort"}],
+ ["e-ly3","elementary","lifeY",["全家去市集","Le marché en famille"],["星期六全家去市集，{name}帶著自己的零用錢，攤位上有好多東西。","Samedi, toute la famille va au marché, {name} emporte son argent de poche, les étals sont pleins de choses."],[["買一顆蘋果請全家吃","Acheter une pomme pour toute la famille","他買了蘋果切成四份，爸爸說這是最好吃的。","Il achète une pomme coupée en quatre, papa dit que c'est la meilleure.","health+1,social+1,mood+2,money-1","family+1","gentle"],["看中一個小木雕，存錢再買","Repérer une petite sculpture et économiser","他問了價錢，決定存兩個星期再來買。","Il demande le prix et décide d'économiser deux semaines avant de l'acheter.","health+1,grit+1,mood-1","","craft"],["買一束花送媽媽","Acheter des fleurs pour maman","他把花藏在背後，媽媽驚喜地抱住他。","Il cache les fleurs derrière son dos, maman, surprise, le prend dans ses bras.","social+1,mood+3,money-3","family+2","gentle"]],{"scene":"yard","cast":"all","tag":"comfort"}],
+ ["e-ly4","elementary","lifeY",["牙齒搖了","La dent qui bouge"],["{name}的門牙搖搖晃晃，吃蘋果的時候掉了下來。","La dent de devant de {name} bouge, et elle tombe en mangeant une pomme."],[["把牙齒放在枕頭下","Mettre la dent sous l'oreiller","他把牙齒放好，期待牙仙子來，睡得特別香。","Il place la dent et s'endort en attendant la petite souris, d'un sommeil très profond.","curiosity+1,mood+3","","calm"],["照鏡子看自己的缺口","Regarder le trou dans le miroir","他對鏡子笑，缺口漏風，說話都變好笑。","Il sourit dans le miroir, le trou laisse passer l'air et sa voix devient drôle.","social+1,mood+3","","perform"],["有點怕流血","Avoir un peu peur du sang","他含著水漱口，媽媽說新牙很快會長出來。","Il se rince la bouche, maman dit que la nouvelle dent poussera vite.","grit+1,mood-3","family+1","shy"]],{"scene":"home","tag":"daily"}],
+ ["e-ly5","elementary","lifeY",["不用輔助輪了","Sans les petites roues"],["爸爸把腳踏車的輔助輪拆掉，扶著{name}在公園練習。","Papa enlève les petites roues du vélo et tient {name} pour s'entraîner au parc."],[["爸爸放手，自己騎出去","Papa lâche, il roule tout seul","他騎出去好遠才發現爸爸早就放手了，大聲歡呼。","Il roule loin avant de découvrir que papa a lâché depuis longtemps, et crie de joie.","health+3,mood+4","family+1","sport"],["跌倒了爬起來再試","Tomber, se relever et réessayer","他跌了兩次，膝蓋擦傷，第三次騎穩了。","Il tombe deux fois, s'écorche le genou, et la troisième fois il tient en équilibre.","health-2,grit+2,mood+2","","stubborn"],["先沿著草地慢慢練","S'entraîner lentement sur l'herbe","草地軟軟的，他慢慢練，越來越穩。","L'herbe est douce, il s'entraîne lentement et devient de plus en plus stable.","health+2,grit+1,mood+2","family+1","calm"]],{"scene":"yard","npc":["middleaged","boy"],"tag":"success"}],
+ ["e-ly6","elementary","lifeY",["幫忙做晚餐","Aider à préparer le dîner"],["媽媽在廚房忙，{name}搬小椅子站上去幫忙洗菜、攪拌。","Maman est occupée dans la cuisine, {name} monte sur une petite chaise pour laver les légumes et remuer."],[["認真洗每一片菜葉","Laver chaque feuille avec soin","他洗得很乾淨，媽媽說今天的菜特別甜。","Il les lave très bien, maman dit que les légumes sont particulièrement doux aujourd'hui.","health+1,social+1,grit+1,mood+2","family+2","gentle"],["偷偷嘗一口湯","Goûter la soupe en cachette","他嘗了一口說少一點鹽，媽媽笑著加了。","Il goûte et dit qu'il manque un peu de sel, maman en ajoute en riant.","health+1,curiosity+2,mood+2","family+1","curious"],["擺好全家的碗筷","Mettre la table pour toute la famille","他把碗筷排整齊，還放了小花在桌上。","Il aligne les bols et les baguettes, et pose même une petite fleur sur la table.","social+1,talent+1,mood+2","family+1","art"]],{"scene":"home","npc":["middleaged","girl"],"tag":"comfort"}],
+ ["e-ly7","elementary","lifeY",["生日派對","La fête d'anniversaire"],["{name}生日，朋友們來家裡，桌上有蛋糕和氣球。","C'est l'anniversaire de {name}, ses amis sont à la maison, il y a un gâteau et des ballons sur la table."],[["許願吹蠟燭","Faire un vœu et souffler les bougies","他閉眼許願，一口氣吹熄蠟燭，大家拍手。","Il ferme les yeux, fait un vœu et souffle toutes les bougies d'un coup, tout le monde applaudit.","health+1,social+1,mood+4","friend+1","perform"],["把蛋糕分給每個人","Partager le gâteau avec chacun","他切蛋糕分給大家，自己留最小塊。","Il coupe le gâteau pour tout le monde et garde la plus petite part.","social+2,mood+2","friend+2","gentle"],["用零用錢買小禮物回送朋友","Offrir de petits cadeaux aux amis avec son argent","他買了小卡片送朋友，說謝謝你們來。","Il achète de petites cartes pour ses amis et dit merci d'être venus.","social+1,mood+2,money-3","friend+2","gentle"]],{"scene":"home","cast":"all","tag":"play"}],
+ ["e-ly8","elementary","lifeY",["褲子變短了","Le pantalon trop court"],["早上穿褲子，{name}發現褲腳到腳踝上面了，他長高了。","En mettant son pantalon le matin, {name} voit que le bas arrive au-dessus des chevilles : il a grandi."],[["靠牆量身高做記號","Se mesurer contre le mur","爸爸在牆上畫線，比上次高了三公分。","Papa trace un trait sur le mur, trois centimètres de plus que la dernière fois.","health+2,mood+2","family+1","sport"],["去買新褲子，自己挑顏色","Acheter un nouveau pantalon, choisir la couleur","他挑了藍色的，說穿起來像大哥哥大姐姐。","Il choisit un pantalon bleu et dit qu'il a l'air d'un grand.","social+1,mood+2","family+1","art"],["把舊褲子送給鄰居弟弟","Donner l'ancien pantalon au petit voisin","他把洗乾淨的褲子送出去，鄰居媽媽說謝謝。","Il donne le pantalon lavé, la maman du voisin dit merci.","social+1,mood+2","","gentle"]],{"scene":"home","tag":"daily"}],
+ ["e-lb1","elementary","lifeB",["感冒請假","Absent pour un rhume"],["{name}感冒了，躺在沙發上，聽見外面同學放學的聲音。","{name} est enrhumé, allongé sur le canapé, il entend les camarades sortir de l'école dehors."],[["乖乖休息喝水","Se reposer et boire de l'eau","他睡了一覺，傍晚好多了，媽媽煮了粥。","Il fait une sieste, le soir il va mieux, maman a fait de la bouillie de riz.","health-2,mood-4","family+2","calm"],["請朋友幫忙抄功課","Demander à un ami de copier les devoirs","朋友把功課帶來，還畫了一個笑臉在旁邊。","Son ami apporte les devoirs avec un sourire dessiné à côté.","health-3,social+1,mood-3","friend+2","gentle"],["想去上學，捨不得缺席","Vouloir aller à l'école malgré tout","他說想去，媽媽說身體好了再去，大家會等你。","Il dit qu'il veut y aller, maman répond d'attendre d'aller mieux, tout le monde l'attendra.","health-4,grit+1,mood-4","family+1","social"]],{"scene":"home","tag":"sick"}],
+ ["e-lb2","elementary","lifeB",["零用錢花光了","L'argent de poche dépensé"],["{name}把零用錢全買了糖果，現在口袋空空，看中的書買不起了。","{name} a dépensé tout son argent de poche en bonbons, ses poches sont vides et le livre qu'il voulait est trop cher maintenant."],[["決定下次先存一半","Décider d'économiser la moitié la prochaine fois","他在筆記本寫下計畫，畫了一個撲滿。","Il écrit son plan dans son cahier et dessine une tirelire.","grit+1,mood-3","","stubborn"],["和朋友分享剩下的糖","Partager les bonbons restants","他把糖分給朋友，說至少大家都甜甜的。","Il partage les bonbons avec ses amis et dit qu'au moins tout le monde a quelque chose de sucré.","social+1,mood-2","friend+1","gentle"],["幫忙做家事賺一點回來","Aider à la maison pour regagner un peu","他掃地、倒垃圾，媽媽給他一點零用錢。","Il balaie et sort les poubelles, maman lui donne un peu d'argent de poche.","health+1,grit+1,mood-1,money+2","family+1","craft"]],{"scene":"home","tag":"fail"}],
+ ["e-lb3","elementary","lifeB",["想買的玩具太貴","Le jouet trop cher"],["商店櫥窗裡有{name}想要很久的玩具，價錢是他零用錢的三倍。","Dans la vitrine, il y a le jouet que {name} veut depuis longtemps, il coûte trois fois son argent de poche."],[["存錢慢慢買","Économiser pour l'acheter","他算了算，要存六個星期，他決定試試看。","Il calcule : six semaines d'économies, il décide d'essayer.","grit+1,mood-1","","stubborn"],["求爸爸媽媽買","Demander à papa et maman","爸媽說可以幫忙一半，另一半自己存，他點頭。","Ses parents proposent de payer la moitié, à lui d'économiser l'autre, il accepte.","social+1,grit+1,mood-1","family+1","gentle"],["看看就好，回家自己做一個","Le regarder, puis en fabriquer un à la maison","他回家用紙箱做了一個，雖然不一樣，但很得意。","À la maison, il en fabrique un en carton, différent mais il en est fier.","talent+2,grit+1,mood-1","","craft"]],{"scene":"yard","npc":["middleaged","boy"],"tag":"wait"}],
+ ["e-lb4","elementary","lifeB",["做惡夢","Un cauchemar"],["半夜，{name}做惡夢醒來，心跳得很快，房間暗暗的。","En pleine nuit, {name} se réveille d'un cauchemar, le cœur battant, la chambre est sombre."],[["抱著小毯子深呼吸","Serrer le doudou et respirer","他抱著{item}慢慢呼吸，心跳慢下來，又睡著了。","Il serre {item} et respire lentement, son cœur se calme et il se rendort.","grit+1,mood-3","","calm"],["去敲爸媽的門","Aller frapper à la porte des parents","媽媽開門抱他，說夢是假的，媽媽是真的。","Maman ouvre la porte, le prend dans ses bras et dit : le rêve est faux, maman est vraie.","social+1,mood-2","family+2","shy"],["開小燈看一會兒書","Allumer la veilleuse et lire un peu","他看了一會兒圖畫書，眼睛重了，睡著了。","Il lit un album un moment, ses yeux deviennent lourds et il s'endort.","health-1,curiosity+1,mood-1","","language"]],{"scene":"home","tag":"scared"}],
+ ["e-lb5","elementary","lifeB",["肚子痛","Mal au ventre à l'école"],["上課上到一半，{name}肚子痛，趴在桌上。","Au milieu du cours, {name} a mal au ventre et pose la tête sur la table."],[["舉手告訴老師","Lever la main et le dire à la maîtresse","老師帶他去保健室休息，喝了溫水好多了。","La maîtresse l'emmène à l'infirmerie, un verre d'eau tiède le soulage.","health-3,social+1,mood-4","","brave"],["忍著不說","Ne rien dire et tenir bon","他忍了一節課，放學回家才說，媽媽心疼地抱他。","Il tient pendant tout le cours et ne le dit qu'à la maison, maman le serre, le cœur serré.","health-5,grit+1,mood-5","family+2","stubborn"],["朋友陪他去保健室","Un ami l'accompagne à l'infirmerie","朋友扶著他慢慢走，路上一直講笑話。","Son ami l'aide à marcher lentement en racontant des blagues.","health-3,social+1,mood-3","friend+2","gentle"]],{"scene":"classroom","npc":["elementary",null],"tag":"sick"}],
+ ["e-lb6","elementary","lifeB",["外套不見了","La veste disparue"],["放學時，{name}發現外套不見了，衣帽架上沒有，教室裡也沒有。","À la sortie, {name} découvre que sa veste a disparu, elle n'est ni au porte-manteau ni dans la classe."],[["沿著今天走過的地方找","Refaire le chemin de la journée","他在操場長椅上找到了，原來下課脫在那裡。","Il la retrouve sur le banc de la cour, il l'avait enlevée à la récréation.","health+1,curiosity+2,grit+1,mood-1","","curious"],["去失物招領處問","Aller aux objets trouvés","失物處有好多外套，他找到自己的，鬆一口氣。","Il y a plein de vestes aux objets trouvés, il retrouve la sienne, soulagé.","grit+1,mood-2","","calm"],["回家跟媽媽說","Le dire à maman à la maison","媽媽說下次在外套寫名字，陪他一起寫。","Maman dit d'écrire son prénom sur la veste la prochaine fois, et l'écrit avec lui.","social+1,grit+1,mood-2","family+2","gentle"]],{"scene":"yard","tag":"fail"}],
+ ["e-lb7","elementary","lifeB",["放學等很久","Attendre longtemps après l'école"],["放學了，同學一個一個被接走，{name}還在校門口等。","L'école est finie, les camarades partent un par un, {name} attend encore devant le portail."],[["坐在台階上看書等","S'asseoir sur les marches et lire","他看完一章書，媽媽跑著來，說對不起塞車了。","Il finit un chapitre, maman arrive en courant : pardon, il y avait des embouteillages.","curiosity+1,grit+1,mood-3","family-1","language"],["和門房伯伯聊天","Discuter avec le gardien","門房伯伯陪他等，講學校以前的故事。","Le gardien attend avec lui et raconte des histoires de l'école d'autrefois.","social+1,mood-1","","curious"],["心裡有點慌，抱緊書包","Être un peu inquiet, serrer son cartable","他抱著書包等，看到媽媽的身影就跑過去。","Il attend en serrant son cartable, et court dès qu'il voit maman.","grit+1,mood-5","family-2","shy"]],{"scene":"yard","tag":"wait"}]
+];
+
+const EVENTS=[...EVENTS_BABY,...EVENTS_PRESCHOOL,...EVENTS_ELEMENTARY];
+/* ===== 事件情境標籤與邏輯驗證器（v0.7.15，Lila 定案）=====
+   每個事件必須在 meta（第 7 欄）標記情境標籤 tag：字串或陣列，
+   如 {"tag":"hurt"}、{"tag":["argue","reconcile"]}。沒標、或標了
+   規則表裡沒有的標籤，啟動時直接報錯。
+   TAG_RULES 是唯一登記處：新標籤必須同時在表裡寫規則才准用，
+   只在事件裡寫新標籤不寫規則，會被當未知標籤報錯。
+   規則欄位：zh 名稱；hard＝絕對不可為正，同事件其他標籤也救不回來
+   （受傷就是不可健康+、心情+；治療照顧只是少跌）；soft＝不可為正，
+   但同事件若真的有別的情境發生（吵架後和好、等待時玩別的），
+   該標籤的 ok 可以挽回；ok＝這個情境能合理帶來的正向。
+   格子規則：陰天/藍格是挫折事件，標籤必須包含至少一個挫折標籤，
+   且每個選項至少一個減項（挫折本身真的發生，應對可以挽回學到
+   東西，但不能全是收穫）；晴天/黃格不可只有挫折標籤。
+   成功得獎心情可正，但不可五屬性全正。
+   啟動時全量掃描，違規逐條 console.error（事件 id:選項編號＋原因）。
+   自測假事件：console 裡跑 __lifeValidateEvents([假事件]) 即可。 */
+const TAG_RULES={
+ hurt:{zh:"受傷",hard:["health","mood"]},
+ sick:{zh:"生病",hard:["health","mood"]},
+ punish:{zh:"被罵被提醒",hard:["mood"]},
+ fail:{zh:"失敗挫折",hard:["mood"]},
+ allnight:{zh:"熬夜",hard:["health"],ok:["curiosity","talent","grit"]},
+ tired:{zh:"疲累睡不好",hard:["health"],soft:["mood"]},
+ argue:{zh:"吵架衝突",soft:["family","friend","mood"]},
+ wait:{zh:"等待落空",soft:["mood"]},
+ scared:{zh:"害怕不安",soft:["mood"]},
+ study:{zh:"努力學習",ok:["curiosity","talent","grit"]},
+ play:{zh:"玩耍放鬆",ok:["health","mood","social","family","friend"]},
+ explore:{zh:"探索發現",ok:["curiosity","talent","health","mood"]},
+ success:{zh:"成功得獎",ok:["mood","talent","grit","social"]},
+ comfort:{zh:"陪伴幫助",ok:["family","friend","mood","social"]},
+ reconcile:{zh:"和好",ok:["family","friend","mood","social"]},
+ daily:{zh:"日常小事",ok:["mood","social","family","friend"]}
+};
+const SETBACK_TAGS=["hurt","sick","punish","fail","argue","wait","scared","tired","allnight"];
+const ATTR_KEYS=["health","curiosity","social","talent","grit"];
+const KEY_ZH={health:"健康",curiosity:"好奇",social:"社交",talent:"才能",grit:"毅力",
+ mood:"心情",money:"零用錢",family:"家人親近",friend:"朋友親近"};
+function eventTags(ev){const t=ev[6]&&ev[6].tag;return t?(Array.isArray(t)?t:[t]):[];}
+function parseFxStr(str){
+ const out={};if(!str)return out;
+ str.split(",").forEach(part=>{const m=part.trim().match(/^(\w+)([+-]\d+)$/);
+   if(m)out[m[1]]=parseInt(m[2],10);});
+ return out;
+}
+function validateEvents(list){
+ const errors=[];
+ const fxKeys=ATTR_KEYS.concat(["mood","money"]);
+ (list||EVENTS).forEach(ev=>{
+  const tags=eventTags(ev);
+  if(!tags.length)
+   errors.push(ev[0]+" 沒標情境標籤 tag（每個事件都要標，標籤與規則見 TAG_RULES）");
+  tags.forEach(tag=>{
+   if(!TAG_RULES[tag])
+    errors.push(ev[0]+" 情境標籤「"+tag+"」不在規則表裡（新標籤要同時在 TAG_RULES 寫規則才准用）");
+  });
+  const known=tags.filter(tag=>TAG_RULES[tag]);
+  const blue=(ev[2]==="cloudy"||ev[2].endsWith("B"));
+  if(blue&&known.length&&!known.some(tag=>SETBACK_TAGS.includes(tag)))
+   errors.push(ev[0]+" 陰天/藍格是挫折事件，標籤必須包含至少一個挫折標籤（現在只有 "+
+     known.map(tag=>TAG_RULES[tag].zh).join("、")+"）");
+  if(!blue&&known.length&&known.every(tag=>SETBACK_TAGS.includes(tag)))
+   errors.push(ev[0]+" 晴天/黃格不可只有挫折標籤（"+
+     known.map(tag=>TAG_RULES[tag].zh).join("、")+"），挫折事件請放陰天/藍格，或補上真的發生的好情境標籤");
+  const hard={},soft={},ok={};
+  known.forEach(tag=>{
+   (TAG_RULES[tag].hard||[]).forEach(k=>{hard[k]=TAG_RULES[tag].zh;});
+   (TAG_RULES[tag].soft||[]).forEach(k=>{if(!soft[k])soft[k]=TAG_RULES[tag].zh;});
+   (TAG_RULES[tag].ok||[]).forEach(k=>{ok[k]=true;});
+  });
+  ev[5].forEach((c,i)=>{
+   const fx=parseFxStr(c[4]),rel=parseFxStr(c[5]);
+   Object.keys(fx).forEach(k=>{if(!fxKeys.includes(k))errors.push(ev[0]+":"+i+" 未知 fx "+k);});
+   Object.keys(rel).forEach(k=>{if(k!=="family"&&k!=="friend")errors.push(ev[0]+":"+i+" 未知 rel "+k);});
+   const all=Object.assign({},fx,rel);
+   Object.keys(all).forEach(k=>{
+    if(all[k]<=0)return;
+    if(hard[k])
+     errors.push(ev[0]+":"+i+" "+hard[k]+"時"+KEY_ZH[k]+"不可為正 ("+c[4]+" "+c[5]+")");
+    else if(soft[k]&&!ok[k])
+     errors.push(ev[0]+":"+i+" "+soft[k]+"時"+KEY_ZH[k]+"不可為正，同事件也沒有能挽回的情境標籤 ("+c[4]+" "+c[5]+")");
+   });
+   if(known.includes("success")&&ATTR_KEYS.every(k=>fx[k]>0))
+    errors.push(ev[0]+":"+i+" 成功得獎不可五屬性全正 ("+c[4]+")");
+   if(blue&&!Object.values(all).some(v=>v<0))
+    errors.push(ev[0]+":"+i+" 陰天/藍格選項不可全正，挫折本身要有減項 ("+c[4]+" "+c[5]+")");
+  });
+ });
+ return errors;
+}
+
+const EVENT_ERRORS=validateEvents();
+if(EVENT_ERRORS.length){
+ console.error("事件邏輯驗證未通過（"+EVENT_ERRORS.length+" 條），請修正事件表：");
+ EVENT_ERRORS.forEach(e=>console.error("  ✗ "+e));
+}else{
+ console.info("事件邏輯驗證通過："+EVENTS.length+" 個事件 0 違規");
+}
+window.__lifeValidateEvents=validateEvents;
+window.__lifeTagRules=TAG_RULES;
+const INTEREST_KEYS=["music","art","sport","nature","craft","language"];
+
+/* ===== state + save =====
+   v0.7.0：1–4 人（真人/電腦自選，至少 1 真人），輪流擲骰走格；事件切到獨立場景圖，
+   個人事件主角＋NPC、團體事件全員同場，情緒氣泡只留符號。
+   G = 整局（階段/回合/棋盤格/輪到誰），S = 目前玩家（別名）。 */
+const SAVE_KEY="lifePreviewSave",SAVE_VERSION=6,LANG_KEY="lifePreviewLang";
+const PLAYER_COLORS=["#c0392b","#2471a3","#1e8449","#7d3c98"];
+const CPU_NAMES=[["小葵","Aoi"],["阿哲","Hugo"],["小櫻","Sakura"],["阿翔","Noah"],
+ ["美玲","Mia"],["阿凱","Léo"],["小晴","Léa"],["阿光","Lucas"]];
+const memStore={};
+function storeGet(k){try{return localStorage.getItem(k);}catch(e){return k in memStore?memStore[k]:null;}}
+function storeSet(k,v){memStore[k]=v;try{localStorage.setItem(k,v);}catch(e){}}
+function storeRemove(k){delete memStore[k];try{localStorage.removeItem(k);}catch(e){}}
+let L=storeGet(LANG_KEY)==="fr"?"fr":"zh";
+let screen="home",startStage="baby",selGender="girl",selChar="girl-7";
+let rolling=false,hopping=false,diceFace=3,diceSteps=0;
+let G=null,S=null;
+/* setup: total 1-4, each slot human/cpu, humans pick in slot order */
+let totalPlayers=4,slotTypes=["human","cpu","cpu","cpu"],setupQueue=[],setupIdx=0,picked={};
+let cpuTimers=[];
+/* emotion motion: plays once per event phase (arriving, then the result),
+   keyed so language toggles / re-renders resume it instead of replaying */
+let emoAnim={key:"",motion:null,start:0,until:0,done:true},emoAnimTimer=null;
+function emoMotion(emo){
+ return emo==="happy"?"jump":(emo==="sad"||emo==="angry"||emo==="sleepy")?"sway":null;
+}
+function beginEmoAnim(){
+ const key=[G.stage,G.round,G.turn,S.pending?S.pending.eventId:"",
+   S.pending?S.pending.phase:"",S.pending?S.pending.choiceIdx:""].join("|");
+ if(key!==emoAnim.key){
+   clearTimeout(emoAnimTimer);
+   const motion=emoMotion(S.emotion);
+   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+   const dur=motion==="jump"?1150:motion==="sway"?1300:0,now=Date.now();
+   emoAnim={key:key,motion:reduced?null:motion,start:now,until:reduced?now:now+dur,
+            done:reduced||!motion};
+   if(emoAnim.motion)emoAnimTimer=setTimeout(()=>{
+     emoAnim.done=true;if(screen==="event")renderFooter();
+   },dur+40);
+ }
+ return emoAnim;
+}
+/* keep the bubble's follow-through scale matched to the figure on resize */
+window.addEventListener("resize",()=>{
+ const b=document.getElementById("eventBubble");
+ if(b&&b.parentElement)b.parentElement.style.setProperty("--figH",b.parentElement.offsetHeight+"px");
+});
+function clearCpuTimers(){cpuTimers.forEach(clearTimeout);cpuTimers=[];}
+function cpuAfter(ms,fn){cpuTimers.push(setTimeout(fn,ms));}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function save(){
+ if(G){G.lang=L;G.v=SAVE_VERSION;G.screen=screen;storeSet(SAVE_KEY,JSON.stringify(G));}
+ storeSet(LANG_KEY,L);
+}
+function normalizePlayer(p){
+ p.money=p.money||0;
+ p.interests=Object.assign({music:0,art:0,sport:0,nature:0,craft:0,language:0},p.interests||{});
+ /* v0.7.12: 舊存檔的媽媽/爸爸/朋友次數換算成家人/朋友親近（0–100），
+    屬性數值不強制重置，舊進度照常繼續 */
+ if(p.rel&&p.rel.family===undefined){
+   const old=p.rel;
+   p.rel={family:Math.min(100,60+(old.mom||0)+(old.dad||0)),
+          friend:Math.min(100,30+(old.friend||0))};
+ }
+ p.rel=Object.assign({family:60,friend:30},p.rel||{});
+ p.relIdle=Object.assign({family:0,friend:0},p.relIdle||{});
+ p.seeds=p.seeds||{talent:0,grit:0};p.flags=p.flags||{};
+ delete p.album; /* 舊存檔裡已移除的資料直接忽略，不再顯示 */
+ /* v0.7.5: 舊存檔待顯示的結果只留屬性等數值增減，其餘回饋行清掉 */
+ if(p.pending&&Array.isArray(p.pending.fxLines))p.pending.fxLines=p.pending.fxLines.filter(line=>{
+   const zh=line.zh||"",fr=line.fr||"";
+   if(zh.indexOf("心情慢慢平復")>=0||fr.indexOf("se calme doucement")>=0)return false;
+   return zh.indexOf("<span")>=0||fr.indexOf("<span")>=0
+     ||zh.indexOf(T.zh.interestTitle)===0||fr.indexOf(T.fr.interestTitle)===0;
+ });
+ p.gains=p.gains||{};p.used=p.used||[];p.visited=p.visited||[];
+ return p;
+}
+function loadSave(){
+ try{
+  const g=JSON.parse(storeGet(SAVE_KEY));
+  if(g&&(g.v===SAVE_VERSION||g.v===5||g.v===4)&&Array.isArray(g.players)&&g.players.length>=1&&g.players.length<=4
+     &&stageCfg(g.stage)&&stageCfg(g.stage).rounds&&Array.isArray(g.tiles)){
+   g.players.forEach(normalizePlayer);return g;
+  }
+  /* v0.5.1 單人存檔 → 變成 1 人局，進度保留 */
+  if(g&&g.v===3&&g.charId&&stageCfg(g.stage)&&stageCfg(g.stage).rounds){
+   const p=Object.assign({},g);
+   delete p.v;delete p.lang;delete p.screen;delete p.stage;delete p.round;delete p.tiles;
+   p.type="human";p.nameZh=g.name;p.nameFr=g.name;delete p.name;
+   return {v:SAVE_VERSION,lang:g.lang||L,stage:g.stage,round:g.round,tiles:g.tiles,
+           turn:0,players:[normalizePlayer(p)],screen:g.screen||"board"};
+  }
+ }catch(e){}
+ return null;
+}
+function escapeHtml(s){return String(s).replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function charLabelLang(id,lang){const n=id.split("-")[1];return genderOf(id)==="girl"?T[lang].girl(n):T[lang].boy(n);}
+function charLabel(id){return charLabelLang(id,L);}
+function playerName(p){return L==="zh"?p.nameZh:p.nameFr;}
+function frGender(s,gender){
+ if(gender!=="girl")return s;
+ const protect=["il fait beau","il pleut","il y a","Il faut","il faut"];
+ protect.forEach((p,i)=>{s=s.split(p).join("\u0001"+i+"\u0001");});
+ s=s.replace(/\bIl\b/g,"Elle").replace(/\bil\b/g,"elle");
+ s=s.replace(/\b(avec|pour|chez|devant|derrière|contre) lui\b/g,"$1 elle");
+ ["berce","prend","regarde","serre","tient","conduit","promène","calme","soulève","redescend","garde","accompagne","surprend","aide","soigne","réveille"].forEach(v=>{
+   s=s.split(" le "+v).join(" la "+v);});
+ protect.forEach((p,i)=>{s=s.split("\u0001"+i+"\u0001").join(p);});
+ return s;
+}
+function fill(s,p){
+ if(!s)return "";
+ p=p||S;
+ const name=p?playerName(p):charLabel(selChar);
+ const gender=p?genderOf(p.charId):genderOf(selChar);
+ s=s.split("{name}").join(name);
+ s=s.split("{item}").join(L==="zh"?"小毯子":"son doudou");
+ s=s.split("{color}").join(L==="zh"?"紅色":"rouge");
+ s=s.split("{feature}").join(L==="zh"?"同樣的髮型":"la même coiffure");
+ if(L==="fr")s=frGender(s,gender);
+ if(L==="zh"&&gender==="girl")s=s.split("他").join("她");
+ return s;
+}
+function gradeOf(round){return Math.min(6,Math.floor((round-1)/6)+1);}
+function ageText(stage,round){
+ if(stage==="elementary"){
+  const g=gradeOf(round);
+  return t().grade(g)+" · "+(5+g)+(L==="zh"?" 歲":" ans");
+ }
+ const m=(round-1)*2;
+ return stage==="baby"?t().ageBaby(m):t().agePreFull(m);
+}
+function preload(srcs){srcs.forEach(src=>{const i=new Image();i.src=src;});}
+/* event scenes: framed background art per place, cast stands on the empty
+   foreground. x = protagonist centre (% of scene width) for solo/npc events.
+   Cast: "solo" = protagonist only, "npc" = protagonist + a related NPC baked
+   into the scene art (e.g. mum singing), "allPlayers" = group event, every
+   player character stands in the scene at the same size.
+   New event: add its id to SCENE_BY_ID / CAST_BY_ID, or it falls back to
+   stage+tile type with a solo cast. */
+const SCENES={
+ "baby-home":{src:window.ASSETS["inline/scene-baby-home.webp"],x:50},
+ "baby-mom":{src:window.ASSETS["inline/scene-baby-mom.webp"],x:60},
+ "baby-night":{src:window.ASSETS["inline/scene-baby-night.webp"],x:50},
+ "preschool-home":{src:window.ASSETS["inline/scene-preschool-home.webp"],x:50},
+ "kindergarten-indoor":{src:window.ASSETS["inline/scene-kindergarten-indoor.webp"],x:50},
+ "kindergarten-outdoor":{src:window.ASSETS["inline/scene-kindergarten-outdoor.webp"],x:50},
+ "elem-classroom":{src:window.ASSETS["inline/scene-elem-classroom.webp"],x:50},
+ "elem-yard":{src:window.ASSETS["inline/scene-elem-yard.webp"],x:50},
+ "elem-hobby":{src:window.ASSETS["inline/scene-elem-hobby.webp"],x:50},
+ "elem-home":{src:window.ASSETS["inline/scene-elem-home.webp"],x:50}
+};
+const SCENE_BY_ID={
+ "b-s3":"baby-mom","b-s4":"kindergarten-outdoor",
+ "p-s1":"kindergarten-outdoor","p-s4":"kindergarten-outdoor",
+ "p-s5":"kindergarten-outdoor","p-s8":"kindergarten-outdoor",
+ "p-c3":"kindergarten-outdoor","p-ly1":"kindergarten-outdoor",
+ "p-ly3":"kindergarten-outdoor",
+ "p-c1":"preschool-home","p-ly2":"preschool-home","p-ly4":"preschool-home",
+ "p-ly5":"preschool-home","p-ly6":"preschool-home",
+ "p-lb1":"preschool-home","p-lb2":"preschool-home","p-lb3":"preschool-home",
+ "p-lb4":"preschool-home","p-lb5":"preschool-home"
+};
+const CAST_BY_ID={
+ "b-s3":"npc",
+ "p-s1":"allPlayers","p-s3":"allPlayers","p-s5":"allPlayers",
+ "p-s6":"allPlayers","p-s9":"allPlayers","p-ly5":"allPlayers"
+};
+function sceneForEvent(ev){
+ const meta=ev[6]||{};
+ const key=meta.scene?("elem-"+meta.scene):SCENE_BY_ID[ev[0]]||(ev[1]==="baby"
+   ?(ev[2]==="cloudy"?"baby-night":"baby-home")
+   :(ev[2]==="lifeY"||ev[2]==="lifeB"?"preschool-home":"kindergarten-indoor"));
+ const sc=SCENES[key];
+ return {src:sc.src,x:sc.x,npc:meta.npc||null,
+         cast:meta.cast==="all"?"allPlayers":meta.cast||(meta.npc?"npc":CAST_BY_ID[ev[0]]||"solo")};
+}
+/* an NPC is an unselected character standing beside the protagonist:
+   a classmate at elementary age, or an adult (teacher / parent) */
+function npcCharId(ev,npc){
+ const used=new Set(G.players.map(p=>p.charId));
+ const pool=CHARS.filter(id=>!used.has(id)&&(!npc[1]||genderOf(id)===npc[1]));
+ let h=0;for(const ch of ev[0])h+=ch.charCodeAt(0);
+ return pool[h%pool.length];
+}
+
+/* ===== screens ===== */
+function show(name){
+ screen=name;
+ document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));
+ $("scr-"+name).classList.add("on");
+ $("mainScroll").classList.toggle("scroll",name==="summary");
+ $("mainScroll").scrollTop=0;
+ if(G&&(name==="board"||name==="event"||name==="summary"))save();
+ renderFooter();
+ if(name==="board"&&G)syncBoardView();
+}
+function btn(label,fn,cls){
+ const b=document.createElement("button");b.type="button";b.className=cls||"bigBtn";
+ b.innerHTML=label;b.onclick=fn;return b;
+}
+function renderHeader(){$("gameTitle").textContent=t().title;$("langBtn").textContent=t().langBtn;}
+function humanSlots(){const out=[];for(let i=0;i<totalPlayers;i++)if(slotTypes[i]==="human")out.push(i);return out;}
+function renderFooter(){
+ const f=$("actionBar");f.innerHTML="";f.className="";
+ if(screen!=="board")$("app").classList.remove("boardDesktop");
+ if(screen==="home"){
+   const sv=loadSave();
+   if(sv){f.appendChild(btn(t().continueGame,()=>{
+       clearCpuTimers();
+       G=sv;L=G.lang||L;document.documentElement.lang=L==="zh"?"zh-Hant":"fr";
+       S=G.players[G.turn]||G.players[0];G.turn=G.players.indexOf(S);
+       renderHeader();
+       if(G.screen==="event"&&S.pending){renderEvent();show("event");}
+       else if(G.screen==="summary"){renderSummary();show("summary");}
+       else{renderBoard();show("board");}
+     }));
+     f.appendChild(btn(t().restart,()=>{storeRemove(SAVE_KEY);G=null;S=null;renderHome();},"ghostBtn"));
+   }else{
+     const d=document.createElement("div");d.className="ver";d.textContent=t().ver;f.appendChild(d);
+   }
+ }else if(screen==="players"){
+   const b=btn(t().back,()=>{renderHome();show("home");},"ghostBtn");f.appendChild(b);
+   const go=btn(t().startPick,beginPicking);
+   go.disabled=humanSlots().length===0;
+   f.appendChild(go);
+ }else if(screen==="gender"){
+   const b=btn(t().back,backFromGender,"ghostBtn");b.style.flex="1 1 auto";f.appendChild(b);
+ }else if(screen==="select"){
+   f.appendChild(btn(t().back,()=>{renderGender();show("gender");},"ghostBtn"));
+   const last=setupIdx>=setupQueue.length-1;
+   f.appendChild(btn(last?t().startLife:t().nextPlayerPick,confirmPick));
+ }else if(screen==="board"){
+   const info=document.createElement("div");info.id="diceInfo";
+   info.textContent=boardInfoText();
+   const note=boardNoteText();
+   if(note){const n=document.createElement("span");n.className="dNote";n.textContent=note;info.appendChild(n);}
+   const b=btn(diceSvg(diceFace)+"<span>"+escapeHtml(t().rollOf(playerName(S)))+"</span>",()=>{clearCpuTimers();rollDice();});
+   b.id="diceBtn";b.disabled=rolling;
+   const slot=$("boardDiceSlot");slot.innerHTML="";
+   if(window.matchMedia("(min-width:900px)").matches){slot.appendChild(info);slot.appendChild(b);$("app").classList.add("boardDesktop");}
+   else{f.classList.add("boardFoot");f.appendChild(info);f.appendChild(b);$("app").classList.remove("boardDesktop");}
+ }else if(screen==="event"){
+   if(S.pending&&S.pending.phase==="result"){
+     const nb=btn(afterEventLabel(),()=>{clearCpuTimers();afterEvent();});
+     if(emoAnim.motion&&!emoAnim.done)nb.disabled=true;
+     f.appendChild(nb);
+   }else if(S.type==="cpu"){
+     const d=document.createElement("div");d.className="ver";
+     d.textContent=t().thinking(playerName(S));f.appendChild(d);
+   }else{
+     const d=document.createElement("div");d.className="ver";d.textContent=t().chooseReaction;f.appendChild(d);
+   }
+ }else if(screen==="summary"){
+   if(G.stage==="baby")f.appendChild(btn(t().enterPreschool,enterPreschool));
+   else if(G.stage==="preschool")f.appendChild(btn(t().enterElementary,enterElementary));
+   else{const b=btn(t().middleWip,()=>{});b.disabled=true;f.appendChild(b);}
+   f.appendChild(btn(t().restart,()=>{clearCpuTimers();storeRemove(SAVE_KEY);G=null;S=null;renderHome();show("home");},"ghostBtn"));
+ }
+}
+function afterEventLabel(){
+ const cfg=stageCfg(G.stage);
+ if(G.turn<G.players.length-1)return t().nextPlayer(playerName(G.players[G.turn+1]));
+ return G.round>=cfg.rounds?t().toGate:t().nextRound;
+}
+function stageChipText(key){
+ const idx=STAGES.indexOf(stageCfg(key));
+ return t().stages[idx][0]+" · "+t().stages[idx][1];
+}
+/* home hero: one fixed illustration of all 16 characters in a French town
+   square (home hero, window.ASSETS["inline/home-hero.webp"]) — it never changes with the stage choice
+   and is not a character picker. */
+function renderHome(){
+ renderHeader();
+ $("homePick").textContent=t().pickStage;
+ $("homeHero").alt=t().groupAlt;
+ const g=$("stageGrid");g.innerHTML="";
+ STAGES.forEach((st,i)=>{
+   const card=document.createElement("button");card.type="button";
+   card.className="stageCard"+(st.rounds?"":" locked");
+   const nm=document.createElement("div");nm.className="sName";nm.textContent=t().stages[i][0];card.appendChild(nm);
+   const sub=document.createElement("div");sub.className="sSub";
+   sub.textContent=t().stages[i][1]+" · ";
+   const state=document.createElement("span");state.className="sState";
+   state.textContent=st.rounds?t().playable:t().locked;sub.appendChild(state);
+   card.appendChild(sub);
+   if(st.rounds)card.onclick=()=>openPlayers(st.key);
+   else card.disabled=true;
+   g.appendChild(card);
+ });
+ preload(STAGES.filter(st=>st.bg).map(st=>st.bg));
+ preload(Object.values(SCENES).map(sc=>sc.src));
+ renderFooter();
+}
+/* ===== setup: how many players, human or cpu each ===== */
+function openPlayers(stageKey){
+ startStage=stageKey;
+ totalPlayers=4;slotTypes=["human","cpu","cpu","cpu"];picked={};setupIdx=0;setupQueue=[];
+ renderPlayers();show("players");
+}
+function renderPlayers(){
+ renderHeader();
+ $("playersTitle").textContent=t().pickPlayers;
+ $("playersStageChip").textContent=stageChipText(startStage);
+ const cg=$("countGrid");cg.innerHTML="";
+ for(let n=1;n<=4;n++){
+   const b=document.createElement("button");b.type="button";
+   b.className="countBtn"+(n===totalPlayers?" sel":"");
+   b.textContent=n+(L==="zh"?" 人":"");
+   b.setAttribute("aria-label",n+(L==="zh"?" 人":" joueurs"));
+   b.onclick=()=>{totalPlayers=n;renderPlayers();};
+   cg.appendChild(b);
+ }
+ const sl=$("slotList");sl.innerHTML="";
+ for(let i=0;i<totalPlayers;i++){
+   const row=document.createElement("div");row.className="slotRow";
+   const dot=document.createElement("span");dot.className="pDot";
+   dot.style.background=PLAYER_COLORS[i];row.appendChild(dot);
+   const nm=document.createElement("span");nm.className="slotName";
+   nm.textContent=t().playerWord;row.appendChild(nm);
+   const seg=document.createElement("div");seg.className="seg";
+   [["human",t().human],["cpu",t().cpu]].forEach(([type,label])=>{
+     const b=document.createElement("button");b.type="button";
+     b.className=slotTypes[i]===type?"on":"";b.textContent=label;
+     b.onclick=()=>{slotTypes[i]=type;renderPlayers();};
+     seg.appendChild(b);
+   });
+   row.appendChild(seg);sl.appendChild(row);
+ }
+ const note=$("playersNote");
+ if(humanSlots().length===0){note.textContent=t().atLeastOneHuman;note.className="warn";}
+ else{note.textContent=t().cpuAutoNote;note.className="";}
+ renderFooter();
+}
+function takenChars(){
+ const out={};
+ Object.entries(picked).forEach(([slot,pick])=>{out[pick.charId]=Number(slot);});
+ return out;
+}
+function renderRoster(el){
+ el.innerHTML="";
+ const st=stageCfg(startStage);
+ Object.keys(picked).map(Number).sort((a,b)=>a-b).forEach(slot=>{
+   const pick=picked[slot];
+   const chip=document.createElement("span");chip.className="rosterChip";
+   const img=document.createElement("img");img.alt="";img.src=charSrc(pick.charId,"age",st.age);chip.appendChild(img);
+   const nm=document.createElement("span");
+   nm.textContent=L==="zh"?pick.nameZh:pick.nameFr;chip.appendChild(nm);
+   el.appendChild(chip);
+ });
+}
+function beginPicking(){
+ setupQueue=humanSlots();setupIdx=0;picked={};
+ startPickForCurrent();
+}
+function startPickForCurrent(){
+ const slot=setupQueue[setupIdx];
+ const prev=picked[slot];
+ if(prev){selChar=prev.charId;selGender=genderOf(prev.charId);}
+ else{
+   const taken=takenChars();
+   if(taken[selChar]!==undefined&&taken[selChar]!==slot){
+     const free=CHARS.find(id=>taken[id]===undefined);
+     if(free){selChar=free;selGender=genderOf(free);}
+   }
+ }
+ renderGender();show("gender");
+}
+function backFromGender(){
+ if(setupIdx===0){renderPlayers();show("players");return;}
+ setupIdx--;
+ const slot=setupQueue[setupIdx];
+ selChar=picked[slot].charId;selGender=genderOf(selChar);
+ renderSelect();show("select");
+}
+function renderGender(){
+ renderHeader();
+ const st=stageCfg(startStage),slot=setupQueue[setupIdx];
+ $("genderTitle").textContent=t().pickGender;
+ $("genderStageChip").textContent=stageChipText(startStage);
+ renderRoster($("rosterBar"));
+ const g=$("genderGrid");g.innerHTML="";
+ [["boy","boy-1",t().boyCard],["girl","girl-1",t().girlCard]].forEach(([gender,repId,label])=>{
+   const card=document.createElement("button");card.type="button";
+   card.className="genderCard "+gender;
+   card.setAttribute("aria-label",label);
+   const img=document.createElement("img");img.alt=label;
+   img.src=charSrc(repId,"age",st.age);card.appendChild(img);
+   const tx=document.createElement("div");tx.className="gText";
+   const nm=document.createElement("div");nm.className="gName";nm.textContent=label;tx.appendChild(nm);
+   const sub=document.createElement("div");sub.className="gSub";sub.textContent=t().eightChars;tx.appendChild(sub);
+   card.appendChild(tx);
+   card.onclick=()=>chooseGender(gender);
+   g.appendChild(card);
+ });
+ renderFooter();
+}
+function chooseGender(gender){
+ selGender=gender;
+ const slot=setupQueue[setupIdx],taken=takenChars();
+ if(genderOf(selChar)!==gender||(taken[selChar]!==undefined&&taken[selChar]!==slot)){
+   const free=CHARS.find(id=>genderOf(id)===gender&&(taken[id]===undefined||taken[id]===slot));
+   if(free)selChar=free;
+ }
+ renderSelect();show("select");
+}
+function renderSelect(){
+ renderHeader();
+ const st=stageCfg(startStage),slot=setupQueue[setupIdx],taken=takenChars();
+ $("selTitle").textContent=t().selTitle;
+ $("selStageChip").textContent=stageChipText(startStage)+" · "+(selGender==="girl"?t().girlCard:t().boyCard);
+ renderRoster($("rosterBar2"));
+ const g=$("charGrid");g.innerHTML="";
+ CHARS.filter(id=>genderOf(id)===selGender).forEach(id=>{
+   const isTaken=taken[id]!==undefined&&taken[id]!==slot;
+   const cell=document.createElement("button");cell.type="button";
+   cell.className="charCell"+(id===selChar?" sel":"")+(isTaken?" taken":"");
+   cell.setAttribute("aria-label",charLabel(id)+(isTaken?" · "+t().taken:""));
+   const img=document.createElement("img");img.alt=charLabel(id);
+   img.src=charSrc(id,"age",st.age);cell.appendChild(img);
+   const nm=document.createElement("div");nm.className="cName";nm.textContent=charLabel(id);cell.appendChild(nm);
+   if(isTaken){
+     const tag=document.createElement("span");tag.className="takenTag";
+     tag.textContent=t().taken;cell.appendChild(tag);
+     cell.disabled=true;
+   }else cell.onclick=()=>{selChar=id;renderSelect();};
+   g.appendChild(cell);
+ });
+ const prev=picked[slot];
+ $("nameInput").placeholder=t().namePh;
+ if(document.activeElement!==$("nameInput"))
+   $("nameInput").value=prev&&prev.charId===selChar?(L==="zh"?prev.nameZh:prev.nameFr):"";
+ setStageChar($("previewStage"),$("previewImg"),charSrc(selChar,"age",st.age),"calm");
+ $("previewImg").alt=charLabel(selChar);
+ $("previewCap").textContent=t().ageNames[st.age];
+ $("previewName").textContent=charLabel(selChar);
+ renderFooter();
+}
+function confirmPick(){
+ const slot=setupQueue[setupIdx];
+ const typed=($("nameInput").value||"").trim();
+ picked[slot]={charId:selChar,
+   nameZh:typed||charLabelLang(selChar,"zh"),
+   nameFr:typed||charLabelLang(selChar,"fr")};
+ $("nameInput").value="";
+ if(setupIdx<setupQueue.length-1){setupIdx++;startPickForCurrent();}
+ else startGame();
+}
+/* 五屬性從 8 開始：每人兩項 9、兩項 7、一項 8，均值正好 8 */
+function startAttrs(base){
+ const keys=["health","curiosity","social","talent","grit"];
+ const offs=shuffle([1,1,0,-1,-1]),attrs={mood:60};
+ keys.forEach((k,i)=>{attrs[k]=base[k]+offs[i];});
+ return attrs;
+}
+function newPlayer(type,charId,nameZh,nameFr){
+ return {type:type,charId:charId,nameZh:nameZh,nameFr:nameFr,pos:-1,visited:[],used:[],
+  attrs:startAttrs({health:8,curiosity:8,social:8,talent:8,grit:8}),
+  seeds:{talent:0,grit:0},rel:{family:60,friend:30},relIdle:{family:0,friend:0},
+  flags:{},gains:{},
+  money:0,interests:{music:0,art:0,sport:0,nature:0,craft:0,language:0},
+  pending:null,note:null,emotion:"calm"};
+}
+function startGame(){
+ const taken=takenChars();
+ const freeChars=shuffle(CHARS.filter(id=>taken[id]===undefined));
+ const usedNames=new Set(Object.values(picked).flatMap(p=>[p.nameZh,p.nameFr]));
+ const freeNames=shuffle(CPU_NAMES.filter(n=>!usedNames.has(n[0])&&!usedNames.has(n[1])));
+ const players=[];
+ for(let i=0;i<totalPlayers;i++){
+   if(slotTypes[i]==="human"){
+     const pick=picked[i];
+     players.push(newPlayer("human",pick.charId,pick.nameZh,pick.nameFr));
+   }else{
+     const charId=freeChars.pop();
+     const nm=freeNames.pop()||[charLabelLang(charId,"zh"),charLabelLang(charId,"fr")];
+     players.push(newPlayer("cpu",charId,nm[0],nm[1]));
+   }
+ }
+ if(startStage==="elementary")players.forEach(elementaryBase);
+ if(startStage==="preschool")players.forEach(preschoolBase);
+ G={v:SAVE_VERSION,lang:L,stage:startStage,round:1,turn:0,
+    tiles:shuffle(stageCfg(startStage).tiles),players:players,screen:"board"};
+ S=G.players[0];diceFace=3;diceSteps=0;rolling=false;hopping=false;
+ clearCpuTimers();save();renderBoard();show("board");
+}
+/* 直接從學齡前/小學開始：起始值對應模擬的該階段起始均值
+   （嬰兒結束均值約 12.5、學齡前結束均值約 22.4），個人差異 ±1，
+   不另外送高數值。家人/朋友親近同樣對應模擬均值。 */
+function preschoolBase(p){
+ p.attrs=startAttrs({health:8,curiosity:15,social:12,talent:13,grit:14});
+ p.attrs.mood=55;
+ p.rel={family:68,friend:29};
+}
+function elementaryBase(p){
+ const r=n=>Math.floor(Math.random()*n);
+ p.attrs=startAttrs({health:16,curiosity:26,social:24,talent:24,grit:23});
+ p.attrs.mood=56;
+ p.rel={family:77,friend:40};
+ p.money=5;
+ p.interests[INTEREST_KEYS[r(INTEREST_KEYS.length)]]+=2;
+}
+/* ===== board ===== */
+function tileLabel(type){
+ /* the house tile is family before elementary, daily life after */
+ const fam=G&&G.stage!=="elementary";
+ const m={sunny:"tileSunny",cloudy:"tileCloudy",
+  lifeY:fam?"tileFamilyY":"tileLifeY",lifeB:fam?"tileFamilyB":"tileLifeB",
+  schoolY:"tileSchoolY",schoolB:"tileSchoolB",hobbyY:"tileHobbyY",hobbyB:"tileHobbyB"};
+ return t()[m[type]]||type;
+}
+function renderAttrs(el,compact,p){
+ p=p||S;
+ el.innerHTML="";
+ const rows=["health","curiosity","social","talent","grit","mood"].map(k=>({
+   label:compact?t().attrsShort[k]:t().attrs[k],val:Math.round(p.attrs[k])}));
+ /* 家人/朋友親近和屬性一起顯示在面板上 */
+ ["family","friend"].forEach(k=>rows.push({
+   label:compact?t().relShort[k]:t().rel[k],val:Math.round((p.rel||{})[k]||0)}));
+ if(G.stage==="elementary")rows.push({
+   label:compact&&L==="fr"?"Argent":t().money,val:(p.money||0)+"€",
+   pct:Math.min(100,(p.money||0)*4)});
+ rows.forEach(r=>{
+   const row=document.createElement("div");row.className="attrRow";
+   row.innerHTML="<span class='aName'>"+escapeHtml(r.label)+"</span>"+
+     "<span class='bar'><i style='width:"+(r.pct===undefined?r.val:r.pct)+"%'></i></span>"+
+     "<span class='aVal'>"+r.val+"</span>";
+   el.appendChild(row);
+ });
+}
+/* the only round / whose-turn / age line: in the dice area (no player-card
+   row on top), plus any note worth keeping (allowance, last roll) */
+function boardInfoText(){
+ const cfg=stageCfg(G.stage);
+ return t().round(G.round,cfg.rounds)+" · "+t().turnOf(playerName(S))+" · "+ageText(G.stage,G.round);
+}
+function boardNoteText(){
+ if(G.yearNote)return t().allowance(G.yearNote.grade,G.yearNote.amt,G.yearNote.boosted);
+ if(S.note)return t().rolled(S.note.steps)+(S.note.flipped?" "+(G.stage==="elementary"?t().tileFlip:t().seasonFlip):"");
+ return "";
+}
+/* ===== board map view: pan / zoom / minimap =====
+   boardView is the world transform (translate x,y then scale k).
+   Zoom limits are fixed: k never above MAX_K, never below the scale
+   that fits the whole loop in the safe area. The safe area is the map
+   minus the minimap+controls column on the left and the player panel
+   on the right/bottom, so a focused landing pawn is never under a
+   panel. Baby/preschool start showing the whole loop; elementary
+   starts following the current pawn and can zoom out to the whole
+   loop. A new turn refocuses, hopping follows, and drag / pinch /
+   wheel / buttons / minimap taps move the camera freely in between.
+   Panning clamps so the world always covers the safe area; beyond the
+   world the one bright background still fills the view, no dark surround. */
+const boardView={x:0,y:0,k:1,game:null,stage:null,turnKey:null};
+const MAX_K=1.8;
+const MINI_COLORS={sunny:"#ffd94d",cloudy:"#a9c2d8",lifeY:"#f6c453",lifeB:"#6ea3dd",
+ schoolY:"#ffd94d",schoolB:"#c7d9ea",hobbyY:"#f59e4c",hobbyB:"#9a86d8"};
+function pawnPoint(p){
+ const cfg=stageCfg(G.stage);
+ return p.pos>=0?cfg.points[p.pos]:cfg.start;
+}
+function safeArea(){
+ const scene=$("boardScene"),vw=scene.clientWidth,vh=scene.clientHeight;
+ const panel=$("hudAttrs"),mini=$("minimap"),ctrl=$("boardControls");
+ const panelW=panel.clientWidth||158,panelH=panel.clientHeight||110;
+ const miniW=mini.clientWidth||98,miniH=mini.clientHeight||98;
+ const ctrlW=ctrl.clientWidth||120;
+ const left=16+Math.max(miniW,ctrlW);
+ const right=vw-16-panelW;
+ const bottom=vh-16-Math.max(panelH,miniH);
+ return {vw:vw,vh:vh,left:left,right:right,top:8,bottom:bottom,
+  cx:(left+right)/2,cy:(8+bottom)/2};
+}
+function fitK(){
+ const cfg=stageCfg(G.stage),sa=safeArea();
+ return Math.min((sa.vw-12)/cfg.worldW,sa.bottom/cfg.worldH);
+}
+function defaultK(){
+ const sa=safeArea(),fit=fitK();
+ if(G.stage==="elementary")
+   return Math.min(.9,Math.max(fit,sa.vw/(6.2*96)));
+ return Math.min(fit,1.25);
+}
+function minK(){return Math.min(fitK(),defaultK());}
+function clampBoardView(){
+ const cfg=stageCfg(G.stage),sa=safeArea();
+ if(!sa.vw||!sa.vh)return;
+ const w=cfg.worldW*boardView.k,h=cfg.worldH*boardView.k;
+ boardView.x=w<=sa.vw?(sa.vw-w)/2
+   :Math.min(sa.left,Math.max(sa.right-w,boardView.x));
+ boardView.y=h<=sa.bottom?(sa.bottom-h)/2
+   :Math.min(72,Math.max(sa.bottom-h,boardView.y));
+}
+function applyBoardView(anim){
+ const scene=$("boardScene");
+ clampBoardView();
+ scene.classList.toggle("anim",!!anim);
+ $("boardWorld").style.transform=
+  "translate("+boardView.x+"px,"+boardView.y+"px) scale("+boardView.k+")";
+}
+function focusBoardOn(pt,anim){
+ const sa=safeArea();
+ boardView.x=sa.cx-pt[0]*boardView.k;
+ boardView.y=sa.cy-pt[1]*boardView.k;
+ applyBoardView(anim);
+}
+function resetBoardView(){
+ const cfg=stageCfg(G.stage),sa=safeArea();
+ boardView.k=defaultK();
+ boardView.game=G;boardView.stage=G.stage;
+ boardView.turnKey=G.round+"-"+G.turn;
+ if(G.stage==="elementary")focusBoardOn(pawnPoint(S),false);
+ else{
+   boardView.x=(sa.vw-cfg.worldW*boardView.k)/2;
+   boardView.y=(sa.bottom-cfg.worldH*boardView.k)/2;
+   applyBoardView(false);
+ }
+}
+function syncBoardView(){
+ const scene=$("boardScene");
+ if(!G||!scene.clientWidth||!scene.clientHeight)return;
+ $("boardControls").style.bottom=($("minimap").clientHeight+16)+"px";
+ if(boardView.game!==G||boardView.stage!==G.stage){resetBoardView();return;}
+ const key=G.round+"-"+G.turn;
+ if(key!==boardView.turnKey&&!rolling){
+   boardView.turnKey=key;
+   focusBoardOn(pawnPoint(S),true);
+ }else if(hopping){
+   focusBoardOn(pawnPoint(S),true);
+ }else applyBoardView(false);
+}
+function zoomBoardAt(cx,cy,factor,anim){
+ const k2=Math.min(MAX_K,Math.max(minK(),boardView.k*factor));
+ const wx=(cx-boardView.x)/boardView.k,wy=(cy-boardView.y)/boardView.k;
+ boardView.k=k2;
+ boardView.x=cx-wx*k2;boardView.y=cy-wy*k2;
+ applyBoardView(anim);
+}
+function renderMinimap(){
+ const cfg=stageCfg(G.stage),[cols,rows]=cfg.grid;
+ const mm=$("minimap");
+ mm.style.aspectRatio=cols+"/"+rows;
+ mm.setAttribute("aria-label",t().minimap);
+ mm.innerHTML="";
+ G.tiles.forEach((type,i)=>{
+   const [c,r]=cfg.cells[i];
+   const d=document.createElement("div");d.className="miniTile";
+   d.style.left=(c/cols*100)+"%";d.style.top=(r/rows*100)+"%";
+   d.style.width=(100/cols)+"%";d.style.height=(100/rows)+"%";
+   d.style.background=MINI_COLORS[type]||"#fff";
+   mm.appendChild(d);
+ });
+ const miniOff={1:[[0,0]],2:[[-5,0],[5,0]],3:[[-5,3],[5,3],[0,-5]],
+  4:[[-5,4],[5,4],[-5,-5],[5,-5]]};
+ const miniGroups={};
+ G.players.forEach((pl,i)=>{(miniGroups[pl.pos]=miniGroups[pl.pos]||[]).push(i);});
+ G.players.forEach((pl,i)=>{
+   const pt=pawnPoint(pl);
+   const mates=miniGroups[pl.pos],off=miniOff[mates.length][mates.indexOf(i)];
+   const d=document.createElement("div");
+   d.className="miniPawn"+(i===G.turn?" cur":"");
+   d.style.left="calc("+(pt[0]/cfg.worldW*100)+"% + "+off[0]+"px)";
+   d.style.top="calc("+(pt[1]/cfg.worldH*100)+"% + "+off[1]+"px)";
+   d.style.background=PLAYER_COLORS[i];
+   mm.appendChild(d);
+ });
+ /* controls sit just above the minimap, whatever its height */
+ $("boardControls").style.bottom=(mm.clientHeight+16)+"px";
+}
+(function bindBoardMap(){
+ const scene=$("boardScene"),pointers=new Map();
+ let lastPinch=0;
+ scene.addEventListener("pointerdown",e=>{
+   if(e.target.closest("#boardControls,#minimap,#hudAttrs"))return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   scene.setPointerCapture(e.pointerId);
+   scene.classList.remove("anim");scene.classList.add("dragging");
+   lastPinch=0;
+ });
+ scene.addEventListener("pointermove",e=>{
+   if(!pointers.has(e.pointerId))return;
+   const prev=pointers.get(e.pointerId);
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   const pts=[...pointers.values()];
+   if(pts.length===1){
+     boardView.x+=e.clientX-prev.x;
+     boardView.y+=e.clientY-prev.y;
+     applyBoardView(false);
+   }else if(pts.length===2){
+     const rect=scene.getBoundingClientRect();
+     const mx=(pts[0].x+pts[1].x)/2-rect.left,my=(pts[0].y+pts[1].y)/2-rect.top;
+     const dist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+     if(lastPinch>0&&dist>0)zoomBoardAt(mx,my,dist/lastPinch,false);
+     lastPinch=dist;
+   }
+ });
+ const release=e=>{
+   pointers.delete(e.pointerId);lastPinch=0;
+   if(pointers.size===0)scene.classList.remove("dragging");
+ };
+ scene.addEventListener("pointerup",release);
+ scene.addEventListener("pointercancel",release);
+ scene.addEventListener("wheel",e=>{
+   e.preventDefault();
+   const rect=scene.getBoundingClientRect();
+   zoomBoardAt(e.clientX-rect.left,e.clientY-rect.top,
+     e.deltaY<0?1.12:1/1.12,false);
+ },{passive:false});
+ $("zoomInBtn").onclick=()=>{
+   const sc=$("boardScene");
+   zoomBoardAt(sc.clientWidth/2,sc.clientHeight/2,1.3,true);
+ };
+ $("zoomOutBtn").onclick=()=>{
+   const sc=$("boardScene");
+   zoomBoardAt(sc.clientWidth/2,sc.clientHeight/2,1/1.3,true);
+ };
+ $("focusBtn").onclick=()=>{if(G)focusBoardOn(pawnPoint(S),true);};
+ const mm=$("minimap");
+ const jump=e=>{
+   if(!G)return;
+   const rect=mm.getBoundingClientRect(),cfg=stageCfg(G.stage);
+   const wx=(e.clientX-rect.left)/rect.width*cfg.worldW;
+   const wy=(e.clientY-rect.top)/rect.height*cfg.worldH;
+   focusBoardOn([wx,wy],e.type==="pointerdown");
+ };
+ mm.addEventListener("pointerdown",e=>{
+   e.stopPropagation();mm.setPointerCapture(e.pointerId);jump(e);
+ });
+ mm.addEventListener("pointermove",e=>{
+   if(e.buttons)jump(e);
+ });
+})();
+function renderBoard(){
+ renderHeader();
+ const cfg=stageCfg(G.stage),cell=cfg.cell;
+ $("boardLayout").className=G.stage;
+ const scene=$("boardScene");scene.className=G.stage;
+ /* one background fills the whole board area; the tile loop sits on
+    top of it and the loop's centre reveals the same picture */
+ scene.style.backgroundImage="url("+cfg.bg+")";
+ const world=$("boardWorld");
+ world.style.width=cfg.worldW+"px";world.style.height=cfg.worldH+"px";
+ world.style.setProperty("--cell",cell+"px");
+ const board=$("board");board.innerHTML="";
+ const sm=document.createElement("div");sm.id="startMark";
+ sm.style.left=cfg.start[0]+"px";sm.style.top=cfg.start[1]+"px";
+ sm.style.width=(cell*.78)+"px";
+ sm.innerHTML="<span>"+escapeHtml(t().startTile)+"</span>";
+ board.appendChild(sm);
+ G.tiles.forEach((type,i)=>{
+   const [c,r]=cfg.cells[i];
+   const tile=document.createElement("div");
+   tile.className="tile "+type+(i===S.pos?" here":"");
+   /* exactly one square cell, inset 1.5px: a 3px seam to every neighbour */
+   tile.style.left=(c*cell+1.5)+"px";tile.style.top=(r*cell+1.5)+"px";
+   tile.style.width=(cell-3)+"px";tile.style.height=(cell-3)+"px";
+   tile.title=tileLabel(type);
+   tile.setAttribute("aria-label",tileLabel(type));
+   tile.innerHTML=TILE_SVG[type];
+   board.appendChild(tile);
+ });
+ /* pawn feet anchor on the tile centre, height 1.6 cells; same tile ->
+    four-quadrant offsets so faces stay visible. Players are told apart
+    by their look; the current pawn is marked by the highlighted tile
+    and the ring around its base -- no number badge, no icon. */
+ const groups={};
+ G.players.forEach((p,i)=>{(groups[p.pos]=groups[p.pos]||[]).push(i);});
+ const OFFSETS={1:[[0,0]],2:[[-.3,.05],[.3,.05]],
+  3:[[-.32,.16],[.32,.16],[0,-.26]],
+  4:[[-.33,.24],[.33,.24],[-.33,-.26],[.33,-.26]]};
+ const order=G.players.map((p,i)=>i).sort((a,b)=>(a===G.turn?1:0)-(b===G.turn?1:0));
+ order.forEach(i=>{
+   const p=G.players[i];
+   const mates=groups[p.pos],idx=mates.indexOf(i);
+   const off=OFFSETS[mates.length][idx];
+   const pt=pawnPoint(p);
+   const wrap=document.createElement("div");
+   wrap.className="pawnWrap"+(i===G.turn?" cur":" dim")+((hopping&&i===G.turn)?" hopping":"");
+   wrap.style.left=(pt[0]+off[0]*cell)+"px";
+   wrap.style.top=(pt[1]+off[1]*cell)+"px";
+   wrap.style.height=cfg.pawnH+"px";
+   wrap.style.zIndex=i===G.turn?8:6;
+   const base=document.createElement("div");base.className="pBase";
+   base.style.background=PLAYER_COLORS[i];wrap.appendChild(base);
+   const pawn=document.createElement("img");pawn.className="pawn";pawn.alt=playerName(p);
+   pawn.src=charSrc(p.charId,"age",cfg.age);pawn.draggable=false;wrap.appendChild(pawn);
+   board.appendChild(wrap);
+ });
+ setStageChar($("boardStage"),$("boardChar"),charSrc(S.charId,"age",cfg.age),S.emotion||"calm");
+ $("boardChar").alt=playerName(S);
+ $("hudAttrsTitle").textContent=playerName(S);
+ renderAttrs($("attrBox"),!window.matchMedia("(min-width:900px)").matches);
+ $("zoomInBtn").title=t().zoomIn;$("zoomInBtn").setAttribute("aria-label",t().zoomIn);
+ $("zoomOutBtn").title=t().zoomOut;$("zoomOutBtn").setAttribute("aria-label",t().zoomOut);
+ $("focusBtn").title=t().focusMe;$("focusBtn").setAttribute("aria-label",t().focusMe);
+ if(!rolling)hideDice();
+ else if(diceSteps)$("diceText").textContent=t().diceResult(diceSteps);
+ renderFooter();
+ renderMinimap();
+ syncBoardView();
+ if(S.type==="cpu"&&!rolling&&!S.pending){
+   clearCpuTimers();
+   cpuAfter(1500,()=>{if(screen==="board"&&S.type==="cpu"&&!rolling)rollDice();});
+ }
+}
+function poolFor(type){
+ return EVENTS.filter(e=>e[1]===G.stage&&e[2]===type&&!S.used.includes(e[0]));
+}
+function setDiceFace(n){
+ const cells={1:[5],2:[1,9],3:[1,5,9]}[n]||[5];
+ let h="";
+ for(let c=1;c<=9;c++)h+=cells.includes(c)?'<span class="pip"></span>':"<span></span>";
+ $("diceCube").innerHTML=h;
+}
+function hideDice(){
+ const ov=$("diceOverlay");
+ ov.classList.add("hidden");ov.classList.remove("rolling","landed","docked");
+ $("diceText").textContent="";
+}
+function rollDice(){
+ if(rolling)return;rolling=true;diceSteps=0;G.yearNote=null;renderFooter();
+ const steps=1+Math.floor(Math.random()*3);
+ const ov=$("diceOverlay");
+ ov.classList.remove("hidden","landed","docked");ov.classList.add("rolling");
+ $("diceText").textContent="";
+ let face=0;
+ const flip=()=>{let n;do{n=1+Math.floor(Math.random()*3);}while(n===face);face=n;setDiceFace(n);};
+ flip();
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const flipTimer=setInterval(flip,110);
+ setTimeout(()=>{
+   clearInterval(flipTimer);
+   diceFace=steps;diceSteps=steps;setDiceFace(steps);
+   ov.classList.remove("rolling");ov.classList.add("landed");
+   $("diceText").textContent=t().diceResult(steps);
+   S.note={steps:steps,flipped:false};
+   renderBoard();
+   setTimeout(()=>{
+     ov.classList.add("docked");
+     let done=0;
+     const hop=()=>{
+       S.pos=(S.pos+1)%G.tiles.length;
+       if(!S.visited.includes(S.pos))S.visited.push(S.pos);
+       S.emotion="happy";
+       hopping=true;
+       renderBoard();
+       done++;
+       if(done<steps)setTimeout(hop,620);
+       else setTimeout(()=>{hopping=false;rolling=false;hideDice();landOnTile(steps);},720);
+     };
+     hop();
+   },reduced?350:700);
+ },reduced?350:830);
+}
+function landOnTile(steps){
+ /* tile types are fixed on the board and every landing draws from that
+    type's pool, lap after lap. When a player has seen the whole pool,
+    draw from it again, avoiding only the event they just had. */
+ const type=G.tiles[S.pos];
+ let pool=poolFor(type);
+ if(pool.length===0)
+   pool=EVENTS.filter(e=>e[1]===G.stage&&e[2]===type&&e[0]!==S.lastEventId);
+ const ev=pool[Math.floor(Math.random()*pool.length)];
+ S.lastEventId=ev[0];
+ S.note={steps:steps,flipped:false};
+ S.emotion=(type==="sunny"||type.endsWith("Y"))?"happy":(type==="cloudy"?"sleepy":"sad");
+ S.pending={eventId:ev[0],phase:"choice",choiceIdx:null,fxLines:null};
+ save();renderEvent();show("event");
+}
+/* ===== event scene ===== */
+function currentEvent(){return EVENTS.find(e=>e[0]===S.pending.eventId);}
+/* 朋友親近 ≥60：團體事件多一個「朋友拉你一起玩」的選項 */
+function choicesFor(ev){
+ const cs=ev[5].slice();
+ if(sceneForEvent(ev).cast==="allPlayers"&&S.rel&&S.rel.friend>=60){
+   cs.push([T.zh.friendHelp[0],T.fr.friendHelp[0],T.zh.friendHelp[1],T.fr.friendHelp[1],
+            "social+1,mood+2","friend+2","social"]);
+ }
+ return cs;
+}
+function renderEvent(){
+ renderHeader();
+ const ev=currentEvent(),type=ev[2],cfg=stageCfg(G.stage);
+ const scene=sceneForEvent(ev);
+ const bg=$("eventBg");
+ if(bg.getAttribute("src")!==scene.src)bg.src=scene.src;
+ bg.alt=fill(ev[3][L==="zh"?0:1]);
+ $("eventScene").className="stage-"+G.stage;
+ $("eventScene").classList.toggle("cast-all",scene.cast==="allPlayers"&&G.players.length>1);
+ const castEl=$("eventCast");castEl.innerHTML="";
+ const GROUP_X={2:[34,66],3:[22,50,78],4:[16,38.5,61.5,84]};
+ const groupCast=scene.cast==="allPlayers"&&G.players.length>1;
+ const castList=groupCast
+   ?G.players.map((p,i)=>i).sort((a,b)=>(a===G.turn?1:0)-(b===G.turn?1:0))
+      .map(i=>({p:G.players[i],i:i,isCur:i===G.turn}))
+   :scene.cast==="npc"&&scene.npc
+   ?[{p:S,i:G.turn,isCur:true},
+     {p:{charId:npcCharId(ev,scene.npc)},i:-1,isCur:false,npc:true}]
+   :[{p:S,i:G.turn,isCur:true}];
+ castList.forEach(entry=>{
+   const p=entry.p,i=entry.i,isCur=entry.isCur;
+   const fig=document.createElement("div");fig.className="castFig";
+   let figX=scene.x;
+   if(groupCast){
+     figX=GROUP_X[G.players.length][i];
+     fig.style.left=figX+"%";
+     fig.style.bottom=(i%2?6.5:2.5)+"%";
+     fig.style.zIndex=isCur?6:3+i;
+   }else if(entry.npc){
+     figX=scene.x+19;fig.style.left=figX+"%";fig.style.zIndex=2;
+   }else if(scene.cast==="npc"){
+     figX=scene.x-16;fig.style.left=figX+"%";
+   }else fig.style.left=scene.x+"%";
+   const ground=document.createElement("div");ground.className="ground";fig.appendChild(ground);
+   const body=document.createElement("div");body.className="castBody";
+   const img=document.createElement("img");img.alt=entry.npc?"":playerName(p);
+   img.src=charSrc(p.charId,"age",entry.npc?scene.npc[0]:cfg.age);
+   body.appendChild(img);fig.appendChild(body);
+   if(isCur){
+     const anim=beginEmoAnim();
+     let motionCls="";
+     if(anim.motion&&!anim.done){
+       motionCls=anim.motion==="jump"?"jump":(figX>50?"sway-l":"sway-r");
+       fig.classList.add("emo-"+motionCls);
+     }
+     const bubble=document.createElement("div");bubble.id="eventBubble";
+     bubble.innerHTML=EMO_SVG[S.emotion||"calm"]||EMO_SVG.calm;
+     bubble.setAttribute("role","img");
+     bubble.setAttribute("aria-label",t().emo[S.emotion||"calm"]||"");
+     if(scene.cast==="npc")bubble.style.left="50%";
+     if(scene.cast==="allPlayers"&&GROUP_X[G.players.length]&&GROUP_X[G.players.length][i]>70){
+       bubble.classList.add("bubble-left");
+       bubble.style.left="auto";bubble.style.right="58%";
+     }
+     if(motionCls){
+       /* the bubble rides along with the head by translation only, on the
+          same clock as the body, so re-renders resume both in step */
+       bubble.classList.add("bubble-"+motionCls);
+       const delay="-"+(Date.now()-anim.start)+"ms";
+       body.style.animationDelay=delay;ground.style.animationDelay=delay;
+       bubble.style.animationDelay=delay+","+delay;
+     }
+     fig.appendChild(bubble);
+   }
+   castEl.appendChild(fig);
+   if(isCur)fig.style.setProperty("--figH",fig.offsetHeight+"px");
+ });
+ $("plateName").textContent=playerName(S);
+ $("plateSub").textContent=t().ageNames[cfg.age]+" · "+ageText(G.stage,G.round);
+ const et=$("eventType");et.textContent=tileLabel(type);
+ et.className=(type==="cloudy"||type.endsWith("B"))?"blue":"";et.id="eventType";
+ $("eventTitle").textContent=fill(ev[3][L==="zh"?0:1]);
+ $("eventWhen").textContent=(G.stage==="elementary"?t().grade(gradeOf(G.round))+" · ":"")
+   +t().round(G.round,cfg.rounds)+" · "+t().turnOf(playerName(S));
+ $("eventText").textContent=fill(ev[4][L==="zh"?0:1]);
+ const cw=$("choiceWrap"),rw=$("resultWrap");
+ clearCpuTimers();
+ if(S.pending.phase==="choice"){
+   rw.classList.add("hidden");cw.classList.remove("hidden");cw.innerHTML="";
+   choicesFor(ev).forEach((c,i)=>{
+     const b=document.createElement("button");b.type="button";b.className="choiceBtn";
+     b.textContent=fill(c[L==="zh"?0:1]);
+     if(S.type==="cpu")b.disabled=true;
+     else b.onclick=()=>choose(i);
+     cw.appendChild(b);
+   });
+   if(S.type==="cpu"){
+     const pick=Math.floor(Math.random()*choicesFor(ev).length);
+     cpuAfter(1900,()=>{
+       const btns=cw.querySelectorAll(".choiceBtn");
+       if(btns[pick])btns[pick].classList.add("picked");
+     });
+     cpuAfter(2850,()=>{if(screen==="event"&&S.pending&&S.pending.phase==="choice")choose(pick);});
+   }
+ }else{
+   cw.classList.add("hidden");rw.classList.remove("hidden");
+   const c=choicesFor(ev)[S.pending.choiceIdx]||ev[5][S.pending.choiceIdx];
+   $("resultText").textContent=fill(c[L==="zh"?2:3]);
+   const ul=$("fxList");ul.innerHTML="";
+   (S.pending.fxLines||[]).forEach(line=>{
+     const li=document.createElement("li");li.innerHTML=line[L];ul.appendChild(li);
+   });
+   if(S.type==="cpu"){
+     cpuAfter(3400,()=>{if(screen==="event"&&S.pending&&S.pending.phase==="result")afterEvent();});
+   }
+ }
+ renderAttrs($("eventAttrBox"),true);
+ renderFooter();
+}
+function parseFx(str){
+ const out={};if(!str)return out;
+ str.split(",").forEach(p=>{const m=p.trim().match(/^(\w+)([+-]\d+)$/);if(m)out[m[1]]=parseInt(m[2],10);});
+ return out;
+}
+function seedState(kind,p,lang){
+ p=p||S;lang=lang||L;
+ const v=p.attrs[kind],idx=v<11?0:v<15?1:v<19?2:3;
+ return T[lang].seedStates[kind+idx];
+}
+function deltaLine(zhLabel,frLabel,applied,zhTail,frTail){
+ const cls=applied>=0?"up":"down",sign=applied>=0?"+":"";
+ return {zh:"<span class='"+cls+"'>"+zhLabel+" "+sign+applied+"</span>"+(zhTail||""),
+         fr:"<span class='"+cls+"'>"+frLabel+" "+sign+applied+"</span>"+(frTail||"")};
+}
+function choose(i){
+ const ev=currentEvent(),c=choicesFor(ev)[i];
+ S.used.push(ev[0]);
+ const fx=parseFx(c[4]),rel=parseFx(c[5]),flag=c[6];
+ const lines=[];
+ /* 小學家人親近 ≥70：生病受傷有人照顧，健康和心情的損失減半 */
+ const tags=eventTags(ev);
+ let cared=false;
+ if(G.stage==="elementary"&&(tags.includes("hurt")||tags.includes("sick"))&&S.rel.family>=70){
+   ["health","mood"].forEach(k=>{
+     if(fx[k]<0){fx[k]=Math.round(fx[k]/2);cared=true;}
+   });
+ }
+ Object.entries(fx).forEach(([k,v])=>{
+   if(k==="money"){
+     const before=S.money||0;
+     S.money=Math.max(0,before+v);
+     lines.push(deltaLine(T.zh.money,T.fr.money,S.money-before,
+       " € · "+T.zh.money+" "+S.money+" €"," € · "+T.fr.money+" : "+S.money+" €"));
+     return;
+   }
+   const before=S.attrs[k];
+   S.attrs[k]=Math.max(0,Math.min(100,before+v));
+   const applied=S.attrs[k]-before;
+   const babySeed=G.stage==="baby"&&(k==="talent"||k==="grit");
+   lines.push(deltaLine(T.zh.attrs[k],T.fr.attrs[k],applied,
+     babySeed?" · "+seedState(k,S,"zh"):"",
+     babySeed?" · "+seedState(k,S,"fr"):""));
+ });
+ if(cared)lines.push({zh:T.zh.careNote,fr:T.fr.careNote});
+ /* 家人/朋友親近：陪伴幫助會漲，吵架忽視會跌；
+    連續 12 回合沒有相關相處，慢慢淡一點 */
+ ["family","friend"].forEach(k=>{
+   const v=rel[k]||0;
+   if(v!==0){
+     const before=S.rel[k]||0;
+     S.rel[k]=Math.max(0,Math.min(100,before+v));
+     S.relIdle[k]=0;
+     lines.push(deltaLine(T.zh.rel[k],T.fr.rel[k],S.rel[k]-before));
+   }else if(++S.relIdle[k]>=12){
+     S.relIdle[k]=0;
+     const before=S.rel[k]||0;
+     S.rel[k]=Math.max(0,before-1);
+     if(S.rel[k]!==before)
+       lines.push(deltaLine(T.zh.rel[k],T.fr.rel[k],S.rel[k]-before,
+         "（"+T.zh.relDecay[k]+"）"," ("+T.fr.relDecay[k]+")"));
+   }
+ });
+ if(flag){
+   S.flags[flag]=(S.flags[flag]||0)+1;
+   if(INTEREST_KEYS.includes(flag)){
+     S.interests=S.interests||{};S.interests[flag]=(S.interests[flag]||0)+1;
+     lines.push({zh:T.zh.interestTitle+"："+T.zh.interest[flag]+" +1",
+                 fr:T.fr.interestTitle+" : "+T.fr.interest[flag]+" +1"});
+   }
+ }
+ const moodDelta=fx.mood||0;
+ S.emotion=moodDelta>=2?"happy":moodDelta>=0?"calm":moodDelta>=-3?"sad":"angry";
+ /* 心情只由事件本身增減（0–100 上下限在上面套用），不自動平復 */
+ S.pending.phase="result";S.pending.choiceIdx=i;S.pending.fxLines=lines;
+ save();renderEvent();renderFooter();
+}
+function afterEvent(){
+ clearCpuTimers();
+ S.pending=null;S.note=null;
+ const cfg=stageCfg(G.stage);
+ if(G.turn<G.players.length-1){
+   G.turn++;S=G.players[G.turn];
+   save();renderBoard();show("board");
+ }else if(G.round>=cfg.rounds){
+   if(G.stage==="elementary")giveAllowance();
+   G.players.forEach(p=>{p.emotion="happy";});
+   G.turn=0;S=G.players[0];
+   save();renderSummary();show("summary");
+ }else{
+   if(G.stage==="elementary"&&G.round%6===0)giveAllowance();
+   G.round++;G.turn=0;S=G.players[0];
+   save();renderBoard();show("board");
+ }
+}
+/* 零用錢：一年級 3 € 到六年級 8 €；家人親近 ≥70 的孩子多領一級（+1 €） */
+function giveAllowance(){
+ const grade=gradeOf(G.round),amt=2+grade;
+ let boosted=false;
+ G.players.forEach(p=>{
+   const extra=p.rel&&p.rel.family>=70?1:0;
+   if(extra)boosted=true;
+   p.money=(p.money||0)+amt+extra;
+ });
+ G.yearNote={grade:grade,amt:amt,boosted:boosted};
+}
+function enterPreschool(){
+ G.stage="preschool";G.round=1;G.turn=0;
+ G.tiles=shuffle(stageCfg("preschool").tiles);
+ G.players.forEach(p=>{
+   p.pos=-1;p.visited=[];p.gains={};p.note=null;p.pending=null;p.emotion="happy";
+   normalizePlayer(p);
+ });
+ S=G.players[0];
+ clearCpuTimers();save();renderBoard();show("board");
+}
+function enterElementary(){
+ G.stage="elementary";G.round=1;G.turn=0;G.yearNote=null;
+ G.tiles=shuffle(stageCfg("elementary").tiles);
+ G.players.forEach(p=>{
+   normalizePlayer(p);
+   p.pos=-1;p.visited=[];p.gains={};p.note=null;p.pending=null;p.emotion="happy";
+   /* interest direction grown in preschool carries into elementary */
+   INTEREST_KEYS.forEach(k=>{p.interests[k]=Math.max(p.interests[k]||0,p.flags[k]||0);});
+   p.money=(p.money||0)+5;
+ });
+ S=G.players[0];
+ clearCpuTimers();save();renderBoard();show("board");
+}
+/* ===== summary: everyone together ===== */
+function topFlags(p,n){
+ return Object.entries(p.flags).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0]);
+}
+function interestKey(p){
+ let best="explore",bestV=0;
+ const hasInterests=p.interests&&INTEREST_KEYS.some(k=>(p.interests[k]||0)>0);
+ INTEREST_KEYS.forEach(k=>{
+   const v=hasInterests?(p.interests[k]||0):(p.flags[k]||0);
+   if(v>bestV){bestV=v;best=k;}
+ });
+ return best;
+}
+function renderSummary(){
+ renderHeader();
+ const nextAge={baby:"preschool",preschool:"elementary",elementary:"middle"}[G.stage];
+ $("summaryTitle").textContent={baby:t().summaryBabyTitle,preschool:t().summaryPreTitle,
+   elementary:t().summaryElemTitle}[G.stage];
+ $("summaryIntro").textContent=G.players.length>1
+   ?{baby:t().summaryBabyIntroAll,preschool:t().summaryPreIntroAll,
+     elementary:t().summaryElemIntroAll}[G.stage]
+   :fill({baby:t().summaryBabyIntro,preschool:t().summaryPreIntro,
+     elementary:t().summaryElemIntro}[G.stage],G.players[0]);
+ const grid=$("summaryGrid");grid.innerHTML="";
+ grid.style.gridTemplateColumns=G.players.length===1?"1fr":"1fr 1fr";
+ G.players.forEach((p,i)=>{
+   const card=document.createElement("div");card.className="sumCard";
+   card.style.borderColor=PLAYER_COLORS[i];
+   const top=document.createElement("div");top.className="sumTop";
+   const img=document.createElement("img");img.alt=playerName(p);
+   img.src=charSrc(p.charId,"age",nextAge);top.appendChild(img);
+   const head=document.createElement("div");
+   const nm=document.createElement("div");nm.className="sumName";
+   nm.textContent=playerName(p);
+   const sub=document.createElement("div");sub.className="sumSub";
+   sub.textContent=charLabel(p.charId)+" · "+t().ageNames[nextAge];
+   head.appendChild(nm);head.appendChild(sub);top.appendChild(head);
+   card.appendChild(top);
+   const h1=document.createElement("h3");h1.textContent=t().nowAttrs;card.appendChild(h1);
+   const ab=document.createElement("div");card.appendChild(ab);renderAttrs(ab,true,p);
+   const tags=topFlags(p,3).filter(k=>t().personalityTags[k]);
+   const h2=document.createElement("h3");h2.textContent=fill(t().personality,p);card.appendChild(h2);
+   const pp=document.createElement("p");
+   pp.textContent=tags.length?tags.map(k=>t().personalityTags[k]).join(L==="zh"?"、":", "):t().personalityNone;
+   card.appendChild(pp);
+   if(G.stage==="preschool"){
+     const habit=p.attrs.grit<20?t().habit.low:p.attrs.grit<30?t().habit.mid:t().habit.high;
+     const circle=p.attrs.social<20?t().circle.low:p.attrs.social<32?t().circle.mid:t().circle.high;
+     const h3=document.createElement("h3");h3.textContent=t().conversion;card.appendChild(h3);
+     const ul=document.createElement("ul");
+     [t().convCuriosity(Math.round(p.attrs.curiosity)),t().convTalent(t().interest[interestKey(p)]),
+      t().convGrit(habit),t().convSocial(circle)].forEach(line=>{
+       const li=document.createElement("li");li.textContent=line;ul.appendChild(li);
+     });
+     card.appendChild(ul);
+   }
+   if(G.stage==="elementary"){
+     const hI=document.createElement("h3");hI.textContent=t().interestTitle;card.appendChild(hI);
+     const counts=INTEREST_KEYS.map(k=>[k,(p.interests&&p.interests[k])||0])
+       .filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+     const pi=document.createElement("p");
+     pi.textContent=counts.length
+       ?counts.map(e=>t().interest[e[0]]+" "+e[1]).join(L==="zh"?"、":", ")
+       :t().interest.explore;
+     card.appendChild(pi);
+     const pm=document.createElement("p");pm.textContent=t().summaryMoney(p.money||0);
+     card.appendChild(pm);
+   }
+   grid.appendChild(card);
+ });
+ renderFooter();
+}
+$("langBtn").onclick=()=>{
+ clearCpuTimers();
+ L=L==="zh"?"fr":"zh";
+ document.documentElement.lang=L==="zh"?"zh-Hant":"fr";
+ if(G)save();else storeSet(LANG_KEY,L);
+ if(screen==="players")renderPlayers();
+ else if(screen==="gender")renderGender();
+ else if(screen==="select")renderSelect();
+ else if(screen==="board")renderBoard();
+ else if(screen==="event")renderEvent();
+ else if(screen==="summary")renderSummary();
+ else renderHome();
+};
+let resizeTimer=null;
+window.addEventListener("resize",()=>{
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{if(screen==="board"&&G)renderBoard();},180);
+});
+(function boot(){
+ document.documentElement.lang=L==="zh"?"zh-Hant":"fr";
+ renderHome();show("home");
+})();
+</script>
+</body>
+</html>
