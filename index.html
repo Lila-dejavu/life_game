@@ -34,6 +34,21 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:3px solid #3f284e;background:rgba(91,58,110,.92);color:var(--cream)}
 #gameTitle{font-size:18px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 #langBtn{border:2px solid var(--sig);color:var(--sig);background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;flex:0 0 auto}
+#gameTitle{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#headerActions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+#soundBtn{border:2px solid rgba(255,248,231,.85);color:var(--cream);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;flex:0 0 auto;min-width:74px}
+#soundBtn[aria-pressed="true"]{opacity:.72;text-decoration:line-through}
+#loadingOverlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#8fd45e,#5da23d);color:#33241a;text-align:center;padding:24px;transition:opacity .35s ease}
+#loadingOverlay.done{opacity:0;pointer-events:none}
+#loadingOverlay .loadingTitle{font-size:28px;font-weight:800;letter-spacing:.06em}
+#loadingOverlay .loadingText{font-size:17px;font-weight:700}
+#loadingOverlay .loadingSub{font-size:13px;color:#4c3a26}
+#loadingOverlay .loadingDots{display:flex;gap:8px}
+#loadingOverlay .loadingDots span{width:12px;height:12px;border-radius:50%;background:#c0392b;animation:lifeLoadingBounce .9s ease-in-out infinite}
+#loadingOverlay .loadingDots span:nth-child(2){background:#f4c542;animation-delay:.15s}
+#loadingOverlay .loadingDots span:nth-child(3){background:#5b3a6e;animation-delay:.3s}
+@keyframes lifeLoadingBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){#loadingOverlay .loadingDots span{animation:none}}
 main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:9px 10px;overflow:hidden}
 main.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column}
@@ -483,10 +498,19 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </style>
 </head>
 <body>
+<div id="loadingOverlay" role="status" aria-live="polite" aria-label="載入中 / Chargement">
+  <div class="loadingTitle">人生棋盤</div>
+  <div class="loadingDots" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="loadingText">載入中… / Chargement…</div>
+  <div class="loadingSub">圖片有點多，慢慢來就好 · Les images arrivent doucement</div>
+</div>
 <div id="app">
 <header>
   <div id="gameTitle">人生棋盤</div>
-  <button id="langBtn" type="button" aria-label="Français / 中文"></button>
+  <div id="headerActions">
+    <button id="soundBtn" type="button" aria-pressed="false">聲音開</button>
+    <button id="langBtn" type="button" aria-label="Français / 中文"></button>
+  </div>
 </header>
 <main id="mainScroll">
   <section class="screen on" id="scr-home">
@@ -570,7 +594,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.10.4: assets-1..12.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.5: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -593,7 +617,7 @@ document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤v0.10.4 —
+/* 人生棋盤v0.10.5 —
    v0.10.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
@@ -958,9 +982,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.4",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.5",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",loading:"載入中…",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.4 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.5 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -1020,9 +1044,9 @@ zh:{title:"人生棋盤 v0.10.4",langBtn:"FR",pickStage:"從哪個階段開始�
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.4",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.5",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",loading:"Chargement…",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.4 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.5 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -2641,6 +2665,150 @@ let L=storeGet(LANG_KEY)==="fr"?"fr":"zh";
 let screen="home",startStage="baby",selGender="girl",selChar="girl-7";
 let rolling=false,hopping=false,diceFace=3,diceSteps=0;
 let G=null,S=null;
+
+/* ===== v0.10.5 sound: original WebAudio BGM + gentle SFX =====
+   No audio files. The context is created/resumed only from a real user
+   gesture (iOS-safe); CPU turns can then reuse the unlocked context. */
+const SOUND_KEY="lifePreviewSoundMuted";
+let soundMuted=storeGet(SOUND_KEY)==="1";
+let audioCtx=null,audioMaster=null,audioBgmGain=null,audioSfxGain=null;
+let bgmTimer=null,bgmStep=0,bgmNextTime=0,audioUnlocked=false;
+const audioStats={bgmNotes:0,sfx:0,lastSfx:"",unlocks:0};
+function audioStageKey(){return (typeof G!=="undefined"&&G&&G.stage)||startStage||"baby";}
+function audioProfile(){
+ const profiles={
+  baby:{semi:5,step:.40},preschool:{semi:4,step:.42},elementary:{semi:2,step:.45},
+  middle:{semi:0,step:.46},high:{semi:2,step:.45},university:{semi:4,step:.47},
+  young:{semi:0,step:.49},family:{semi:-2,step:.51},middleage:{semi:-4,step:.53},
+  retire:{semi:-5,step:.57},old:{semi:-7,step:.61}};
+ return profiles[audioStageKey()]||profiles.elementary;
+}
+function audioFreq(semi){return 261.63*Math.pow(2,semi/12);}
+function ensureAudio(){
+ if(audioCtx)return audioCtx;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return null;
+ audioCtx=new AC();
+ const comp=audioCtx.createDynamicsCompressor();
+ comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=5;
+ comp.attack.value=.01;comp.release.value=.25;comp.connect(audioCtx.destination);
+ audioMaster=audioCtx.createGain();audioMaster.gain.value=soundMuted?0:.52;
+ audioMaster.connect(comp);
+ audioBgmGain=audioCtx.createGain();audioBgmGain.gain.value=.30;audioBgmGain.connect(audioMaster);
+ audioSfxGain=audioCtx.createGain();audioSfxGain.gain.value=.78;audioSfxGain.connect(audioMaster);
+ return audioCtx;
+}
+function audioTone(freq,when,dur,vol,type,dest,slideTo){
+ if(!audioCtx||soundMuted)return;
+ const t0=Math.max(when,audioCtx.currentTime);
+ const osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+ osc.type=type||"sine";osc.frequency.setValueAtTime(freq,t0);
+ if(slideTo)osc.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t0+dur);
+ g.gain.setValueAtTime(.0001,t0);
+ g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),t0+Math.min(.035,dur*.25));
+ g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ osc.connect(g);g.connect(dest||audioSfxGain);osc.start(t0);osc.stop(t0+dur+.03);
+}
+function audioNoise(when,dur,vol,filterFreq){
+ if(!audioCtx||soundMuted)return;
+ const t0=Math.max(when,audioCtx.currentTime);
+ const len=Math.max(1,Math.floor(audioCtx.sampleRate*dur));
+ const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),data=buf.getChannelData(0);
+ for(let i=0;i<len;i++)data[i]=(Math.random()*2-1)*(1-i/len);
+ const src=audioCtx.createBufferSource();src.buffer=buf;
+ const f=audioCtx.createBiquadFilter();f.type="bandpass";f.frequency.value=filterFreq||1800;f.Q.value=.8;
+ const g=audioCtx.createGain();g.gain.setValueAtTime(vol,t0);
+ g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t0);
+}
+function scheduleBgm(){
+ if(!audioCtx||soundMuted||document.hidden)return;
+ const melody=[0,null,4,7, 9,null,7,4, 5,null,9,12, 9,7,4,null,
+               0,null,4,7, 12,null,9,7, 5,4,2,null, 0,null,null,null];
+ const roots=[-12,-17,-15,-19];
+ while(bgmNextTime<audioCtx.currentTime+.65){
+  const prof=audioProfile(),step=bgmStep%32,bar=Math.floor(step/8);
+  const when=Math.max(bgmNextTime,audioCtx.currentTime+.02);
+  const note=melody[step];
+  if(note!==null){
+   audioTone(audioFreq(prof.semi+note),when,prof.step*1.55,.105,"sine",audioBgmGain);
+   audioTone(audioFreq(prof.semi+note+12),when,prof.step*1.15,.022,"triangle",audioBgmGain);
+   audioStats.bgmNotes++;
+  }
+  if(step%8===0){
+   const root=prof.semi+roots[bar];
+   [0,7,12].forEach((iv,i)=>audioTone(audioFreq(root+iv),when,prof.step*7.4,i? .018:.032,"triangle",audioBgmGain));
+  }
+  if(step%4===0)audioTone(audioFreq(prof.semi+roots[bar]),when,prof.step*2.6,.045,"sine",audioBgmGain);
+  bgmStep++;bgmNextTime+=prof.step;
+ }
+}
+function startBgm(){
+ if(!audioCtx||soundMuted||bgmTimer)return;
+ bgmNextTime=Math.max(audioCtx.currentTime+.06,bgmNextTime||0);
+ scheduleBgm();bgmTimer=setInterval(scheduleBgm,240);
+}
+function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
+function unlockAudio(){
+ if(soundMuted)return;
+ const ctx=ensureAudio();if(!ctx)return;
+ const begin=()=>{audioUnlocked=true;audioStats.unlocks++;startBgm();};
+ if(ctx.state==="suspended")ctx.resume().then(begin).catch(()=>{});
+ else begin();
+}
+function playSfx(name){
+ if(soundMuted||!audioCtx||audioCtx.state!=="running")return;
+ const now=audioCtx.currentTime+.01;audioStats.sfx++;audioStats.lastSfx=name;
+ const seq=(notes,gap,dur,vol,type)=>notes.forEach((n,i)=>
+  audioTone(audioFreq(n),now+i*gap,dur,vol,type||"sine",audioSfxGain));
+ if(name==="confirm")seq([7,12],.07,.16,.10,"triangle");
+ else if(name==="dice"){for(let i=0;i<6;i++)audioNoise(now+i*.11,.055,.16,1500+Math.random()*900);
+  audioTone(audioFreq(0),now+.68,.13,.07,"triangle",audioSfxGain);}
+ else if(name==="step"){audioNoise(now,.045,.075,950);audioTone(audioFreq(-5),now,.09,.045,"sine",audioSfxGain);}
+ else if(name==="eventGood")seq([4,7,12],.09,.24,.09);
+ else if(name==="eventBad")seq([2,0,-3],.13,.28,.075,"triangle");
+ else if(name==="romance")seq([7,11,14,19],.11,.34,.085);
+ else if(name==="married")seq([0,4,7,12,16,19],.13,.48,.09);
+ else if(name==="examPass")seq([0,4,7,12],.10,.30,.10,"triangle");
+ else if(name==="examFail")seq([4,2,0],.16,.34,.08,"triangle");
+ else if(name==="summary")seq([0,4,7,9,12],.13,.42,.085);
+ else if(name==="ending")seq([0,4,7,12,9,7,4,0],.19,.62,.09);
+}
+function renderSoundBtn(){
+ const b=$("soundBtn");if(!b)return;
+ b.textContent=soundMuted?t().soundOff:t().soundOn;
+ b.setAttribute("aria-pressed",soundMuted?"true":"false");
+ b.setAttribute("aria-label",soundMuted?t().soundOffAria:t().soundOnAria);
+ b.title=b.getAttribute("aria-label");
+}
+function setSoundMuted(muted){
+ soundMuted=!!muted;storeSet(SOUND_KEY,soundMuted?"1":"0");
+ if(soundMuted){stopBgm();if(audioMaster&&audioCtx)
+   audioMaster.gain.setTargetAtTime(0,audioCtx.currentTime,.03);}
+ else{
+   unlockAudio();
+   if(audioMaster&&audioCtx)audioMaster.gain.setTargetAtTime(.52,audioCtx.currentTime,.03);
+   setTimeout(()=>playSfx("confirm"),80);
+ }
+ renderSoundBtn();
+}
+document.addEventListener("pointerdown",e=>{
+ if(e.target&&e.target.closest&&e.target.closest("#soundBtn"))return;
+ unlockAudio();
+},{capture:true,passive:true});
+document.addEventListener("keydown",()=>unlockAudio(),{capture:true});
+document.addEventListener("visibilitychange",()=>{
+ if(!audioCtx)return;
+ if(document.hidden){stopBgm();if(audioCtx.state==="running")audioCtx.suspend().catch(()=>{});}
+ else if(!soundMuted&&audioUnlocked)audioCtx.resume().then(startBgm).catch(()=>{});
+});
+$("soundBtn").onclick=()=>setSoundMuted(!soundMuted);
+window.__lifeAudio={
+ get muted(){return soundMuted;},get unlocked(){return audioUnlocked;},
+ get contextState(){return audioCtx?audioCtx.state:"none";},
+ get bgmRunning(){return !!bgmTimer;},get stage(){return audioStageKey();},
+ stats:audioStats,play:playSfx,unlock:unlockAudio,setMuted:setSoundMuted};
+
 /* setup: total 1-4, each slot human/cpu, humans pick in slot order */
 let totalPlayers=4,slotTypes=["human","cpu","cpu","cpu"],setupQueue=[],setupIdx=0,picked={};
 let cpuTimers=[],cpuStep=null;
@@ -3009,7 +3177,7 @@ function btn(label,fn,cls){
  const b=document.createElement("button");b.type="button";b.className=cls||"bigBtn";
  b.innerHTML=label;b.onclick=fn;return b;
 }
-function renderHeader(){$("gameTitle").textContent=t().title;$("langBtn").textContent=t().langBtn;}
+function renderHeader(){$("gameTitle").textContent=t().title;$("langBtn").textContent=t().langBtn;renderSoundBtn();}
 function humanSlots(){const out=[];for(let i=0;i<totalPlayers;i++)if(slotTypes[i]==="human")out.push(i);return out;}
 function renderFooter(){
  const f=$("actionBar");f.innerHTML="";f.className="";
@@ -3291,6 +3459,7 @@ function renderSelect(){
  renderFooter();
 }
 function confirmPick(){
+ playSfx("confirm");
  const slot=setupQueue[setupIdx];
  const typed=($("nameInput").value||"").trim();
  picked[slot]={charId:selChar,
@@ -3774,7 +3943,7 @@ function hideDice(){
  $("diceText").textContent="";
 }
 function rollDice(){
- if(rolling)return;clearCpuTimers();rolling=true;diceSteps=0;G.yearNote=null;renderFooter();
+ if(rolling)return;clearCpuTimers();rolling=true;diceSteps=0;G.yearNote=null;playSfx("dice");renderFooter();
  const steps=1+Math.floor(Math.random()*6);
  const ov=$("diceOverlay");
  ov.classList.remove("hidden","landed","docked");ov.classList.add("rolling");
@@ -3795,6 +3964,7 @@ function rollDice(){
      ov.classList.add("docked");
      let done=0;
      const hop=()=>{
+       playSfx("step");
        S.pos=(S.pos+1)%G.tiles.length;
        if(!S.visited.includes(S.pos))S.visited.push(S.pos);
        S.emotion="happy";
@@ -3841,6 +4011,7 @@ function landOnTile(steps){
  }
  G.lastSceneSrc=sceneForEvent(ev).src;
  S.lastEventId=ev[0];
+ playSfx((type==="sunny"||type.endsWith("Y"))?"eventGood":"eventBad");
  S.note={steps:steps,flipped:false};
  S.emotion=(type==="sunny"||type.endsWith("Y"))?"happy":(type==="cloudy"?"sleepy":"sad");
  S.pending={eventId:ev[0],phase:"choice",choiceIdx:null,fxLines:null};
@@ -4029,6 +4200,7 @@ function deltaLine(zhLabel,frLabel,applied,zhTail,frTail){
          fr:"<span class='"+cls+"'>"+frLabel+" "+sign+fmtDelta(applied)+"</span>"+(frTail||"")};
 }
 function choose(i){
+ playSfx("confirm");
  clearCpuTimers();
  const ev=currentEvent(),c=choicesFor(ev)[i];
  if(sickBlockedIndexes(ev).has(i))return; /* 生病中高強度選項不可選 */
@@ -4182,6 +4354,7 @@ function choose(i){
    :/生氣|氣得|氣呼呼/.test(c[0])?"angry"
    :((c[0].indexOf("哭")>=0&&c[0].indexOf("沒哭")<0&&c[0].indexOf("不哭")<0)
      ||moodFx<=-3)?"cry":"sad";
+ let justMarried=false;
  if(S.pending.romance&&S.partner){
    const rom=S.pending.romance;
    let aff=(ev[2].endsWith("Y")?7:4)+Math.max(0,(fx.charm||0))*2+Math.max(0,(fx.mood||0));
@@ -4191,7 +4364,7 @@ function choose(i){
    lines.push({zh:T.zh.romanceAffection(S.partnerNameZh,S.partner.affection)+" · "+T.zh.relLevel[relLevelOf(S)],
                fr:T.fr.romanceAffection(S.partnerNameFr,S.partner.affection)+" · "+T.fr.relLevel[relLevelOf(S)]});
    if(!S.married&&S.partner.affection>=65&&["young","family"].includes(G.stage)){
-     S.married=true;
+     S.married=true;justMarried=true;
      lines.push({zh:T.zh.marriedLine(S.partnerNameZh),fr:T.fr.marriedLine(S.partnerNameFr)});
    }
  }
@@ -4200,6 +4373,9 @@ function choose(i){
    S.children=(S.children||0)+1;
    lines.push({zh:T.zh.childLine,fr:T.fr.childLine});
  }
+ if(justMarried)setTimeout(()=>playSfx("married"),180);
+ else if(S.pending.romance)setTimeout(()=>playSfx("romance"),180);
+ else setTimeout(()=>playSfx(moodFx>=0?"eventGood":"eventBad"),160);
  S.pending.phase="result";S.pending.choiceIdx=i;S.pending.fxLines=lines;
  save();renderEvent();renderFooter();
 }
@@ -4215,6 +4391,7 @@ function afterEvent(){
    applyEconomy();
    G.players.forEach(p=>{p.emotion="happy";});
    G.turn=0;S=G.players[0];
+   playSfx(G.stage==="old"?"ending":"summary");
    save();renderSummary();show("summary");
  }else{
    if(G.stage==="elementary"&&G.round%6===0)giveAllowance();
@@ -4526,7 +4703,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.4 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.5 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -4552,7 +4729,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.4 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.5 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
@@ -4728,6 +4905,7 @@ function gateOptions(){
  return jobs;
 }
 function gatePick(opt){
+ playSfx("confirm");
  const p=gatePlayer();
  if(opt.id==="stay"){gateState.result={ok:true,stay:true};gateState.phase="result";renderGate();cpuGateMaybe();return;}
  gateState.choice=opt;
@@ -4752,9 +4930,11 @@ function gateDraw(i){
    else if(kind!=="career")p.job="unemployed";
  }
  if(gateState.phase!=="failchoice")gateState.phase="result";
+ playSfx(ok?"examPass":"examFail");
  save();renderGate();cpuGateMaybe();
 }
 function gateFailChoice(which){
+ playSfx("confirm");
  const p=gatePlayer();
  if(which==="cram"&&!p.cramUsed){
    p.cramUsed=true;p.job="cram";
@@ -4881,6 +5061,7 @@ function renderRomance(){
  renderFooter();
 }
 function romanceChoose(mode,loc){
+ playSfx("romance");
  const type=romancePick.type;romancePick=null;
  let partner=S.partner;
  if(mode==="new"||!partner){
@@ -4921,6 +5102,8 @@ function romanceChoose(mode,loc){
 (function boot(){
  document.documentElement.lang=L==="zh"?"zh-Hant":"fr";
  renderHome();show("home");
+ const loading=$("loadingOverlay");
+ if(loading){loading.classList.add("done");setTimeout(()=>loading.remove(),420);}
 })();
 </script>
 </body>
