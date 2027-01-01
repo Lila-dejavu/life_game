@@ -408,6 +408,7 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .summaryCard ul{margin:4px 0;padding-left:19px}
 .summaryCard li{line-height:1.65;font-size:14px}
 .summaryCard p{margin:4px 0;line-height:1.65;font-size:14px}
+.endingStory{font-size:15px!important;line-height:1.9!important;background:rgba(255,243,214,.75);border-left:4px solid var(--sig);border-radius:8px;padding:10px 12px;margin:8px 0!important}
 #summaryGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .sumCard{background:rgba(255,250,235,.94);border:3px solid rgba(122,74,33,.6);border-radius:12px;padding:10px 12px;min-width:0}
 .sumCard .sumTop{display:flex;gap:9px;align-items:center}
@@ -551,7 +552,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.10.1: assets-1..12.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.2: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -574,8 +575,8 @@ document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤預覽 v0.10.1 —
-   v0.10.1 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
+/* 人生棋盤預覽 v0.10.2 —
+   v0.10.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
    全954逐選項掃填充換格子，清除/改格填充（體力145、毅力雙記
@@ -939,9 +940,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.1",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.2",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"預覽 v0.10.1 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"預覽 v0.10.2 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -1001,9 +1002,9 @@ zh:{title:"人生棋盤 v0.10.1",langBtn:"FR",pickStage:"從哪個階段開始�
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.1",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.2",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"Aperçu v0.10.1 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"Aperçu v0.10.2 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -2174,7 +2175,7 @@ const EVENTS_FUTURE=[
  ["o-v24","old","lifeB",["忘記吃藥","Oublier ses médicaments"],["{name}發現自己忘記吃藥，有點慌。","{name} réalise qu'il a oublié ses médicaments et s'inquiète un peu."],[["照計畫每天固定時間吃藥","Prendre ses médicaments à heure fixe chaque jour","他照計畫每天固定時間吃藥，再也沒忘記。","Il prend ses médicaments à heure fixe chaque jour et n'oublie plus.","grit+1,health+2,mood-1","family+1","stubborn"],["吃藥後散步活動一下","Marcher après les médicaments","他吃藥後散步走一圈，身體舒服多了。","Après les médicaments, il marche un tour et se sent mieux.","stamina+1,health+2,mood+1","","calm"],["跟家人說忘記吃藥請提醒","Dire à la famille et demander un rappel","他跟家人說忘記吃藥，請他們提醒，家人答應了。","Il dit à sa famille qu'il a oublié et demande un rappel ; elle accepte.","charm+1,mood-1","family+2","social"]],{"scene":"home-family","tag":["wait","comfort"],"cast":"all"}],
 ];
 const EVENTS=[...EVENTS_BABY,...EVENTS_PRESCHOOL,...EVENTS_ELEMENTARY,...EVENTS_FUTURE];
-/* ===== 事件情境標籤與邏輯驗證器（v0.10.1 全量檢查）=====
+/* ===== 事件情境標籤與邏輯驗證器（v0.10.2 全量檢查）=====
    五屬性：知力 intel／體力 stamina／魅力 charm／道德 moral／
    毅力 grit，全部進就學就業加權；健康 health 是狀態（0–100，
    生病判定用），心情 mood 是情緒，兩者不進加權。
@@ -2244,7 +2245,7 @@ const CHARM_FILLER_RE=/問店員|問尺寸|問路|問老師|問教授|問司機|
 const CHARM_STRONG_RE=/打招呼|介紹自己|表演|上台|主持|邀請|交換聯絡|認識新|謝謝|感謝|安慰|鼓勵|祝福|冷靜溝通|調解.*吵架/;
 const STAMINA_FILLER_RE=/挑戰更難的題目|接受挑戰升職|做蛋糕|買麵包請|自己煮飯|挑.*蔬菜做飯|買花佈置|清洗傷口|佈置.*角落|佈置公寓|佈置孩子房間|擁抱慶祝|親孩子|親孫子|親曾孫|包紮|推薦一本書|佈置讀書角落|換藥|排家事輪值|排優先順序.*家事|跟攤主聊天|玩火車|坐著聊天看.*玩|交換種子心得|忍痛.*走|規律三餐|睡前背|讀書衝刺|擦掉重寫|對種子說話|畫同學|擊掌|坐著看.*跳|抱著小毯子|問失物|抱書包|背單字|跳過.*字|跳過.*題|拿著陶土|留種子|拿試管|不適合運動|問跑步訣竅|放棄足球|貼海報|請教授寫推薦|謝謝教授|買麵包給|聊天購物|唱搖籃曲|教做菜|照食譜做蛋糕/;
 const STAMINA_STRONG_RE=/跑|游泳|騎|散步|走|運動|太極|瑜伽|爬|健行|踢|打球|搬|大掃除|健身|伸展|跳|接力|練球|澆|種|園藝|家事|洗碗|整理|掃|扶|背|提|抱|牽|推|抬|烹飪|出菜|巡邏|逛|玩|飛盤|防守|傳球|接球|守門|上樓|一圈|全程|暖身|復健|除草|撿|收拾|打包|舞/;
-/* v0.10.1 鎖死屬性對應表（Lila）：屬性只記文字寫得出的真行為，
+/* v0.10.2 鎖死屬性對應表（Lila）：屬性只記文字寫得出的真行為，
    對不上屬性+0合法，只動心情/親近/金錢/健康狀態。黑名單優先，
    但有強真行為詞時放行（如冷靜調解吵架記魅力）。萌芽同理：
    咳嗽/發燒/哭/靠媽媽/睡著不記任何萌芽，只動健康/心情/家人。 */
@@ -2535,7 +2536,7 @@ function validateEvents(list,lang){
     ATTR_KEYS.forEach(k=>{supply[ev[1]][k]=(supply[ev[1]][k]||0)+(fx[k]||0);});
    });
   });
-  /* v0.10.1 各階段供給平衡（Lila：各階段差要拉到約 .05/選項內）：
+  /* v0.10.2 各階段供給平衡（Lila：各階段差要拉到約 .05/選項內）：
      小學到中年每屬性 0.10–0.32/選項；退休老年 0.09–0.22；全
      階段最高最低差 ≤0.055；中學起道德 ≥0.12、體力 ≥0.10 不准
      再餓死；大學道德 ≥0.144（v0.8.8 補供給時由 .144 降到 .139，
@@ -4148,7 +4149,7 @@ function choose(i){
  }else{
    const wasImmune=S.immuneTurns>0; /* 免疫最後一回合當回合仍受保護 */
    if(wasImmune)S.immuneTurns-=1;
-   if(S.turns%3===0)S.healthState=clamp100(S.healthState-1); /* 日常消耗：每3回合-1（v0.10.1模擬校準） */
+   if(S.turns%3===0)S.healthState=clamp100(S.healthState-1); /* 日常消耗：每3回合-1（v0.10.2模擬校準） */
    if(S.healthState<=SICK_THRESHOLD&&!wasImmune){
      S.sickTurns=SICK_TURNS-((S.rel.family>=70||S.rel.friend>=70)?1:0);
      S.sickTimes=(S.sickTimes||0)+1;
@@ -4258,6 +4259,131 @@ function interestKey(p){
  });
  return best;
 }
+
+/* ===== v0.10.2 老年結算結局文字（Lila：這個時候就可以有那些文字了）=====
+   「這一生」抒情文字只在老年結算出現，依突出/最低屬性、家人朋友、
+   伴侶結婚孩子、職業、興趣、金錢生成，每位玩家各一段，中法同步。 */
+function personalityTitle(p){
+ const girl=genderOf(p.charId)==="girl",stage=G?G.stage:"old";
+ if(L==="zh"){
+  const pro=girl?"她":"他";
+  if(["baby","preschool","elementary"].includes(stage))return pro+"是這樣的孩子";
+  if(["middle","high","university"].includes(stage))return pro+"是這樣的年輕人";
+  if(["retire","old"].includes(stage))return "回頭看，"+pro+"是這樣的人";
+  return pro+"是這樣的人";
+ }
+ if(["baby","preschool","elementary"].includes(stage))
+  return girl?"Voici l'enfant qu'elle devient":"Voici l'enfant qu'il devient";
+ if(["middle","high","university"].includes(stage))
+  return girl?"Voici la jeune femme qu'elle est devenue":"Voici le jeune homme qu'il est devenu";
+ if(["retire","old"].includes(stage))
+  return girl?"Avec le recul, voici la personne qu'elle est devenue":"Avec le recul, voici la personne qu'il est devenu";
+ return girl?"Voici la personne qu'elle est devenue":"Voici la personne qu'il est devenu";
+}
+function personalityNoneText(){
+ const stage=G?G.stage:"old";
+ if(L==="zh"){
+  if(["retire","old"].includes(stage))return "到了這個年紀，樣子早就慢慢長成了自己的。";
+  if(["middle","high","university","young","family","middleage"].includes(stage))return "還在慢慢長成自己的樣子。";
+  return t().personalityNone;
+ }
+ if(["retire","old"].includes(stage))return "À cet âge, sa façon d'être est depuis longtemps devenue la sienne.";
+ if(["middle","high","university","young","family","middleage"].includes(stage))return "sa façon d'être se dessine encore, à son rythme.";
+ return t().personalityNone;
+}
+function endingStory(p){
+ const name=playerName(p),girl=genderOf(p.charId)==="girl";
+ const sorted=ATTR_KEYS.slice().sort((a,b)=>(p.attrs[b]||0)-(p.attrs[a]||0));
+ const best=sorted[0],second=sorted[1],low=sorted[sorted.length-1];
+ const fam=Math.round((p.rel||{}).family||0),fri=Math.round((p.rel||{}).friend||0);
+ const money=p.money||0,ik=interestKey(p);
+ const partnerName=p.partner?(L==="zh"?p.partnerNameZh:p.partnerNameFr):null;
+ const married=!!(p.partner&&p.married),kids=p.children||0;
+ let job=(p.job&&p.job!=="unemployed"&&p.job!=="cram")?jobNameOf(p):null;
+ if(job&&L==="fr"&&girl)job={doctor:"Médecin",nurse:"Infirmière",police:"Policière",firefighter:"Pompière",chef:"Cheffe cuisinière",teacher:"Enseignante",engineer:"Ingénieure",programmer:"Programmeuse",politician:"Politicienne"}[p.job]||job;
+ if(L==="zh"){
+  const pro=girl?"她":"他";
+  const bestLine={
+   intel:name+"這一生，腦子裡總有問題想弄懂。書讀過的、想通的、沒想通的，都成了"+pro+"看世界的方式",
+   stamina:name+"這一生，身體一直陪著"+pro+"到處走。能跑的時候跑，慢下來以後，也還願意出門曬曬太陽",
+   charm:name+"這一生，身邊總是有人。"+pro+"記得別人的名字，也記得誰在什麼時候笑過",
+   moral:name+"這一生，答應過的事大多做到了。不是每一次都容易，但"+pro+"很少讓人失望",
+   grit:name+"這一生，跌倒的次數不少，站起來的次數也一樣多。慢慢來，是"+pro+"學會最久的一件事"}[best];
+  const secondLine={
+   intel:"好奇心到老也沒有熄，還是會為一件小事想很久",
+   stamina:"腳步慢了，心裡那股想動一動的勁還在",
+   charm:"走到哪裡，都能和人聊上幾句",
+   moral:"對人厚道，是鄰居提起"+pro+"時最先說的話",
+   grit:"認定的事，"+pro+"總是一步一步做完"}[second];
+  const lowLine=(p.attrs[best]-p.attrs[low]>=12)?{
+   intel:"有些道理"+pro+"到老也沒完全想通，不過日子還是這樣過下來了",
+   stamina:"身體不是"+pro+"最強的地方，年輕時就學會了量力而行",
+   charm:""+pro+"不算熱鬧的人，安靜的日子反而過得自在",
+   moral:""+pro+"也有任性、也有做錯的時候，好在都慢慢補回來了",
+   grit:"有些事半途放下了，"+pro+"後來也不再勉強自己"}[low]:null;
+  let loveLine;
+  if(married&&kids>0)loveLine="和"+partnerName+"結婚、養大"+kids+"個孩子，是這一生最熱鬧也最操心的一段；到了現在，家裡的聲音還是"+pro+"最熟悉的聲音";
+  else if(married)loveLine="和"+partnerName+"一起走過大半輩子，吵過也笑過，到了現在還能坐在同一張桌子旁邊，就是很好的事";
+  else if(partnerName)loveLine=partnerName+"陪"+pro+"走過一段路，那段日子到現在想起來，還是暖的";
+  else loveLine="感情的事"+pro+"沒有勉強，一個人把日子過得有滋有味，也是一種圓滿";
+  const relLine=fam>=70&&fri>=60?"家人親近，朋友也還在，晚年的日子不孤單"
+   :fam>=70?"家人一直圍在身邊，這是"+pro+"最踏實的依靠"
+   :fri>=60?"朋友是"+pro+"自己選的家人，老了還能一起笑、一起散步"
+   :fam<45&&fri<40?"和人來往不算多，"+pro+"習慣了自己的節奏，清清靜靜的"
+   :"身邊的人來來去去，留下來的，都是真心的";
+  const workLine=job?"做"+job+"的那些年，忙是真的忙，留下的本事和故事也是真的"
+   :p.vocational?"學了一技之長，靠雙手把日子撐起來，"+pro+"一直很踏實"
+   :"工作換過幾次，日子也跟著換了幾種過法";
+  const interestLine=ik!=="explore"?"最喜歡的"+t().interest[ik]+"，從年輕陪到老，成了日子裡固定的小快樂":null;
+  const moneyLine=money>=20000?"存下的錢夠用了，"+pro+"可以安心慢慢花"
+   :money>=5000?"錢不多不少，夠用就好，"+pro+"向來這樣想"
+   :"錢一直不算寬裕，但該吃的飯、該看的風景，"+pro+"也沒有少過";
+  return [bestLine+"；"+secondLine+"。",lowLine?lowLine+"。":null,
+   loveLine+"。"+relLine+"。",workLine+"。"+(interestLine?interestLine+"。":"")+moneyLine+"。",
+   "八十五歲了。回頭看，這一生有晴天也有陰天，而"+name+"就是這樣，一步一步走到了這裡。"]
+   .filter(Boolean).join("");
+ }
+ const pro=girl?"elle":"il",poss=girl?"sa":"son";
+ const bestLine={
+  intel:name+" a passé sa vie à vouloir comprendre. Ce qu'"+pro+" a lu, compris, ou jamais tout à fait compris, est devenu sa façon de regarder le monde",
+  stamina:name+" a toujours compté sur son corps pour aller loin. Quand "+pro+" pouvait courir, "+pro+" courait ; plus lentement ensuite, "+pro+" sortait encore volontiers au soleil",
+  charm:name+" a toujours été entouré"+(girl?"e":"")+". "+(girl?"Elle":"Il")+" retenait les noms des gens, et aussi qui avait ri, et quand",
+  moral:name+" a tenu la plupart de ses promesses. Ce n'était pas toujours facile, mais "+pro+" a rarement déçu quelqu'un",
+  grit:name+" est tombé"+(girl?"e":"")+" souvent, et s'est relevé"+(girl?"e":"")+" tout aussi souvent. Avancer lentement, c'est la leçon que "+pro+" a mis le plus longtemps à apprendre"}[best];
+ const secondLine={
+  intel:"sa curiosité ne s'est jamais éteinte, même pour les petites choses",
+  stamina:"ses pas ont ralenti, mais l'envie de bouger est restée",
+  charm:"partout où "+pro+" allait, "+pro+" trouvait quelqu'un à qui parler",
+  moral:"sa gentillesse envers les autres est la première chose que les voisins racontent",
+  grit:"ce qu'"+pro+" avait décidé, "+pro+" le terminait, pas à pas"}[second];
+ const lowLine=(p.attrs[best]-p.attrs[low]>=12)?{
+  intel:"Certaines choses, "+pro+" ne les a jamais tout à fait comprises ; la vie a continué quand même",
+  stamina:"Son corps n'était pas son point fort, et "+pro+" a appris tôt à connaître ses limites",
+  charm:"Ce n'était pas quelqu'un de très entouré, et les jours tranquilles lui allaient bien",
+  moral:"Il y a eu des caprices et des erreurs, réparés peu à peu",
+  grit:"Certaines choses ont été abandonnées en route, sans plus se forcer ensuite"}[low]:null;
+ let loveLine;
+ if(married&&kids>0)loveLine="Le mariage avec "+partnerName+" et les "+kids+" enfant(s) élevés ensemble ont été les années les plus vivantes et les plus soucieuses ; les voix de la maison restent celles qu'"+pro+" connaît le mieux";
+ else if(married)loveLine="Avec "+partnerName+", "+pro+" a traversé la plus grande partie de sa vie, entre disputes et rires ; être encore assis à la même table, c'est déjà beaucoup";
+ else if(partnerName)loveLine=partnerName+" a partagé un bout du chemin, et ce temps-là reste chaud dans sa mémoire";
+ else loveLine="Côté cœur, "+pro+" n'a rien forcé : une vie menée à son goût, en solo, est aussi une vie pleine";
+ const relLine=fam>=70&&fri>=60?"La famille est proche et les amis sont encore là : les vieux jours ne sont pas solitaires"
+  :fam>=70?"La famille est toujours restée autour, son appui le plus sûr"
+  :fri>=60?"Ses amis sont la famille qu'"+pro+" s'est choisie, pour rire et marcher encore ensemble"
+  :fam<45&&fri<40?"Peu de monde autour, mais "+pro+" a toujours aimé son propre rythme, au calme"
+  :"Les gens sont venus et repartis ; ceux qui restent sont les vrais";
+ const workLine=job?"Les années comme "+job.toLowerCase()+" ont été bien remplies, et ce qu'elles ont laissé — un savoir-faire, des histoires — est bien réel"
+  :p.vocational?"Un métier appris de ses mains, une vie tenue debout par le travail : "+pro+" en a toujours été fier"+(girl?"e":"")
+  :"Le travail a changé plusieurs fois, et la vie a changé de forme avec lui";
+ const interestLine=ik!=="explore"?"Sa passion pour "+t().interest[ik]+", de la jeunesse à la vieillesse, est restée un petit bonheur régulier":null;
+ const moneyLine=money>=20000?"L'argent mis de côté suffit, et "+pro+" peut le dépenser tranquillement"
+  :money>=5000?"Ni trop ni trop peu d'argent : assez pour vivre, comme "+pro+" l'a toujours pensé"
+  :"L'argent n'a jamais été large, mais les repas et les paysages n'ont pas manqué";
+ return [bestLine+" ; "+secondLine+".",lowLine?lowLine+".":null,
+  loveLine+". "+relLine+".",workLine+". "+(interestLine?interestLine+". ":"")+moneyLine+".",
+  "À quatre-vingt-cinq ans, en regardant en arrière : il y a eu des jours de soleil et des jours de nuages, et c'est ainsi, pas à pas, que "+name+" est arrivé"+(girl?"e":"")+" jusqu'ici."]
+  .filter(Boolean).join(" ");
+}
 function renderSummary(){
  renderHeader();
  const nextKey=STAGE_ORDER[STAGE_ORDER.indexOf(G.stage)+1];
@@ -4288,12 +4414,12 @@ function renderSummary(){
    sub.textContent=t().ageNames[nextAge];
    head.appendChild(nm);head.appendChild(sub);top.appendChild(head);
    card.appendChild(top);
-   const h1=document.createElement("h3");h1.textContent=t().nowAttrs;card.appendChild(h1);
+   const h1=document.createElement("h3");h1.textContent=L==="fr"?(genderOf(p.charId)==="girl"?"Où elle en est":"Où il en est"):t().nowAttrs;card.appendChild(h1);
    const ab=document.createElement("div");card.appendChild(ab);renderAttrs(ab,true,p);
    const tags=topFlags(p,3).filter(k=>t().personalityTags[k]);
-   const h2=document.createElement("h3");h2.textContent=fill(t().personality,p);card.appendChild(h2);
+   const h2=document.createElement("h3");h2.textContent=personalityTitle(p);card.appendChild(h2);
    const pp=document.createElement("p");
-   pp.textContent=tags.length?tags.map(k=>t().personalityTags[k]).join(L==="zh"?"、":", "):t().personalityNone;
+   pp.textContent=tags.length?tags.map(k=>t().personalityTags[k]).join(L==="zh"?"、":", "):personalityNoneText();
    card.appendChild(pp);
    if(G.stage==="preschool"){
      const h3=document.createElement("h3");h3.textContent=t().conversion;card.appendChild(h3);
@@ -4311,7 +4437,7 @@ function renderSummary(){
    const ph=document.createElement("p");
    ph.textContent=t().healthState(Math.round(p.healthState===undefined?HEALTH_START:p.healthState))
      +((p.sickTurns||0)>0?" · "+t().sickTurns(p.sickTurns):"")
-     +" · "+t().passMod(passRateModifier(p));
+     +(G.stage==="old"?"":" · "+t().passMod(passRateModifier(p)));
    card.appendChild(ph);
    if(!["baby","preschool"].includes(G.stage)){
      const hI=document.createElement("h3");hI.textContent=t().interestTitle;card.appendChild(hI);
@@ -4348,6 +4474,12 @@ function renderSummary(){
        ps.innerHTML="<b>"+escapeHtml(t().endingScore(score))+"</b> · "
          +escapeHtml(t().endingBest+"："+t().attrs[best]+" "+Math.round(p.attrs[best]));
        card.appendChild(ps);
+       const hEnd=document.createElement("h3");
+       hEnd.textContent=L==="zh"?"這一生":"Cette vie";
+       card.appendChild(hEnd);
+       const pEnd=document.createElement("p");pEnd.className="endingStory";
+       pEnd.textContent=endingStory(p);
+       card.appendChild(pEnd);
      }
    }
    grid.appendChild(card);
@@ -4374,9 +4506,9 @@ window.addEventListener("resize",()=>{
  resizeTimer=setTimeout(()=>{if(screen==="board"&&G)renderBoard();},180);
 });
 
-/* ===== v0.10.1 全階段：中學到老年 ===== */
+/* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"預覽 v0.10.1 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"預覽 v0.10.2 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -4402,7 +4534,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"Aperçu v0.10.1 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"Aperçu v0.10.2 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
