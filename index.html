@@ -50,6 +50,15 @@ header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-betwe
 #loadingOverlay .loadingDots span:nth-child(3){background:#5b3a6e;animation-delay:.3s}
 @keyframes lifeLoadingBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){#loadingOverlay .loadingDots span{animation:none}}
+#growOverlay{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(51,36,26,.55);padding:20px}
+#growOverlay.hidden{display:none}
+#growCard{background:var(--cream);border:3px solid var(--line);border-radius:24px;padding:22px 20px;text-align:center;max-width:340px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:emoPop .45s ease}
+#growCard h2{margin:0 0 6px;font-size:26px;color:var(--sig)}
+#growCard p{margin:0 0 14px;font-size:15px;line-height:1.5}
+#growImgs{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-bottom:16px}
+#growImgs img{height:150px;width:auto}
+#growImgs .growArrow{font-size:30px;font-weight:800;color:var(--sig);padding-bottom:60px}
+#growOkBtn{background:var(--sig);color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:17px;font-weight:700;cursor:pointer}
 main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:9px 10px;overflow:hidden}
 main.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .screen{display:none;flex:1 1 auto;min-height:0;flex-direction:column}
@@ -183,6 +192,9 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
    this class (see renderBoard); standing characters never flip. */
 .pawnWrap.faceLeft .pawn{scale:-1 1}
 .pawnWrap.cur .pawn{animation:pawnBob .95s ease-in-out infinite alternate}
+@keyframes pawnGrow{0%{scale:.8}55%{scale:1.14}100%{scale:1}}
+.pawnWrap.grow .pawn{animation:pawnGrow .75s ease}
+.pawnWrap.grow.cur .pawn{animation:pawnBob .95s ease-in-out infinite alternate,pawnGrow .75s ease}
 .pawnWrap.hopping .pawn{animation:pawnHop .56s ease-in-out}
 .pawnWrap .pBase{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:52%;height:8%;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:.55;box-shadow:0 2px 4px rgba(50,30,10,.35);z-index:-1}
 .pawnWrap.cur .pBase{opacity:.8;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 0 5.5px var(--sig),0 2px 5px rgba(50,30,10,.45)}
@@ -246,6 +258,8 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 #eventCast{position:absolute;inset:0;pointer-events:none}
 .castFig{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);height:80%;z-index:3}
 #eventScene.stage-baby .castFig{height:88%}
+#eventScene.stage-preschool .castFig.standingBaby{height:88%}
+#eventScene.cast-all.stage-preschool .castFig.standingBaby{height:72%}
 /* crawling baby (0 years): the art is wide and low in its canvas, so a
    slightly shorter figure still reads as a baby on the floor, never
    standing taller than the furniture; from 1 year the standing art
@@ -447,6 +461,7 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .sumCard{background:rgba(255,250,235,.94);border:3px solid rgba(122,74,33,.6);border-radius:12px;padding:10px 12px;min-width:0}
 .sumCard .sumTop{display:flex;gap:9px;align-items:center}
 .sumCard .sumTop img{width:52px;height:70px;flex:0 0 auto}
+.sumCard .sumTop img.standingBabyBig{width:84px;height:126px}
 .sumCard .sumName{font-size:16.5px;font-weight:700;line-height:1.3}
 .sumCard .sumSub{font-size:11.5px;color:#8a7358;line-height:1.4}
 .sumCard h3{margin:9px 0 5px;font-size:13.5px;color:var(--sig)}
@@ -504,6 +519,11 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
   <div class="loadingDots" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="loadingText">載入中… / Chargement…</div>
   <div class="loadingSub">圖片有點多，慢慢來就好 · Les images arrivent doucement</div>
+</div>
+<div id="growOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="growTitle">
+ <div id="growCard"><h2 id="growTitle"></h2><p id="growText"></p>
+ <div id="growImgs"><img id="growImgBefore" alt=""><span class="growArrow">→</span><img id="growImgAfter" alt=""></div>
+ <button type="button" id="growOkBtn"></button></div>
 </div>
 <div id="app">
 <header>
@@ -596,7 +616,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.10.6: assets-1..12.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.7: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -619,7 +639,7 @@ document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤v0.10.6 —
+/* 人生棋盤v0.10.7 —
    v0.10.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
@@ -896,32 +916,32 @@ const STAGES=[
  {key:"baby",age:"baby",rounds:12,tiles:[...Array(7).fill("sunny"),...Array(5).fill("cloudy")],rep:"girl-7",
   bg:window.ASSETS["inline/board-baby.webp"],grid:[4,4],cell:96,pawnH:154},
  {key:"preschool",age:"preschool",rounds:18,tiles:[...Array(7).fill("sunny"),...Array(5).fill("cloudy"),...Array(3).fill("lifeY"),...Array(3).fill("lifeB")],rep:"boy-1",
-  bg:window.ASSETS["inline/board-preschool.webp"],grid:[5,6],cell:96,pawnH:154},
+  bg:window.ASSETS["inline/board-preschool.webp"],grid:[5,6],cell:96,pawnH:160,defaultK:.68},
  {key:"elementary",age:"elementary",rounds:36,rep:"girl-1",
   tiles:[...Array(8).fill("schoolY"),...Array(6).fill("schoolB"),...Array(6).fill("hobbyY"),...Array(3).fill("hobbyB"),...Array(8).fill("lifeY"),...Array(5).fill("lifeB")],
-  bg:window.ASSETS["inline/board-elementary-bg.webp"],grid:[10,10],cell:96,pawnH:154},
- {key:"middle",age:"middle",rep:"boy-4",rounds:36,grid:[10,10],cell:96,pawnH:154,
+  bg:window.ASSETS["inline/board-elementary-bg.webp"],grid:[10,10],cell:96,pawnH:154,defaultK:0.686},
+ {key:"middle",age:"middle",rep:"boy-4",rounds:36,grid:[10,10],cell:96,pawnH:154,defaultK:0.66,
   tileCounts:{schoolY:10,schoolB:6,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:1,romanceB:1},
   bg:window.ASSETS["inline/board-middle-bg.webp"]},
- {key:"high",age:"high",rep:"girl-5",rounds:42,grid:[11,12],cell:96,pawnH:154,
+ {key:"high",age:"high",rep:"girl-5",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
   tileCounts:{schoolY:12,schoolB:7,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:3,romanceB:2},
   bg:window.ASSETS["inline/board-high-bg.webp"]},
- {key:"university",age:"young",rep:"boy-8",rounds:30,grid:[9,8],cell:96,pawnH:154,
+ {key:"university",age:"young",rep:"boy-8",rounds:30,grid:[9,8],cell:96,pawnH:154,defaultK:0.652,
   tileCounts:{schoolY:8,schoolB:5,hobbyY:4,hobbyB:2,lifeY:3,lifeB:2,romanceY:4,romanceB:2},
   bg:window.ASSETS["inline/board-university-bg.webp"]},
- {key:"young",age:"young",rep:"girl-3",rounds:42,grid:[11,12],cell:96,pawnH:154,
+ {key:"young",age:"young",rep:"girl-3",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
   tileCounts:{workY:12,workB:8,lifeY:8,lifeB:5,romanceY:5,romanceB:4},
   bg:window.ASSETS["inline/board-young-bg.webp"]},
- {key:"family",age:"young",rep:"boy-2",rounds:48,grid:[13,13],cell:96,pawnH:154,
+ {key:"family",age:"young",rep:"boy-2",rounds:48,grid:[13,13],cell:96,pawnH:154,defaultK:0.652,
   tileCounts:{workY:10,workB:7,lifeY:14,lifeB:9,romanceY:5,romanceB:3},
   bg:window.ASSETS["inline/board-family-bg.webp"]},
- {key:"middleage",age:"middleaged",rep:"girl-6",rounds:42,grid:[11,12],cell:96,pawnH:154,
+ {key:"middleage",age:"middleaged",rep:"girl-6",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
   tileCounts:{workY:10,workB:7,lifeY:12,lifeB:8,romanceY:3,romanceB:2},
   bg:window.ASSETS["inline/board-middleaged-bg.webp"]},
- {key:"retire",age:"elderly",rep:"boy-5",rounds:30,grid:[9,8],cell:96,pawnH:154,
+ {key:"retire",age:"elderly",rep:"boy-5",rounds:30,grid:[9,8],cell:96,pawnH:154,defaultK:0.624,
   tileCounts:{hobbyY:8,hobbyB:4,lifeY:9,lifeB:5,romanceY:2,romanceB:2},
   bg:window.ASSETS["inline/board-elderly-bg.webp"]},
- {key:"old",age:"elderly",rep:"girl-2",rounds:24,grid:[7,7],cell:96,pawnH:154,
+ {key:"old",age:"elderly",rep:"girl-2",rounds:24,grid:[7,7],cell:96,pawnH:154,defaultK:0.62,
   tileCounts:{hobbyY:5,hobbyB:3,lifeY:8,lifeB:5,romanceY:2,romanceB:1},
   bg:window.ASSETS["inline/board-oldage-bg.webp"]}
 ];
@@ -978,15 +998,21 @@ function defaultName(id,lang){const n=CHAR_NAMES[id];return n?n[(lang||L)==="fr"
    show the crawling baby you start as. */
 function ageKeyFor(stageKey,round){
  if(stageKey==="baby"&&(round===undefined||(round-1)*2<12))return "baby-crawl";
+ /* v0.10.7 (Lila): standing baby until age 4 -- preschool is
+    3-5 years over 18 rounds (2 months each), so rounds 1-6 are
+    age 3 (standing toddler), round 7 turns 4 and switches to the
+    preschool art after a "grew a little" notice */
+ if(stageKey==="preschool"&&round!==undefined&&round<=6)return "baby";
  return stageCfg(stageKey).age;
 }
+function isStandingBaby(stageKey,round){return ageKeyFor(stageKey,round)==="baby";}
 function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKey,round));}
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.6",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.7",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.6 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.7 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -1046,9 +1072,9 @@ zh:{title:"人生棋盤 v0.10.6",langBtn:"FR",soundOn:"聲音開",soundOff:"靜�
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.6",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.7",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.6 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.7 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -2806,13 +2832,14 @@ document.addEventListener("visibilitychange",()=>{
 });
 $("soundBtn").onclick=()=>setSoundMuted(!soundMuted);
 $("speedBtn").onclick=()=>setCpuFast(!cpuFast);
+$("growOkBtn").onclick=()=>closeGrowNotice();
 window.__lifeAudio={
  get muted(){return soundMuted;},get unlocked(){return audioUnlocked;},
  get contextState(){return audioCtx?audioCtx.state:"none";},
  get bgmRunning(){return !!bgmTimer;},get stage(){return audioStageKey();},
  stats:audioStats,play:playSfx,unlock:unlockAudio,setMuted:setSoundMuted};
 
-/* v0.10.6: no double-tap page zoom (Lila). Board drag/pinch uses
+/* v0.10.7: no double-tap page zoom (Lila). Board drag/pinch uses
    pointer events on #boardScene (touch-action:none) and is untouched. */
 document.addEventListener("dblclick",e=>{e.preventDefault();},{passive:false});
 document.addEventListener("gesturestart",e=>{e.preventDefault();},{passive:false});
@@ -3660,8 +3687,15 @@ function fitK(){
  return Math.min((sa.vw-12)/cfg.worldW,sa.bottom/cfg.worldH);
 }
 function defaultK(){
- const sa=safeArea(),fit=fitK();
- if(stageCfg(G.stage).grid[0]>=9)
+ const sa=safeArea(),fit=fitK(),cfg=stageCfg(G.stage);
+ /* v0.10.7: per-stage default zoom so the current pawn's visible
+    figure height grows monotonically with age on a phone (crawl
+    ~72px, standing ~80, preschool ~84, elementary ~88, middle ~90,
+    young ~92, old ~88) instead of preschool/old shrinking because
+    their whole loop was fitted into the safe area */
+ if(cfg.defaultK)
+   return Math.max(cfg.defaultK,Math.min(.9,sa.vw/(6.2*96)));
+ if(cfg.grid[0]>=9)
    return Math.min(.9,Math.max(fit,sa.vw/(6.2*96)));
  return Math.min(fit,1.25);
 }
@@ -3693,7 +3727,7 @@ function resetBoardView(){
  boardView.k=defaultK();
  boardView.game=G;boardView.stage=G.stage;
  boardView.turnKey=G.round+"-"+G.turn;
- if(stageCfg(G.stage).grid[0]>=9)focusBoardOn(pawnPoint(S),false);
+ if(stageCfg(G.stage).grid[0]>=9||boardView.k>fitK()+.01)focusBoardOn(pawnPoint(S),false);
  else{
    boardView.x=(sa.vw-cfg.worldW*boardView.k)/2;
    boardView.y=(sa.bottom-cfg.worldH*boardView.k)/2;
@@ -3814,6 +3848,26 @@ function renderMinimap(){
    if(e.buttons)jump(e);
  });
 })();
+/* Lila: turning 4 in preschool gets a visible "grew a little"
+   notice with before/after art, not a silent swap */
+let growNoticeOpen=false;
+function maybeGrowNotice(){
+ if(growNoticeOpen||!G||G.stage!=="preschool"||G.round!==7||G.growNoticeShown)return false;
+ G.growNoticeShown=true;growNoticeOpen=true;clearCpuTimers();save();
+ $("growTitle").textContent=t().growTitle;
+ $("growText").textContent=t().growText;
+ $("growOkBtn").textContent=t().growOk;
+ $("growImgBefore").src=charSrc(S.charId,"age","baby");
+ $("growImgAfter").src=charSrc(S.charId,"age","preschool");
+ $("growImgBefore").alt=playerName(S);$("growImgAfter").alt=playerName(S);
+ $("growOverlay").classList.remove("hidden");
+ playSfx("summary");
+ return true;
+}
+function closeGrowNotice(){
+ growNoticeOpen=false;$("growOverlay").classList.add("hidden");
+ renderBoard();show("board");
+}
 function renderBoard(){
  renderHeader();
  const cfg=stageCfg(G.stage),cell=cfg.cell;
@@ -3900,10 +3954,15 @@ function renderBoard(){
       (mirrored), everywhere else it keeps the art's rightward facing;
       standing characters are never mirrored */
    const faceLeft=isCrawling(G.stage,G.round)&&p.pos>=0&&cfg.cells[p.pos][1]===0;
-   wrap.className="pawnWrap"+(i===G.turn?" cur":" dim")+((hopping&&i===G.turn)?" hopping":"")+(faceLeft?" faceLeft":"");
+   const growUp=G.stage==="preschool"&&G.round===7;
+   wrap.className="pawnWrap"+(i===G.turn?" cur":" dim")+((hopping&&i===G.turn)?" hopping":"")+(faceLeft?" faceLeft":"")+(growUp?" grow":"");
    wrap.style.left=(pt[0]+off[0]*cell)+"px";
    wrap.style.top=(pt[1]+off[1]*cell)+"px";
-   wrap.style.height=(i===G.turn?cfg.pawnH:Math.round(cfg.pawnH*.6))+"px";
+   /* standing-baby figure-height trim/boost so it sits between the
+      crawling baby and the preschooler, never shrinking on stage up */
+   const ageFactor=G.stage==="baby"&&isStandingBaby(G.stage,G.round)?.92
+     :G.stage==="preschool"&&isStandingBaby(G.stage,G.round)?1.10:1;
+   wrap.style.height=Math.round((i===G.turn?cfg.pawnH:cfg.pawnH*.6)*ageFactor)+"px";
    wrap.style.zIndex=i===G.turn?8:6;
    wrap.querySelector(".pBase").style.background=PLAYER_COLORS[i];
    const pawn=wrap.querySelector(".pawn");
@@ -3926,10 +3985,11 @@ function renderBoard(){
  renderFooter();
  renderMinimap();
  syncBoardView();
- if(S.type==="cpu"&&!rolling&&!S.pending){
+ if(S.type==="cpu"&&!rolling&&!S.pending&&!growNoticeOpen){
    scheduleCpu(cpuKey("roll"),1000,()=>{
      if(screen==="board"&&S.type==="cpu"&&!rolling)rollDice();});
  }
+ maybeGrowNotice();
 }
 /* v0.8.0 條件分支：cond 看親近/興趣/性格旗標，不符不進普通池；
    chainOnly 連鎖後段不進普通池，等排程到期踩到同格強制出現；
@@ -4111,6 +4171,7 @@ function renderEvent(){
    }else fig.style.left=scene.x+"%";
    if(entry.npcRole)fig.classList.add("npcFig");
    else if(isCrawling(G.stage,G.round))fig.classList.add("crawl");
+   else if(!entry.peer&&isStandingBaby(G.stage,G.round))fig.classList.add("standingBaby");
    const ground=document.createElement("div");ground.className="ground";fig.appendChild(ground);
    const body=document.createElement("div");body.className="castBody";
    const img=document.createElement("img");
@@ -4599,7 +4660,9 @@ function endingStory(p){
 function renderSummary(){
  renderHeader();
  const nextKey=STAGE_ORDER[STAGE_ORDER.indexOf(G.stage)+1];
- const nextAge=nextKey?stageCfg(nextKey).age:"elderly";
+ /* baby summary shows the standing toddler big (nextAge would jump
+    straight to the preschool art and skip her) */
+ const nextAge=G.stage==="baby"?"baby":nextKey?stageCfg(nextKey).age:"elderly";
  $("summaryTitle").textContent=G.stage==="old"?t().endingTitle
    :{baby:t().summaryBabyTitle,preschool:t().summaryPreTitle,
      elementary:t().summaryElemTitle}[G.stage]
@@ -4618,6 +4681,7 @@ function renderSummary(){
    card.style.borderColor=PLAYER_COLORS[i];
    const top=document.createElement("div");top.className="sumTop";
    const img=document.createElement("img");img.alt=playerName(p);
+   if(G.stage==="baby")img.className="standingBabyBig";
    img.src=charSrc(p.charId,"age",nextAge);top.appendChild(img);
    const head=document.createElement("div");
    const nm=document.createElement("div");nm.className="sumName";
@@ -4720,7 +4784,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.6 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.7 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -4746,7 +4810,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.6 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.7 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
