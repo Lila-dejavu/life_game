@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="icon" id="favicon">
 <title>人生棋盤 / Le plateau de la vie</title>
 <meta name="description" content="擲骰走過嬰兒到老年 360 回合：知力、體力、魅力、道德、毅力五種屬性養成，戀愛、升學考試、職業與人生結局，1–4 人一起慢慢玩。">
@@ -26,17 +26,18 @@
 <style>
 :root{--sig:#c0392b;--ink:#33241a;--line:#7a4a21;--purple:#5b3a6e;--cream:#fff8e7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#4e8f35;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+html,body{touch-action:manipulation;margin:0;padding:0;background:#4e8f35;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 #app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:linear-gradient(#8fd45e,#6db544);overflow:hidden;box-shadow:0 0 0 4px #3c6e27}
 img{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain}
-button{font-family:inherit;color:inherit;cursor:pointer}
+button{touch-action:manipulation;font-family:inherit;color:inherit;cursor:pointer}
 .hidden{display:none!important}
 header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:3px solid #3f284e;background:rgba(91,58,110,.92);color:var(--cream)}
 #gameTitle{font-size:18px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 #langBtn{border:2px solid var(--sig);color:var(--sig);background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;flex:0 0 auto}
 #gameTitle{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #headerActions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-#soundBtn{border:2px solid rgba(255,248,231,.85);color:var(--cream);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;flex:0 0 auto;min-width:74px}
+#soundBtn,#speedBtn{border:2px solid rgba(255,248,231,.85);color:var(--cream);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 9px;font-size:12.5px;font-weight:700;flex:0 0 auto;min-width:66px}
+#speedBtn[aria-pressed="true"]{background:#f4c542;color:#4a3200;border-color:#fff3c4}
 #soundBtn[aria-pressed="true"]{opacity:.72;text-decoration:line-through}
 #loadingOverlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#8fd45e,#5da23d);color:#33241a;text-align:center;padding:24px;transition:opacity .35s ease}
 #loadingOverlay.done{opacity:0;pointer-events:none}
@@ -508,6 +509,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 <header>
   <div id="gameTitle">人生棋盤</div>
   <div id="headerActions">
+    <button id="speedBtn" type="button" aria-pressed="false">電腦：正常</button>
     <button id="soundBtn" type="button" aria-pressed="false">聲音開</button>
     <button id="langBtn" type="button" aria-label="Français / 中文"></button>
   </div>
@@ -594,7 +596,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.10.5: assets-1..12.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.6: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -617,7 +619,7 @@ document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤v0.10.5 —
+/* 人生棋盤v0.10.6 —
    v0.10.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
@@ -982,9 +984,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.5",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",loading:"載入中…",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.6",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.5 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.6 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -1044,9 +1046,9 @@ zh:{title:"人生棋盤 v0.10.5",langBtn:"FR",soundOn:"聲音開",soundOff:"靜�
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.5",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",loading:"Chargement…",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.6",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.5 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.6 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -2803,15 +2805,29 @@ document.addEventListener("visibilitychange",()=>{
  else if(!soundMuted&&audioUnlocked)audioCtx.resume().then(startBgm).catch(()=>{});
 });
 $("soundBtn").onclick=()=>setSoundMuted(!soundMuted);
+$("speedBtn").onclick=()=>setCpuFast(!cpuFast);
 window.__lifeAudio={
  get muted(){return soundMuted;},get unlocked(){return audioUnlocked;},
  get contextState(){return audioCtx?audioCtx.state:"none";},
  get bgmRunning(){return !!bgmTimer;},get stage(){return audioStageKey();},
  stats:audioStats,play:playSfx,unlock:unlockAudio,setMuted:setSoundMuted};
 
+/* v0.10.6: no double-tap page zoom (Lila). Board drag/pinch uses
+   pointer events on #boardScene (touch-action:none) and is untouched. */
+document.addEventListener("dblclick",e=>{e.preventDefault();},{passive:false});
+document.addEventListener("gesturestart",e=>{e.preventDefault();},{passive:false});
+
 /* setup: total 1-4, each slot human/cpu, humans pick in slot order */
 let totalPlayers=4,slotTypes=["human","cpu","cpu","cpu"],setupQueue=[],setupIdx=0,picked={};
 let cpuTimers=[],cpuStep=null;
+const CPU_FAST_KEY="lifePreviewCpuFast";
+let cpuFast=storeGet(CPU_FAST_KEY)==="1";
+function cpuDelay(ms){return cpuFast?Math.max(170,Math.round(ms*.3)):ms;}
+function renderSpeedBtn(){const b=$("speedBtn");if(!b)return;b.textContent=cpuFast?t().cpuFast:t().cpuNormal;b.setAttribute("aria-pressed",cpuFast?"true":"false");b.setAttribute("aria-label",t().cpuFastAria);b.title=t().cpuFastAria;}
+function setCpuFast(on){cpuFast=!!on;storeSet(CPU_FAST_KEY,cpuFast?"1":"0");renderSpeedBtn();
+ if(cpuStep&&cpuStep.fn){const step=cpuStep;clearCpuTimers();cpuStep=step;cpuAfter(cpuDelay(step.ms||600),()=>{const f=cpuStep&&cpuStep.key===step.key?cpuStep.fn:null;clearCpuTimers();if(f)f();});}}
+window.__lifeCpuFast={get fast(){return cpuFast;},set:setCpuFast,delay:cpuDelay};
+renderSpeedBtn();
 /* emotion motion: plays once per event phase (arriving, then the result),
    keyed so language toggles / re-renders resume it instead of replaying */
 let emoAnim={key:"",motion:null,start:0,until:0,done:true},emoAnimTimer=null;
@@ -2840,14 +2856,14 @@ window.addEventListener("resize",()=>{
  if(b&&b.parentElement)b.parentElement.style.setProperty("--figH",b.parentElement.offsetHeight+"px");
 });
 function clearCpuTimers(){cpuTimers.forEach(clearTimeout);cpuTimers=[];cpuStep=null;}
-function cpuAfter(ms,fn){cpuTimers.push(setTimeout(fn,ms));}
+function cpuAfter(ms,fn){cpuTimers.push(setTimeout(fn,cpuDelay(ms)));}
 /* v0.8.0 電腦回合全自動：每一步（擲骰／選選項／結果交棒／真人
    交棒給電腦）排一個帶鍵的計時；同一鍵重複 render 不重置等待，
    點狀態鈕 skipCpu() 立刻執行該步，不點也會自己跑完。 */
 function scheduleCpu(key,ms,fn){
  if(cpuStep&&cpuStep.key===key)return;
  clearCpuTimers();
- cpuStep={key:key,fn:fn};
+ cpuStep={key:key,fn:fn,ms:ms};
  cpuAfter(ms,()=>{const f=cpuStep&&cpuStep.key===key?cpuStep.fn:null;clearCpuTimers();if(f)f();});
 }
 function skipCpu(){if(!cpuStep)return;const f=cpuStep.fn;clearCpuTimers();f();}
@@ -3177,7 +3193,7 @@ function btn(label,fn,cls){
  const b=document.createElement("button");b.type="button";b.className=cls||"bigBtn";
  b.innerHTML=label;b.onclick=fn;return b;
 }
-function renderHeader(){$("gameTitle").textContent=t().title;$("langBtn").textContent=t().langBtn;renderSoundBtn();}
+function renderHeader(){$("gameTitle").textContent=t().title;$("langBtn").textContent=t().langBtn;renderSoundBtn();renderSpeedBtn();}
 function humanSlots(){const out=[];for(let i=0;i<totalPlayers;i++)if(slotTypes[i]==="human")out.push(i);return out;}
 function renderFooter(){
  const f=$("actionBar");f.innerHTML="";f.className="";
@@ -3741,7 +3757,7 @@ function renderMinimap(){
  scene.addEventListener("pointerdown",e=>{
    if(e.target.closest("#boardControls,#minimap,#hudAttrs"))return;
    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-   scene.setPointerCapture(e.pointerId);
+   try{scene.setPointerCapture(e.pointerId);}catch(_){}
    scene.classList.remove("anim");scene.classList.add("dragging");
    lastPinch=0;
  });
@@ -3792,7 +3808,7 @@ function renderMinimap(){
    focusBoardOn([wx,wy],e.type==="pointerdown");
  };
  mm.addEventListener("pointerdown",e=>{
-   e.stopPropagation();mm.setPointerCapture(e.pointerId);jump(e);
+   e.stopPropagation();try{mm.setPointerCapture(e.pointerId);}catch(_){}jump(e);
  });
  mm.addEventListener("pointermove",e=>{
    if(e.buttons)jump(e);
@@ -3952,7 +3968,8 @@ function rollDice(){
  const flip=()=>{let n;do{n=1+Math.floor(Math.random()*6);}while(n===face);face=n;setDiceFace(n);};
  flip();
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const flipTimer=setInterval(flip,110);
+ const cpuFastRoll=cpuFast&&S.type==="cpu";
+ const flipTimer=setInterval(flip,cpuFastRoll?55:110);
  setTimeout(()=>{
    clearInterval(flipTimer);
    diceFace=steps;diceSteps=steps;setDiceFace(steps);
@@ -3971,12 +3988,12 @@ function rollDice(){
        hopping=true;
        renderBoard();
        done++;
-       if(done<steps)setTimeout(hop,620);
-       else setTimeout(()=>{hopping=false;rolling=false;hideDice();landOnTile(steps);},720);
+       if(done<steps)setTimeout(hop,cpuFastRoll?175:620);
+       else setTimeout(()=>{hopping=false;rolling=false;hideDice();landOnTile(steps);},cpuFastRoll?240:720);
      };
      hop();
-   },reduced?350:700);
- },reduced?350:830);
+   },cpuFastRoll?230:(reduced?350:700));
+ },cpuFastRoll?300:(reduced?350:830));
 }
 function landOnTile(steps){
  if(G.tiles[S.pos]==="romanceY"||G.tiles[S.pos]==="romanceB"){
@@ -4703,7 +4720,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.5 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.6 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -4729,7 +4746,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.5 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.6 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
