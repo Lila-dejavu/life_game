@@ -4,7 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" id="favicon">
-<title>人生棋盤 · 預覽 / Le plateau de la vie · Aperçu</title>
+<title>人生棋盤 / Le plateau de la vie</title>
+<meta name="description" content="擲骰走過嬰兒到老年 360 回合：知力、體力、魅力、道德、毅力五種屬性養成，戀愛、升學考試、職業與人生結局，1–4 人一起慢慢玩。">
+<meta name="theme-color" content="#5b3a6e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="人生棋盤">
+<meta property="og:title" content="人生棋盤 / Le plateau de la vie">
+<meta property="og:description" content="擲骰走過嬰兒到老年 360 回合：知力、體力、魅力、道德、毅力五種屬性養成，戀愛、升學考試、職業與人生結局，1–4 人一起慢慢玩。">
+<meta property="og:url" content="https://lila-dejavu.github.io/life_game/">
+<meta property="og:image" content="https://lila-dejavu.github.io/life_game/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="十六位角色拿著氣球跳躍歡笑的大集結插圖">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人生棋盤 / Le plateau de la vie">
+<meta name="twitter:description" content="擲骰走過嬰兒到老年 360 回合：知力、體力、魅力、道德、毅力五種屬性養成，戀愛、升學考試、職業與人生結局，1–4 人一起慢慢玩。">
+<meta name="twitter:image" content="https://lila-dejavu.github.io/life_game/og-image.svg">
 <style>
 :root{--sig:#c0392b;--ink:#33241a;--line:#7a4a21;--purple:#5b3a6e;--cream:#fff8e7}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -552,7 +570,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.10.2: assets-1..12.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.3: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -575,7 +593,7 @@ document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤預覽 v0.10.2 —
+/* 人生棋盤v0.10.3 —
    v0.10.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
@@ -940,9 +958,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.2",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.3",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"預覽 v0.10.2 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.3 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -1002,9 +1020,9 @@ zh:{title:"人生棋盤 v0.10.2",langBtn:"FR",pickStage:"從哪個階段開始�
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.2",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.3",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"Aperçu v0.10.2 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.3 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -4508,7 +4526,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"預覽 v0.10.2 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.3 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -4534,7 +4552,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"Aperçu v0.10.2 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.3 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
