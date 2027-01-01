@@ -449,6 +449,18 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
  #boardDiceSlot #diceInfo{background:rgba(70,42,92,.88);border:2px solid rgba(255,248,231,.55);border-radius:10px;padding:8px 12px;box-shadow:0 3px 8px rgba(40,20,50,.35);font-size:14.5px}
  #boardDiceSlot .bigBtn{flex:1 1 auto;padding:16px 10px;font-size:18px}
 }
+
+#gateWho{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+#gateWho img{height:84px}
+#gateBody{padding-right:6px;overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding-bottom:8px}
+.cardGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rouletteCard{aspect-ratio:3/4;font-size:22px;font-weight:700;border-radius:8px;border:3px solid #7a4a21;background:linear-gradient(160deg,#fff3d6,#f6c453);cursor:pointer}
+.rouletteCard.shown{display:flex;align-items:center;justify-content:center}
+.rouletteCard.pass{background:#cdeac0}.rouletteCard.fail{background:#f3c6c6}
+.rouletteCard.drawn{outline:4px solid #c0392b}
+.gateResult{font-size:17px;font-weight:700}
+#gateBody .attrRow .aVal{flex:0 0 46px}
+.lenRow{display:flex;gap:8px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -526,6 +538,11 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
     </div>
     <div class="panel" id="eventAttrPanel"><div id="eventAttrBox"></div></div>
   </section>
+  <section class="screen" id="scr-gate">
+    <h2 id="gateTitle"></h2>
+    <div id="gateWho"></div>
+    <div id="gateBody"></div>
+  </section>
   <section class="screen" id="scr-summary">
     <h2 id="summaryTitle"></h2>
     <p class="small" id="summaryIntro" style="margin:0"></p>
@@ -534,7 +551,7 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 </main>
 <footer id="actionBar"></footer>
 </div>
-<!-- Multi-file build v0.9.2: assets-1..11.js merge images into window.ASSETS. -->
+<!-- Multi-file build v0.10.1: assets-1..12.js merge images into window.ASSETS. -->
 <script src="assets-1.js"></script>
 <script src="assets-2.js"></script>
 <script src="assets-3.js"></script>
@@ -546,14 +563,19 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 <script src="assets-9.js"></script>
 <script src="assets-10.js"></script>
 <script src="assets-11.js"></script>
+<script src="assets-12.js"></script>
+<script src="assets-13.js"></script>
+<script src="assets-14.js"></script>
+<script src="assets-15.js"></script>
+<script src="assets-16.js"></script>
 <script>
 document.getElementById("favicon").href=window.ASSETS["assets/chars/char-girl-7-age-preschool.webp"];
 document.getElementById("homeHero").src=window.ASSETS["inline/home-hero.webp"];
 </script>
 <script>
 "use strict";
-/* 人生棋盤預覽 v0.9.2 —
-   v0.9.2 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
+/* 人生棋盤預覽 v0.10.1 —
+   v0.10.1 鎖死屬性對應表（Lila：道德只誠實道歉幫忙分享賠償、
    魅力只交朋友溝通討喜、體力只運動勞動休養、知力只學習思考、
    毅力只堅持練習，對不上屬性+0合法，只動心情親近金錢健康）：
    全954逐選項掃填充換格子，清除/改格填充（體力145、毅力雙記
@@ -832,15 +854,31 @@ const STAGES=[
   bg:window.ASSETS["inline/board-preschool.webp"],grid:[5,6],cell:96,pawnH:154},
  {key:"elementary",age:"elementary",rounds:36,rep:"girl-1",
   tiles:[...Array(8).fill("schoolY"),...Array(6).fill("schoolB"),...Array(6).fill("hobbyY"),...Array(3).fill("hobbyB"),...Array(8).fill("lifeY"),...Array(5).fill("lifeB")],
-  bg:window.ASSETS["inline/board-elementary.webp"],grid:[10,10],cell:96,pawnH:154},
- {key:"middle",age:"middle",rep:"boy-4"},
- {key:"high",age:"high",rep:"girl-5"},
- {key:"university",age:"young",rep:"boy-8"},
- {key:"young",age:"young",rep:"girl-3"},
- {key:"family",age:"young",rep:"boy-2"},
- {key:"middleage",age:"middleaged",rep:"girl-6"},
- {key:"retire",age:"elderly",rep:"boy-5"},
- {key:"old",age:"elderly",rep:"girl-2"}
+  bg:window.ASSETS["inline/board-elementary-bg.webp"],grid:[10,10],cell:96,pawnH:154},
+ {key:"middle",age:"middle",rep:"boy-4",rounds:36,grid:[10,10],cell:96,pawnH:154,
+  tileCounts:{schoolY:10,schoolB:6,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:1,romanceB:1},
+  bg:window.ASSETS["inline/board-middle-bg.webp"]},
+ {key:"high",age:"high",rep:"girl-5",rounds:42,grid:[11,12],cell:96,pawnH:154,
+  tileCounts:{schoolY:12,schoolB:7,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:3,romanceB:2},
+  bg:window.ASSETS["inline/board-high-bg.webp"]},
+ {key:"university",age:"young",rep:"boy-8",rounds:30,grid:[9,8],cell:96,pawnH:154,
+  tileCounts:{schoolY:8,schoolB:5,hobbyY:4,hobbyB:2,lifeY:3,lifeB:2,romanceY:4,romanceB:2},
+  bg:window.ASSETS["inline/board-university-bg.webp"]},
+ {key:"young",age:"young",rep:"girl-3",rounds:42,grid:[11,12],cell:96,pawnH:154,
+  tileCounts:{workY:12,workB:8,lifeY:8,lifeB:5,romanceY:5,romanceB:4},
+  bg:window.ASSETS["inline/board-young-bg.webp"]},
+ {key:"family",age:"young",rep:"boy-2",rounds:48,grid:[13,13],cell:96,pawnH:154,
+  tileCounts:{workY:10,workB:7,lifeY:14,lifeB:9,romanceY:5,romanceB:3},
+  bg:window.ASSETS["inline/board-family-bg.webp"]},
+ {key:"middleage",age:"middleaged",rep:"girl-6",rounds:42,grid:[11,12],cell:96,pawnH:154,
+  tileCounts:{workY:10,workB:7,lifeY:12,lifeB:8,romanceY:3,romanceB:2},
+  bg:window.ASSETS["inline/board-middleaged-bg.webp"]},
+ {key:"retire",age:"elderly",rep:"boy-5",rounds:30,grid:[9,8],cell:96,pawnH:154,
+  tileCounts:{hobbyY:8,hobbyB:4,lifeY:9,lifeB:5,romanceY:2,romanceB:2},
+  bg:window.ASSETS["inline/board-elderly-bg.webp"]},
+ {key:"old",age:"elderly",rep:"girl-2",rounds:24,grid:[7,7],cell:96,pawnH:154,
+  tileCounts:{hobbyY:5,hobbyB:3,lifeY:8,lifeB:5,romanceY:2,romanceB:1},
+  bg:window.ASSETS["inline/board-oldage-bg.webp"]}
 ];
 /* Loop track on a square-cell grid, cat-street style: baby 4x4 (12),
    preschool 5x6 (18), elementary 10x10 (36), every cell 96x96 world px
@@ -872,7 +910,7 @@ function charSrc(id,kind,key){return window.ASSETS["assets/chars/char-"+id+"-"+k
 function stageCfg(key){return STAGES.find(s=>s.key===key);}
 /* v0.9.1 棋盤打散：固定序列黃藍交錯（最多連續2格同色），每局相同不再洗牌 */
 const FIXED_TILES={baby:["sunny", "sunny", "cloudy", "sunny", "cloudy", "sunny", "sunny", "cloudy", "sunny", "cloudy", "sunny", "cloudy"],preschool:["sunny", "lifeY", "cloudy", "sunny", "lifeB", "lifeY", "cloudy", "sunny", "lifeB", "lifeY", "sunny", "cloudy", "sunny", "lifeB", "sunny", "cloudy", "sunny", "cloudy"],elementary:["schoolY", "hobbyY", "schoolB", "lifeY", "hobbyB", "schoolY", "hobbyY", "lifeB", "lifeY", "schoolY", "schoolB", "hobbyY", "hobbyB", "lifeY", "schoolY", "lifeB", "hobbyY", "schoolB", "lifeY", "schoolY", "hobbyB", "hobbyY", "lifeY", "lifeB", "schoolY", "schoolB", "hobbyY", "lifeY", "lifeB", "schoolY", "schoolB", "lifeY", "schoolY", "lifeB", "lifeY", "schoolB"]};
-function fixedTiles(stage){return (FIXED_TILES[stage]||stageCfg(stage).tiles).slice();}
+function fixedTiles(stage){if(FIXED_TILES[stage])return FIXED_TILES[stage].slice();const c=stageCfg(stage);return scatterTiles(c.tileCounts);}
 function scatterSavedTiles(g){const f=FIXED_TILES[g.stage];if(!f||!Array.isArray(g.tiles))return;
  const cnt=a=>a.reduce((m,t)=>(m[t]=(m[t]||0)+1,m),{});
  const a=cnt(g.tiles),b=cnt(f);
@@ -901,9 +939,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.9.2",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.1",langBtn:"FR",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"預覽 v0.9.2 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"預覽 v0.10.1 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續遊戲",restart:"重新開始",back:"返回",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
@@ -963,9 +1001,9 @@ zh:{title:"人生棋盤 v0.9.2",langBtn:"FR",pickStage:"從哪個階段開始？
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.9.2",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.1",langBtn:"中文",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"Aperçu v0.9.2 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"Aperçu v0.10.1 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer le jeu",restart:"Recommencer",back:"Retour",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
@@ -1047,6 +1085,10 @@ const TILE_SVG={
  schoolB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5 C10 3.8 6.8 3.4 4 4.2 V19 C6.8 18.2 10 18.6 12 20.2 C14 18.6 17.2 18.2 20 19 V4.2 C17.2 3.4 14 3.8 12 5.5 Z" fill="#eef4fb" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 5.5 V20.2" stroke="#3d5a76" stroke-width="1.5"/><path d="M6.2 7.6 C7.8 7.2 9.4 7.4 10.6 8 M6.2 11 C7.8 10.6 9.4 10.8 10.6 11.4 M13.4 8 C14.6 7.4 16.2 7.2 17.8 7.6 M13.4 11.4 C14.6 10.8 16.2 10.6 17.8 11" stroke="#3d7ac8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>',
  hobbyY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9 h3.2 a2.6 2.6 0 0 1 5.2 0 h4.6 v3.2 a2.6 2.6 0 0 1 0 5.2 v3.1 h-13 Z" fill="#fff3e0" stroke="#7a4a21" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.3" cy="15.2" r="1.9" fill="#f59e4c"/></svg>',
  hobbyB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9 h3.2 a2.6 2.6 0 0 1 5.2 0 h4.6 v3.2 a2.6 2.6 0 0 1 0 5.2 v3.1 h-13 Z" fill="#efeafd" stroke="#4a3a76" stroke-width="1.7" stroke-linejoin="round"/><circle cx="11.3" cy="15.2" r="1.9" fill="#9a86d8"/></svg>',
+ romanceY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C6 16 3 12.6 3 8.9 A4.6 4.6 0 0 1 12 6.4 A4.6 4.6 0 0 1 21 8.9 C21 12.6 18 16 12 20.5 Z" fill="#f7a8b8" stroke="#a4133c" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ romanceB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 C6 16 3 12.6 3 8.9 A4.6 4.6 0 0 1 12 6.4 A4.6 4.6 0 0 1 21 8.9 C21 12.6 18 16 12 20.5 Z" fill="#c7d9ea" stroke="#3d5a76" stroke-width="1.7" stroke-linejoin="round"/></svg>',
+ workY:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" fill="#ffe0b2" stroke="#7a4a21" stroke-width="1.7"/><path d="M9 8 V6 a3 3 0 0 1 6 0 V8 M3 13 h18" fill="none" stroke="#7a4a21" stroke-width="1.7"/></svg>',
+ workB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" fill="#dbe7f3" stroke="#3d5a76" stroke-width="1.7"/><path d="M9 8 V6 a3 3 0 0 1 6 0 V8 M3 13 h18" fill="none" stroke="#3d5a76" stroke-width="1.7"/></svg>',
  lifeB:'<svg class="tIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 L21.6 10.4 H18.9 V20.6 a.9.9 0 0 1-.9.9 H6 a.9.9 0 0 1-.9-.9 V10.4 H2.4 Z" fill="#eef4fb" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2.6 L21.6 10.4 H2.4 Z" fill="#5b7fa6" stroke="#3d5a76" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.8 21.5 V15.4 a2.2 2.2 0 0 1 4.4 0 V21.5 Z" fill="#4a6a8a" stroke="#3d5a76" stroke-width="1.4" stroke-linejoin="round"/><circle cx="13.2" cy="18.6" r=".75" fill="#fff3d6"/></svg>'
 };
 function diceSvg(n){
@@ -2132,7 +2174,7 @@ const EVENTS_FUTURE=[
  ["o-v24","old","lifeB",["忘記吃藥","Oublier ses médicaments"],["{name}發現自己忘記吃藥，有點慌。","{name} réalise qu'il a oublié ses médicaments et s'inquiète un peu."],[["照計畫每天固定時間吃藥","Prendre ses médicaments à heure fixe chaque jour","他照計畫每天固定時間吃藥，再也沒忘記。","Il prend ses médicaments à heure fixe chaque jour et n'oublie plus.","grit+1,health+2,mood-1","family+1","stubborn"],["吃藥後散步活動一下","Marcher après les médicaments","他吃藥後散步走一圈，身體舒服多了。","Après les médicaments, il marche un tour et se sent mieux.","stamina+1,health+2,mood+1","","calm"],["跟家人說忘記吃藥請提醒","Dire à la famille et demander un rappel","他跟家人說忘記吃藥，請他們提醒，家人答應了。","Il dit à sa famille qu'il a oublié et demande un rappel ; elle accepte.","charm+1,mood-1","family+2","social"]],{"scene":"home-family","tag":["wait","comfort"],"cast":"all"}],
 ];
 const EVENTS=[...EVENTS_BABY,...EVENTS_PRESCHOOL,...EVENTS_ELEMENTARY,...EVENTS_FUTURE];
-/* ===== 事件情境標籤與邏輯驗證器（v0.9.2 全量檢查）=====
+/* ===== 事件情境標籤與邏輯驗證器（v0.10.1 全量檢查）=====
    五屬性：知力 intel／體力 stamina／魅力 charm／道德 moral／
    毅力 grit，全部進就學就業加權；健康 health 是狀態（0–100，
    生病判定用），心情 mood 是情緒，兩者不進加權。
@@ -2202,7 +2244,7 @@ const CHARM_FILLER_RE=/問店員|問尺寸|問路|問老師|問教授|問司機|
 const CHARM_STRONG_RE=/打招呼|介紹自己|表演|上台|主持|邀請|交換聯絡|認識新|謝謝|感謝|安慰|鼓勵|祝福|冷靜溝通|調解.*吵架/;
 const STAMINA_FILLER_RE=/挑戰更難的題目|接受挑戰升職|做蛋糕|買麵包請|自己煮飯|挑.*蔬菜做飯|買花佈置|清洗傷口|佈置.*角落|佈置公寓|佈置孩子房間|擁抱慶祝|親孩子|親孫子|親曾孫|包紮|推薦一本書|佈置讀書角落|換藥|排家事輪值|排優先順序.*家事|跟攤主聊天|玩火車|坐著聊天看.*玩|交換種子心得|忍痛.*走|規律三餐|睡前背|讀書衝刺|擦掉重寫|對種子說話|畫同學|擊掌|坐著看.*跳|抱著小毯子|問失物|抱書包|背單字|跳過.*字|跳過.*題|拿著陶土|留種子|拿試管|不適合運動|問跑步訣竅|放棄足球|貼海報|請教授寫推薦|謝謝教授|買麵包給|聊天購物|唱搖籃曲|教做菜|照食譜做蛋糕/;
 const STAMINA_STRONG_RE=/跑|游泳|騎|散步|走|運動|太極|瑜伽|爬|健行|踢|打球|搬|大掃除|健身|伸展|跳|接力|練球|澆|種|園藝|家事|洗碗|整理|掃|扶|背|提|抱|牽|推|抬|烹飪|出菜|巡邏|逛|玩|飛盤|防守|傳球|接球|守門|上樓|一圈|全程|暖身|復健|除草|撿|收拾|打包|舞/;
-/* v0.9.2 鎖死屬性對應表（Lila）：屬性只記文字寫得出的真行為，
+/* v0.10.1 鎖死屬性對應表（Lila）：屬性只記文字寫得出的真行為，
    對不上屬性+0合法，只動心情/親近/金錢/健康狀態。黑名單優先，
    但有強真行為詞時放行（如冷靜調解吵架記魅力）。萌芽同理：
    咳嗽/發燒/哭/靠媽媽/睡著不記任何萌芽，只動健康/心情/家人。 */
@@ -2493,7 +2535,7 @@ function validateEvents(list,lang){
     ATTR_KEYS.forEach(k=>{supply[ev[1]][k]=(supply[ev[1]][k]||0)+(fx[k]||0);});
    });
   });
-  /* v0.9.2 各階段供給平衡（Lila：各階段差要拉到約 .05/選項內）：
+  /* v0.10.1 各階段供給平衡（Lila：各階段差要拉到約 .05/選項內）：
      小學到中年每屬性 0.10–0.32/選項；退休老年 0.09–0.22；全
      階段最高最低差 ≤0.055；中學起道德 ≥0.12、體力 ≥0.10 不准
      再餓死；大學道德 ≥0.144（v0.8.8 補供給時由 .144 降到 .139，
@@ -2626,7 +2668,7 @@ function cpuKey(step){return [step,G.stage,G.round,G.turn,
  S.pending?S.pending.eventId:"",S.pending?S.pending.choiceIdx:"",S.pos].join("|");}
 function nextAfterEvent(){
  if(G.turn<G.players.length-1)return G.players[G.turn+1];
- if(G.round>=stageCfg(G.stage).rounds)return null;
+ if(G.round>=stageRounds())return null;
  return G.players[0];
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const x=a[i];a[i]=a[j];a[j]=x;}return a;}
@@ -2703,6 +2745,10 @@ function normalizePlayer(p,stage){
  if(/^(Garçon|Fille) \d$/.test(p.nameFr||""))p.nameFr=defaultName(p.charId,"fr");
  /* v0.8.0 連鎖事件排程與本人回合數（舊存檔補預設，不壞檔） */
  p.chainQueue=Array.isArray(p.chainQueue)?p.chainQueue:[];
+ p.children=p.children||0;p.married=!!p.married;
+ if(p.partner){p.partnerNameZh=p.partnerNameZh||defaultName(p.partner.charId,"zh");
+   p.partnerNameFr=p.partnerNameFr||defaultName(p.partner.charId,"fr");
+   p.partnerName=L==="zh"?p.partnerNameZh:p.partnerNameFr;}
  p.turns=p.turns||0;
  return p;
 }
@@ -2762,8 +2808,13 @@ function ageText(stage,round){
   const g=gradeOf(round);
   return t().grade(g)+" · "+(5+g)+(L==="zh"?" 歲":" ans");
  }
- const m=(round-1)*2;
- return stage==="baby"?t().ageBaby(m):t().agePreFull(m);
+ if(stage==="baby"||stage==="preschool"){
+  const m=(round-1)*2;
+  return stage==="baby"?t().ageBaby(m):t().agePreFull(m);
+ }
+ const span={middle:[12,12],high:[15,14],university:[18,8],young:[22,6],family:[29,5],middleage:[39,3],retire:[55,2],old:[70,2]}[stage];
+ const age=span?span[0]+Math.floor((round-1)/span[1]):0;
+ return age+(L==="zh"?" 歲":" ans");
 }
 function preload(srcs){srcs.forEach(src=>{const i=new Image();i.src=src;});}
 /* event scenes: framed background art per place, cast stands on the empty
@@ -2798,8 +2849,17 @@ const SCENES={
  "station":{src:window.ASSETS["inline/scene-station.webp"],x:50,later:1},
  "cafe":{src:window.ASSETS["inline/scene-cafe.webp"],x:50,later:1},
  "dormkitchen":{src:window.ASSETS["inline/scene-dormkitchen.webp"],x:50,later:1},
- "office":{src:window.ASSETS["inline/scene-office.webp"],x:50,later:1}
+ "office":{src:window.ASSETS["inline/scene-office.webp"],x:50,later:1},
+ "riverside":{src:window.ASSETS["inline/scene-riverside.webp"],x:50,later:1},
+ "cinema":{src:window.ASSETS["inline/scene-cinema.webp"],x:50,later:1},
+ "campuslawn":{src:window.ASSETS["inline/scene-campuslawn.webp"],x:50,later:1},
+ "bookstore":{src:window.ASSETS["inline/scene-bookstore.webp"],x:50,later:1},
+ "gallery":{src:window.ASSETS["inline/scene-gallery.webp"],x:50,later:1},
+ "nightmarket":{src:window.ASSETS["inline/scene-nightmarket.webp"],x:50,later:1}
 };
+["doctor","nurse","police","firefighter","chef","teacher","engineer","programmer","politician","unemployed","cram"]
+ .forEach(j=>{["a","b"].forEach(sfx=>{
+   SCENES["job-"+j+"-"+sfx]={src:window.ASSETS["inline/scene-job-"+j+"-"+sfx+".webp"],x:50,later:1};});});
 const SCENE_BY_ID={
  "b-s3":"baby-mom","b-s4":"park",
  "p-s1":"kindergarten-outdoor","p-s4":"kindergarten-outdoor",
@@ -2833,7 +2893,9 @@ function sceneKeyFor(meta,ev){
   if(SCENES[meta.scene])return meta.scene;
   if(SCENES["elem-"+meta.scene])return "elem-"+meta.scene;
   if(SCENE_FALLBACK[meta.scene])return SCENE_FALLBACK[meta.scene];
-  if(meta.scene.indexOf("job-")===0)return "elem-classroom";
+  if(meta.scene.indexOf("job-")===0)return "office";
+  if(meta.scene==="yard")return "sportsground";
+  if(meta.scene==="hobby")return "clubroom";
  }
  return SCENE_BY_ID[ev[0]]||(ev[1]==="baby"
    ?(ev[2]==="cloudy"?"baby-night":"baby-home")
@@ -2918,9 +2980,9 @@ function show(name){
  screen=name;
  document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));
  $("scr-"+name).classList.add("on");
- $("mainScroll").classList.toggle("scroll",name==="summary"||name==="home");
+ $("mainScroll").classList.toggle("scroll",name==="summary"||name==="home"||name==="gate");
  $("mainScroll").scrollTop=0;
- if(G&&(name==="board"||name==="event"||name==="summary"))save();
+ if(G&&(name==="board"||name==="event"||name==="summary"||name==="gate"))save();
  renderFooter();
  if(name==="board"&&G)syncBoardView();
 }
@@ -2990,17 +3052,40 @@ function renderFooter(){
    }else{
      const d=document.createElement("div");d.className="ver";d.textContent=t().chooseReaction;f.appendChild(d);
    }
+ }else if(screen==="gate"){
+   if(gateState&&gateState.phase==="result"){
+     const p=gatePlayer();
+     const b=btn(t().nextRound,p.type==="cpu"?skipCpu:()=>{clearCpuTimers();gateNext();},
+       "bigBtn"+(p.type==="cpu"?" cpuAuto":""));
+     f.appendChild(b);
+   }else{
+     const d=document.createElement("div");d.className="ver";d.textContent=t().chooseReaction;f.appendChild(d);
+   }
  }else if(screen==="summary"){
-   if(G.stage==="baby")f.appendChild(btn(t().enterPreschool,enterPreschool));
-   else if(G.stage==="preschool")f.appendChild(btn(t().enterElementary,enterElementary));
-   else{const b=btn(t().middleWip,()=>{});b.disabled=true;f.appendChild(b);}
+   const nextKey=STAGE_ORDER[STAGE_ORDER.indexOf(G.stage)+1];
+   if(nextKey){
+     const label=G.stage==="baby"?t().enterPreschool:G.stage==="preschool"?t().enterElementary
+       :t().enterNext(t().stages[STAGE_ORDER.indexOf(nextKey)][0]);
+     f.appendChild(btn(label,()=>{
+       clearCpuTimers();
+       if(G.stage==="baby")enterPreschool();
+       else if(G.stage==="preschool")enterElementary();
+       else if(G.stage==="high")startGate("university",()=>enterStage("university"));
+       else if(G.stage==="university")startGate("job",()=>enterStage("young"));
+       else if(G.stage==="family"&&G.players.some(p=>!p.job||p.job==="unemployed"))
+         startGate("jobRetry",()=>enterStage(nextKey));
+       else if(G.stage==="middleage"&&G.players.some(p=>p.job&&p.job!=="unemployed"))
+         startGate("career",()=>enterStage(nextKey));
+       else enterStage(nextKey);
+     }));
+   }
    f.appendChild(btn(t().restart,()=>{clearCpuTimers();storeRemove(SAVE_KEY);G=null;S=null;renderHome();show("home");},"ghostBtn"));
  }
 }
 function afterEventLabel(){
  const cfg=stageCfg(G.stage);
  if(G.turn<G.players.length-1)return t().nextPlayer(playerName(G.players[G.turn+1]));
- return G.round>=cfg.rounds?t().toGate:t().nextRound;
+ return G.round>=stageRounds()?t().toGate:t().nextRound;
 }
 function stageChipText(key){
  const idx=STAGES.indexOf(stageCfg(key));
@@ -3069,6 +3154,14 @@ function renderPlayers(){
    });
    row.appendChild(seg);sl.appendChild(row);
  }
+ const lenRow=document.createElement("div");lenRow.className="lenRow";
+ [[360,t().lengthSlow],[180,t().lengthFast]].forEach(([len,label])=>{
+   const b=document.createElement("button");b.type="button";
+   b.className="countBtn"+((window.__lifeLength||360)===len?" sel":"");
+   b.textContent=label;b.onclick=()=>{window.__lifeLength=len;renderPlayers();};
+   lenRow.appendChild(b);
+ });
+ sl.appendChild(lenRow);
  const note=$("playersNote");
  if(humanSlots().length===0){note.textContent=t().atLeastOneHuman;note.className="warn";}
  else{note.textContent=t().cpuAutoNote;note.className="";}
@@ -3227,7 +3320,10 @@ function startGame(){
  }
  if(startStage==="elementary")players.forEach(elementaryBase);
  if(startStage==="preschool")players.forEach(preschoolBase);
- G={v:SAVE_VERSION,lang:L,stage:startStage,round:1,turn:0,
+ if(startStage==="middle")players.forEach(p=>laterBase(p,20,120));
+ if(startStage==="high")players.forEach(p=>laterBase(p,27,200));
+ if(startStage==="university")players.forEach(p=>laterBase(p,35,600));
+ G={v:SAVE_VERSION,lang:L,stage:startStage,round:1,turn:0,length:window.__lifeLength||360,
     tiles:fixedTiles(startStage),players:players,screen:"board"};
  S=G.players[0];diceFace=3;diceSteps=0;rolling=false;hopping=false;
  clearCpuTimers();save();renderBoard();show("board");
@@ -3254,6 +3350,13 @@ function elementaryBase(p){
 }
 /* 小學開局依傾向給起始值（連續遊玩）：運動傾向→體力、溫柔
    傾向→道德、堅持勇敢傾向→毅力，各最多 +3，只套用一次 */
+function laterBase(p,base,money){
+ p.attrs=startAttrs({intel:base,stamina:base,charm:base,moral:base,grit:base});
+ p.attrs.mood=62;p.healthState=62;p.money=money;
+ p.rel={family:70,friend:45};
+ p.interests[INTEREST_KEYS[Math.floor(Math.random()*INTEREST_KEYS.length)]]+=4;
+ p.elemBonusApplied=true;
+}
 function applyElementaryTendency(p){
  if(p.elemBonusApplied)return;
  p.elemBonusApplied=true;
@@ -3268,7 +3371,7 @@ function applyElementaryTendency(p){
 /* ===== board ===== */
 function tileLabel(type){
  /* the house tile is family before elementary, daily life after */
- const fam=G&&G.stage!=="elementary";
+ const fam=G&&(G.stage==="baby"||G.stage==="preschool");
  const m={sunny:"tileSunny",cloudy:"tileCloudy",
   lifeY:fam?"tileFamilyY":"tileLifeY",lifeB:fam?"tileFamilyB":"tileLifeB",
   schoolY:"tileSchoolY",schoolB:"tileSchoolB",hobbyY:"tileHobbyY",hobbyB:"tileHobbyB",
@@ -3292,9 +3395,9 @@ function renderAttrs(el,compact,p){
  /* 家人/朋友親近和屬性一起顯示在面板上；嬰兒學齡前只顯示家人 */
  (early?["family"]:["family","friend"]).forEach(k=>rows.push({
    label:compact?t().relShort[k]:t().rel[k],val:Math.round((p.rel||{})[k]||0)}));
- if(G&&G.stage==="elementary")rows.push({
-   label:compact&&L==="fr"?"Argent":t().money,val:(p.money||0)+"€",
-   pct:Math.min(100,(p.money||0)*4)});
+ if(G&&!early)rows.push({
+   label:G.stage==="elementary"?t().money:t().moneyAdult,val:(p.money||0)+"€",
+   pct:Math.min(100,(p.money||0)/50)});
  rows.forEach(r=>{
    const row=document.createElement("div");row.className="attrRow";
    row.innerHTML="<span class='aName'>"+escapeHtml(r.label)
@@ -3309,7 +3412,7 @@ function renderAttrs(el,compact,p){
 function boardInfoText(){
  /* name lives once, on the attribute panel; this line is round + age */
  const cfg=stageCfg(G.stage);
- return t().round(G.round,cfg.rounds)+" · "+ageText(G.stage,G.round);
+ return t().round(G.round,stageRounds())+" · "+ageText(G.stage,G.round);
 }
 function boardNoteText(){
  if(G.yearNote)return t().allowance(G.yearNote.grade,G.yearNote.amt,G.yearNote.boosted);
@@ -3331,7 +3434,7 @@ function boardNoteText(){
 const boardView={x:0,y:0,k:1,game:null,stage:null,turnKey:null};
 const MAX_K=1.8;
 const MINI_COLORS={sunny:"#ffd94d",cloudy:"#a9c2d8",lifeY:"#f6c453",lifeB:"#6ea3dd",
- schoolY:"#ffd94d",schoolB:"#c7d9ea",hobbyY:"#f59e4c",hobbyB:"#9a86d8"};
+ schoolY:"#ffd94d",schoolB:"#c7d9ea",hobbyY:"#f59e4c",hobbyB:"#9a86d8",romanceY:"#f7a8b8",romanceB:"#a9c2d8",workY:"#f6c453",workB:"#6ea3dd"};
 function pawnPoint(p){
  const cfg=stageCfg(G.stage);
  return p.pos>=0?cfg.points[p.pos]:cfg.start;
@@ -3354,7 +3457,7 @@ function fitK(){
 }
 function defaultK(){
  const sa=safeArea(),fit=fitK();
- if(G.stage==="elementary")
+ if(stageCfg(G.stage).grid[0]>=9)
    return Math.min(.9,Math.max(fit,sa.vw/(6.2*96)));
  return Math.min(fit,1.25);
 }
@@ -3386,7 +3489,7 @@ function resetBoardView(){
  boardView.k=defaultK();
  boardView.game=G;boardView.stage=G.stage;
  boardView.turnKey=G.round+"-"+G.turn;
- if(G.stage==="elementary")focusBoardOn(pawnPoint(S),false);
+ if(stageCfg(G.stage).grid[0]>=9)focusBoardOn(pawnPoint(S),false);
  else{
    boardView.x=(sa.vw-cfg.worldW*boardView.k)/2;
    boardView.y=(sa.bottom-cfg.worldH*boardView.k)/2;
@@ -3601,7 +3704,8 @@ function renderBoard(){
    wrap.querySelector(".pBase").style.background=PLAYER_COLORS[i];
    const pawn=wrap.querySelector(".pawn");
    pawn.alt=playerName(p);
-   const src=charAgeSrc(p.charId,G.stage,G.round);
+   const src=(p.job&&JOBS.includes(p.job)&&["young","family","middleage"].includes(G.stage))
+     ?charSrc(p.charId,"job",p.job):charAgeSrc(p.charId,G.stage,G.round);
    if(pawn.getAttribute("src")!==src)pawn.src=src;
    if(wrap.parentNode!==pawnLayer)pawnLayer.appendChild(wrap);
  });
@@ -3686,6 +3790,9 @@ function rollDice(){
  },reduced?350:830);
 }
 function landOnTile(steps){
+ if(G.tiles[S.pos]==="romanceY"||G.tiles[S.pos]==="romanceB"){
+   startRomance(G.tiles[S.pos]);return;
+ }
  /* tile types are fixed on the board and every landing draws from that
     type's pool, lap after lap. When a player has seen the whole pool,
     draw from it again, avoiding only the event they just had. */
@@ -3756,7 +3863,10 @@ function sickBlockedIndexes(ev){
 function renderEvent(){
  renderHeader();
  const ev=currentEvent(),type=ev[2],cfg=stageCfg(G.stage);
- const scene=sceneForEvent(ev);
+ let scene=sceneForEvent(ev);
+ const rom=S.pending&&S.pending.romance;
+ if(rom)scene={src:(SCENES[rom.scene]||scene).src,x:34,key:rom.scene,night:null,
+   npcRole:null,peer:false,npc:null,cast:"romance"};
  const bg=$("eventBg");
  if(bg.getAttribute("src")!==scene.src)bg.src=scene.src;
  bg.alt=fill(ev[3][L==="zh"?0:1]);
@@ -3771,6 +3881,9 @@ function renderEvent(){
    :scene.cast==="npc"&&scene.npcRole
    ?[{p:S,i:G.turn,isCur:true},
      {p:null,i:-1,isCur:false,npcRole:scene.npcRole}]
+   :scene.cast==="romance"
+   ?[{p:S,i:G.turn,isCur:true},
+     {p:{charId:rom.partnerId},i:-1,isCur:false,peer:true}]
    :scene.cast==="npc"&&scene.peer
    ?[{p:S,i:G.turn,isCur:true},
      {p:{charId:npcCharId(ev,scene.npc)},i:-1,isCur:false,peer:true}]
@@ -3785,7 +3898,7 @@ function renderEvent(){
      fig.style.bottom=(i%2?6.5:2.5)+"%";
      fig.style.zIndex=isCur?6:3+i;
    }else if(entry.npcRole||entry.peer){
-     figX=scene.x+19;fig.style.left=figX+"%";fig.style.zIndex=2;
+     figX=scene.cast==="romance"?68:scene.x+19;fig.style.left=figX+"%";fig.style.zIndex=2;
    }else if(scene.cast==="npc"){
      figX=scene.x-16;fig.style.left=figX+"%";
    }else fig.style.left=scene.x+"%";
@@ -3796,7 +3909,9 @@ function renderEvent(){
    const img=document.createElement("img");
    img.alt=entry.npcRole?NPC_ART[entry.npcRole][L]:playerName(p);
    img.src=entry.npcRole?NPC_ART[entry.npcRole].src
-          :charAgeSrc(p.charId,G.stage,G.round);
+          :(isCur&&p.job&&JOBS.includes(p.job)&&(ev[2]==="workY"||ev[2]==="workB"||(ev[6]&&ev[6].job)))
+            ?charSrc(p.charId,"job",p.job)
+            :charAgeSrc(p.charId,G.stage,G.round);
    body.appendChild(img);fig.appendChild(body);
    if(isCur){
      const anim=beginEmoAnim();
@@ -3832,7 +3947,7 @@ function renderEvent(){
  const et=$("eventType");et.textContent=tileLabel(type);
  et.className=(type==="cloudy"||type.endsWith("B"))?"blue":"";et.id="eventType";
  $("eventTitle").textContent=fill(ev[3][L==="zh"?0:1]);
- $("eventWhen").textContent=t().round(G.round,cfg.rounds)
+ $("eventWhen").textContent=t().round(G.round,stageRounds())
    +((S.sickTurns||0)>0?" · "+t().sickTurns(S.sickTurns):"");
  $("eventText").textContent=fill(ev[4][L==="zh"?0:1]);
  const cw=$("choiceWrap"),rw=$("resultWrap");
@@ -3941,6 +4056,7 @@ function choose(i){
    ATTR_KEYS.forEach(k=>{
      let v=fx[k]||0;
      if(!v)return;
+     if(v>0)v=v*gainMult();
      if(v>0&&wasSick)v=v/2;
      const before=S.attrs[k];
      S.attrs[k]=clamp100(before+v);
@@ -4032,7 +4148,7 @@ function choose(i){
  }else{
    const wasImmune=S.immuneTurns>0; /* 免疫最後一回合當回合仍受保護 */
    if(wasImmune)S.immuneTurns-=1;
-   if(S.turns%3===0)S.healthState=clamp100(S.healthState-1); /* 日常消耗：每3回合-1（v0.9.2模擬校準） */
+   if(S.turns%3===0)S.healthState=clamp100(S.healthState-1); /* 日常消耗：每3回合-1（v0.10.1模擬校準） */
    if(S.healthState<=SICK_THRESHOLD&&!wasImmune){
      S.sickTurns=SICK_TURNS-((S.rel.family>=70||S.rel.friend>=70)?1:0);
      S.sickTimes=(S.sickTimes||0)+1;
@@ -4047,6 +4163,24 @@ function choose(i){
    :/生氣|氣得|氣呼呼/.test(c[0])?"angry"
    :((c[0].indexOf("哭")>=0&&c[0].indexOf("沒哭")<0&&c[0].indexOf("不哭")<0)
      ||moodFx<=-3)?"cry":"sad";
+ if(S.pending.romance&&S.partner){
+   const rom=S.pending.romance;
+   let aff=(ev[2].endsWith("Y")?7:4)+Math.max(0,(fx.charm||0))*2+Math.max(0,(fx.mood||0));
+   if(rom.mode==="continue")aff+=3;
+   S.partner.affection=Math.min(100,(S.partner.affection||0)+aff);
+   if(rom.mode==="new")lines.push({zh:T.zh.romanceMet(S.partnerNameZh),fr:T.fr.romanceMet(S.partnerNameFr)});
+   lines.push({zh:T.zh.romanceAffection(S.partnerNameZh,S.partner.affection)+" · "+T.zh.relLevel[relLevelOf(S)],
+               fr:T.fr.romanceAffection(S.partnerNameFr,S.partner.affection)+" · "+T.fr.relLevel[relLevelOf(S)]});
+   if(!S.married&&S.partner.affection>=65&&["young","family"].includes(G.stage)){
+     S.married=true;
+     lines.push({zh:T.zh.marriedLine(S.partnerNameZh),fr:T.fr.marriedLine(S.partnerNameFr)});
+   }
+ }
+ if(G.stage==="family"&&S.married&&S.partner&&(S.partner.affection||0)>=60
+    &&(S.children||0)<3&&S.turns%10===0){
+   S.children=(S.children||0)+1;
+   lines.push({zh:T.zh.childLine,fr:T.fr.childLine});
+ }
  S.pending.phase="result";S.pending.choiceIdx=i;S.pending.fxLines=lines;
  save();renderEvent();renderFooter();
 }
@@ -4057,15 +4191,23 @@ function afterEvent(){
  if(G.turn<G.players.length-1){
    G.turn++;S=G.players[G.turn];
    save();renderBoard();show("board");
- }else if(G.round>=cfg.rounds){
+ }else if(G.round>=stageRounds()){
    if(G.stage==="elementary")giveAllowance();
+   applyEconomy();
    G.players.forEach(p=>{p.emotion="happy";});
    G.turn=0;S=G.players[0];
    save();renderSummary();show("summary");
  }else{
    if(G.stage==="elementary"&&G.round%6===0)giveAllowance();
    G.round++;G.turn=0;S=G.players[0];
-   save();renderBoard();show("board");
+   save();
+   if(G.stage==="young"&&G.round===Math.floor(stageRounds()/2)&&!G.jobRetryDone
+      &&G.players.some(p=>!p.job||p.job==="unemployed")){
+     G.jobRetryDone=true;
+     startGate("jobRetry",()=>{renderBoard();show("board");});
+     return;
+   }
+   renderBoard();show("board");
  }
 }
 /* 零用錢：一年級 3 € 到六年級 8 €；家人親近 ≥70 的孩子多領一級（+1 €） */
@@ -4118,14 +4260,19 @@ function interestKey(p){
 }
 function renderSummary(){
  renderHeader();
- const nextAge={baby:"preschool",preschool:"elementary",elementary:"middle"}[G.stage];
- $("summaryTitle").textContent={baby:t().summaryBabyTitle,preschool:t().summaryPreTitle,
-   elementary:t().summaryElemTitle}[G.stage];
+ const nextKey=STAGE_ORDER[STAGE_ORDER.indexOf(G.stage)+1];
+ const nextAge=nextKey?stageCfg(nextKey).age:"elderly";
+ $("summaryTitle").textContent=G.stage==="old"?t().endingTitle
+   :{baby:t().summaryBabyTitle,preschool:t().summaryPreTitle,
+     elementary:t().summaryElemTitle}[G.stage]
+     ||t().summaryTitleOf(t().stages[STAGE_ORDER.indexOf(G.stage)][0]);
  $("summaryIntro").textContent=G.players.length>1
-   ?{baby:t().summaryBabyIntroAll,preschool:t().summaryPreIntroAll,
+   ?({baby:t().summaryBabyIntroAll,preschool:t().summaryPreIntroAll,
      elementary:t().summaryElemIntroAll}[G.stage]
+     ||t().summaryIntroOf("",STAGE_AGE[G.stage]).trim())
    :fill({baby:t().summaryBabyIntro,preschool:t().summaryPreIntro,
-     elementary:t().summaryElemIntro}[G.stage],G.players[0]);
+     elementary:t().summaryElemIntro}[G.stage]
+     ||t().summaryIntroOf("{name}",STAGE_AGE[G.stage]),G.players[0]);
  const grid=$("summaryGrid");grid.innerHTML="";
  grid.style.gridTemplateColumns=G.players.length===1?"1fr":"1fr 1fr";
  G.players.forEach((p,i)=>{
@@ -4166,7 +4313,7 @@ function renderSummary(){
      +((p.sickTurns||0)>0?" · "+t().sickTurns(p.sickTurns):"")
      +" · "+t().passMod(passRateModifier(p));
    card.appendChild(ph);
-   if(G.stage==="elementary"){
+   if(!["baby","preschool"].includes(G.stage)){
      const hI=document.createElement("h3");hI.textContent=t().interestTitle;card.appendChild(hI);
      const counts=INTEREST_KEYS.map(k=>[k,(p.interests&&p.interests[k])||0])
        .filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
@@ -4175,8 +4322,33 @@ function renderSummary(){
        ?counts.map(e=>t().interest[e[0]]+" "+e[1]).join(L==="zh"?"、":", ")
        :t().interest.explore;
      card.appendChild(pi);
-     const pm=document.createElement("p");pm.textContent=t().summaryMoney(p.money||0);
+     const pm=document.createElement("p");
+     pm.textContent=(G.stage==="elementary"?t().summaryMoney(p.money||0)
+       :t().moneyAdult+" "+(p.money||0)+" €");
      card.appendChild(pm);
+     if(p.econLine&&G.stage!=="elementary"){
+       const pe=document.createElement("p");
+       pe.textContent=t().econLine(p.econLine.inc,p.econLine.exp,p.econLine.bal);
+       card.appendChild(pe);
+     }
+     const facts=[];
+     if(p.major)facts.push(t().majorLabel+"："+t().majors[p.major]);
+     if(p.vocational)facts.push(t().vocational);
+     if(jobNameOf(p))facts.push(t().jobLabel+"："+jobNameOf(p));
+     facts.push(p.partner?t().partner+"："+(L==="zh"?p.partnerNameZh:p.partnerNameFr)
+       +" · "+t().relLevel[relLevelOf(p)]:t().noPartner);
+     if(p.children)facts.push(t().children(p.children));
+     const pf=document.createElement("p");pf.textContent=facts.join(" · ");
+     card.appendChild(pf);
+     if(G.stage==="old"){
+       const total=ATTR_KEYS.reduce((a,k)=>a+p.attrs[k],0);
+       const score=Math.round(total+(p.money||0)/200+(p.partner?p.partner.affection/2:0)+(p.children||0)*5);
+       const best=ATTR_KEYS.slice().sort((a,b)=>p.attrs[b]-p.attrs[a])[0];
+       const ps=document.createElement("p");
+       ps.innerHTML="<b>"+escapeHtml(t().endingScore(score))+"</b> · "
+         +escapeHtml(t().endingBest+"："+t().attrs[best]+" "+Math.round(p.attrs[best]));
+       card.appendChild(ps);
+     }
    }
    grid.appendChild(card);
  });
@@ -4193,6 +4365,7 @@ $("langBtn").onclick=()=>{
  else if(screen==="board")renderBoard();
  else if(screen==="event")renderEvent();
  else if(screen==="summary")renderSummary();
+ else if(screen==="gate"){if(romancePick)renderRomance();else if(gateState)renderGate();}
  else renderHome();
 };
 let resizeTimer=null;
@@ -4200,6 +4373,401 @@ window.addEventListener("resize",()=>{
  clearTimeout(resizeTimer);
  resizeTimer=setTimeout(()=>{if(screen==="board"&&G)renderBoard();},180);
 });
+
+/* ===== v0.10.1 全階段：中學到老年 ===== */
+Object.assign(T.zh,{
+ ver:"預覽 v0.10.1 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
+ enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
+ partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
+ unemployed:"待業中",cramLabel:"重考準備中",vocational:"職業學校",
+ romancePick:"去哪裡？",romanceNew:"認識新的人",romanceContinue:name=>"繼續跟"+name+"約會",
+ romanceMet:name=>"遇到了"+name,romanceAffection:(name,v)=>name+"的好感度 "+v,
+ relLevel:["認識","心動","曖昧","交往中","穩定交往","結婚了"],
+ marriedLine:name=>"和"+name+"結婚了",childLine:"家裡多了一個小寶寶",
+ gateUniTitle:"畢業考與大學錄取",gateUniText:"選想讀的科系，合格率由五屬性加權決定。10 張卡洗牌，抽到合格卡就錄取。",
+ gateJobTitle:"就業合格判定",gateJobText:"選想做的職業，合格率由五屬性加權決定。10 張卡洗牌，抽到合格卡就合格。",
+ gateRetryTitle:"再試一次就業",gateCareerTitle:"轉職機會",gateCareerText:"可以換職業，也可以留在原來的職業。",
+ stayJob:"留在原來的職業",skipGate:"先不選",
+ passRate:v=>"合格率 "+v+"%",passCards:n=>"10 張卡裡有 "+n+" 張合格卡，抽一張",
+ roulettePick:"抽一張卡",roulettePass:"合格！",rouletteFail:"沒合格",
+ uniFailChoice:"沒考上，怎麼辦？",cramChoice:"重考（先用功準備，再抽一次）",vocChoice:"去職業學校學一技之長",
+ jobFailLine:"這次沒合格，先待業，之後還有機會再試。",
+ econLine:(inc,exp,bal)=>"收入 "+inc+" €，支出 "+exp+" €，金錢剩 "+bal+" €",
+ endingScore:v=>"人生總評 "+v,endingBest:"最突出的地方",
+ majors:{medicine:"醫學",science:"理工",humanities:"人文",arts:"藝術",business:"商管"},
+ majorDesc:{medicine:"知力與道德最重要",science:"知力與毅力最重要",humanities:"知力與魅力最重要",arts:"魅力與毅力最重要",business:"魅力與知力最重要"},
+ jobDesc:{doctor:"知力道德",nurse:"體力道德魅力",police:"體力道德",firefighter:"體力毅力",chef:"知力體力魅力",teacher:"知力魅力道德",engineer:"知力毅力",programmer:"知力毅力",politician:"魅力道德"},
+ locs:{cafe:"咖啡館",park:"公園",station:"月台",market:"市集",library:"圖書館",clubroom:"社團教室",sportsground:"操場",wayhome:"放學路上",balcony:"陽台",bakery:"麵包店",riverside:"河邊步道",cinema:"電影院門口",campuslawn:"校園草坪",bookstore:"書店",gallery:"展覽館",nightmarket:"夜市"},
+ summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
+});
+Object.assign(T.fr,{
+ ver:"Aperçu v0.10.1 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
+ enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
+ partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
+ unemployed:"Sans emploi",cramLabel:"Préparation au rattrapage",vocational:"École professionnelle",
+ romancePick:"Où aller ?",romanceNew:"Rencontrer quelqu'un de nouveau",romanceContinue:name=>"Continuer avec "+name,
+ romanceMet:name=>"Rencontre avec "+name,romanceAffection:(name,v)=>"Affection de "+name+" : "+v,
+ relLevel:["Rencontre","Coup de cœur","Ambigu","En couple","Relation stable","Mariés"],
+ marriedLine:name=>"Mariage avec "+name,childLine:"Un bébé arrive dans la famille",
+ gateUniTitle:"Examen final et admission à l'université",gateUniText:"Choisis une filière. Le taux de réussite dépend des cinq attributs pondérés. 10 cartes mélangées : tire une carte de réussite pour être admis.",
+ gateJobTitle:"Qualification professionnelle",gateJobText:"Choisis un métier. Le taux de réussite dépend des cinq attributs pondérés. 10 cartes mélangées.",
+ gateRetryTitle:"Nouvelle tentative d'emploi",gateCareerTitle:"Occasion de changer de métier",gateCareerText:"Tu peux changer de métier ou rester dans le tien.",
+ stayJob:"Rester dans mon métier",skipGate:"Pas maintenant",
+ passRate:v=>"Taux de réussite : "+v+" %",passCards:n=>n+" cartes de réussite sur 10, tires-en une",
+ roulettePick:"Tire une carte",roulettePass:"Réussi !",rouletteFail:"Pas réussi",
+ uniFailChoice:"Pas admis, que faire ?",cramChoice:"Réviser et retenter une fois",vocChoice:"École professionnelle",
+ jobFailLine:"Pas qualifié cette fois : sans emploi pour l'instant, une autre occasion viendra.",
+ econLine:(inc,exp,bal)=>"Revenus "+inc+" €, dépenses "+exp+" €, reste "+bal+" €",
+ endingScore:v=>"Bilan de vie : "+v,endingBest:"Point le plus marquant",
+ majors:{medicine:"Médecine",science:"Sciences",humanities:"Lettres",arts:"Arts",business:"Commerce"},
+ majorDesc:{medicine:"Intelligence et moralité d'abord",science:"Intelligence et persévérance d'abord",humanities:"Intelligence et charme d'abord",arts:"Charme et persévérance d'abord",business:"Charme et intelligence d'abord"},
+ jobDesc:{doctor:"Intelligence, moralité",nurse:"Endurance, moralité, charme",police:"Endurance, moralité",firefighter:"Endurance, persévérance",chef:"Intelligence, endurance, charme",teacher:"Intelligence, charme, moralité",engineer:"Intelligence, persévérance",programmer:"Intelligence, persévérance",politician:"Charme, moralité"},
+ locs:{cafe:"Café",park:"Parc",station:"Quai de gare",market:"Marché",library:"Bibliothèque",clubroom:"Salle de club",sportsground:"Terrain de sport",wayhome:"Chemin du retour",balcony:"Balcon",bakery:"Boulangerie",riverside:"Promenade au bord de la rivière",cinema:"Devant le cinéma",campuslawn:"Pelouse du campus",bookstore:"Librairie",gallery:"Galerie d'art",nightmarket:"Marché de nuit"},
+ summaryIntroOf:(name,age)=>name+" a "+age+" ans.",
+});
+const STAGE_ORDER=["baby","preschool","elementary","middle","high","university","young","family","middleage","retire","old"];
+const STAGE_AGE={baby:2,preschool:6,elementary:12,middle:15,high:18,university:22,young:29,family:39,middleage:55,retire:70,old:85};
+const MAJOR_WEIGHTS={medicine:{intel:.5,stamina:.1,charm:.1,moral:.2,grit:.1},
+ science:{intel:.45,stamina:.05,charm:.05,moral:.1,grit:.35},
+ humanities:{intel:.35,stamina:.05,charm:.3,moral:.15,grit:.15},
+ arts:{intel:.15,stamina:.1,charm:.4,moral:.1,grit:.25},
+ business:{intel:.3,stamina:.05,charm:.4,moral:.1,grit:.15}};
+const MAJOR_DIFF={medicine:-5,science:0,humanities:8,arts:10,business:5};
+const JOB_WEIGHTS={doctor:{intel:.5,stamina:.1,charm:.1,moral:.2,grit:.1},
+ nurse:{intel:.25,stamina:.25,charm:.2,moral:.2,grit:.1},
+ police:{intel:.15,stamina:.35,charm:.1,moral:.3,grit:.1},
+ firefighter:{intel:.1,stamina:.45,charm:.05,moral:.15,grit:.25},
+ chef:{intel:.3,stamina:.25,charm:.2,moral:.1,grit:.15},
+ teacher:{intel:.4,stamina:.05,charm:.25,moral:.2,grit:.1},
+ engineer:{intel:.45,stamina:.1,charm:.05,moral:.1,grit:.3},
+ programmer:{intel:.5,stamina:.05,charm:.05,moral:.1,grit:.3},
+ politician:{intel:.2,stamina:.05,charm:.45,moral:.2,grit:.1}};
+const JOB_SALARY={doctor:12000,nurse:7000,police:7000,firefighter:7000,chef:6500,teacher:6500,engineer:10000,programmer:10000,politician:9000,unemployed:1500,cram:0};
+const ROMANCE_LOCS=[
+ {key:"cafe",scene:"cafe",trait:"charm"},{key:"park",scene:"park",trait:"stamina"},
+ {key:"station",scene:"station",trait:"grit"},{key:"market",scene:"market",trait:"charm"},
+ {key:"library",scene:"library",trait:"intel"},{key:"clubroom",scene:"clubroom",trait:"charm"},
+ {key:"sportsground",scene:"sportsground",trait:"stamina"},{key:"wayhome",scene:"wayhome",trait:"moral"},
+ {key:"balcony",scene:"balcony",trait:"moral"},{key:"bakery",scene:"bakery",trait:"moral"},
+ {key:"riverside",scene:"riverside",trait:"stamina"},{key:"cinema",scene:"cinema",trait:"charm"},
+ {key:"campuslawn",scene:"campuslawn",trait:"intel"},{key:"bookstore",scene:"bookstore",trait:"intel"},
+ {key:"gallery",scene:"gallery",trait:"intel"},{key:"nightmarket",scene:"nightmarket",trait:"charm"}];
+const LOC_META={library:"library",clubroom:"club",bakery:"bakery",cafe:"cafe",station:"station",market:"market",sportsground:"gym"};
+function stageRounds(key){
+ const cfg=stageCfg(key||G.stage);if(!cfg||!cfg.rounds)return 0;
+ const len=(G&&G.length)||360;
+ return Math.max(6,Math.round(cfg.rounds*len/360));
+}
+function gainMult(){return 360/((G&&G.length)||360);}
+function scatterTiles(counts){
+ const yellows=[],blues=[];
+ const byColor={y:{},b:{}};
+ Object.entries(counts).forEach(([type,n])=>{byColor[type.endsWith("B")?"b":"y"][type]=n;});
+ ["y","b"].forEach(c=>{
+   const bag=Object.assign({},byColor[c]),out=c==="y"?yellows:blues;
+   let left=Object.values(bag).reduce((a,n)=>a+n,0);
+   while(left>0)for(const type of Object.keys(bag)){
+     if(bag[type]>0){out.push(type);bag[type]--;left--;}
+   }
+ });
+ const out=[];let yi=0,bi=0;
+ const total=yellows.length+blues.length;
+ for(let i=0;i<total;i++){
+   const yr=yellows.length-yi,br=blues.length-bi;
+   let pickYellow;
+   if(br===0)pickYellow=true;else if(yr===0)pickYellow=false;
+   else{
+     const last2=out.slice(-2);
+     if(last2.length===2&&last2.every(x=>x.endsWith("B")))pickYellow=true;
+     else if(last2.length===2&&last2.every(x=>!x.endsWith("B")))pickYellow=false;
+     else pickYellow=yr/(yr+br)>=0.5;
+   }
+   out.push(pickYellow?yellows[yi++]:blues[bi++]);
+ }
+ return out;
+}
+function partnerOf(p){return p.partner||null;}
+function relLevelOf(p){
+ if(!p.partner)return -1;
+ if(p.married)return 5;
+ const a=p.partner.affection||0;
+ return a>=65?4:a>=45?3:a>=28?2:a>=14?1:0;
+}
+function jobNameOf(p){
+ if(!p.job)return null;
+ if(p.job==="unemployed")return t().unemployed;
+ if(p.job==="cram")return t().cramLabel;
+ return t().jobNames[p.job]||p.job;
+}
+function applyEconomy(){
+ if(G.econStage===G.stage)return;
+ G.econStage=G.stage;
+ const expMap={middle:0,high:0,university:1200,young:4500,family:8000,middleage:7000,retire:3500,old:3800};
+ G.players.forEach(p=>{
+   let inc=0;
+   if(G.stage==="middle")inc=40;
+   else if(G.stage==="high")inc=70;
+   else if(G.stage==="university")inc=p.vocational?800:300;
+   else if(G.stage==="retire"||G.stage==="old")inc=G.stage==="retire"?5000:4200;
+   else{
+     const base=JOB_SALARY[p.job||"unemployed"]||1500;
+     inc=Math.round(base*(G.stage==="family"?1.2:G.stage==="middleage"?1.4:1));
+   }
+   const exp=expMap[G.stage]||0;
+   p.money=Math.max(0,(p.money||0)+inc-exp);
+   p.econLine={inc:inc,exp:exp,bal:p.money};
+ });
+}
+function enterStage(key){
+ G.stage=key;G.round=1;G.turn=0;G.yearNote=null;G.econStage=null;
+ G.tiles=fixedTiles(key);
+ G.players.forEach(p=>{
+   normalizePlayer(p,key);
+   p.pos=-1;p.visited=[];p.gains={};p.note=null;p.pending=null;p.emotion="happy";
+ });
+ S=G.players[0];
+ clearCpuTimers();save();renderBoard();show("board");
+}
+/* ===== gate: exam / job roulette, one player at a time ===== */
+let gateState=null;
+function passRate(p,weights,diff){
+ let v=0;ATTR_KEYS.forEach(k=>{v+=(p.attrs[k]||0)*(weights[k]||0);});
+ v+=diff||0;v+=passRateModifier(p);
+ return Math.max(0,Math.min(100,Math.round(v)));
+}
+function startGate(kind,after){
+ gateState={kind:kind,after:after,queue:G.players.map((p,i)=>i)
+   .filter(i=>kind!=="jobRetry"||G.players[i].job==="unemployed"||!G.players[i].job),
+   phase:"choose",choice:null,cards:null,result:null};
+ if(!gateState.queue.length){const a=after;gateState=null;a();return;}
+ advanceGate();
+}
+function gatePlayer(){return G.players[gateState.queue[0]];}
+function advanceGate(){
+ if(!gateState.queue.length){const a=gateState.after;gateState=null;a();return;}
+ gateState.phase="choose";gateState.choice=null;gateState.cards=null;gateState.result=null;
+ renderGate();show("gate");
+ const p=gatePlayer();
+ if(p.type==="cpu")scheduleCpu("gate"+gateState.kind+gateState.queue[0]+Math.random(),1400,()=>{
+   if(screen==="gate"&&gateState)cpuGate();});
+}
+function cpuGate(){
+ const p=gatePlayer();
+ if(gateState.phase==="choose"){
+   const opts=gateOptions();
+   const best=opts.slice().sort((a,b)=>b.rate-a.rate)[0];
+   gatePick(best);
+ }else if(gateState.phase==="cards"){
+   gateDraw(Math.floor(Math.random()*10));
+ }else if(gateState.phase==="failchoice"){
+   gateFailChoice(Math.random()<0.5?"cram":"voc");
+ }else if(gateState.phase==="result"){
+   gateNext();
+ }
+}
+function gateOptions(){
+ const p=gatePlayer(),kind=gateState.kind;
+ if(kind==="university")
+   return Object.keys(MAJOR_WEIGHTS).map(m=>({id:m,label:t().majors[m],desc:t().majorDesc[m],
+     rate:passRate(p,MAJOR_WEIGHTS[m],MAJOR_DIFF[m])}));
+ const jobs=JOBS.map(j=>({id:j,label:t().jobNames[j],desc:t().jobDesc[j],
+   rate:passRate(p,JOB_WEIGHTS[j],5+(p.vocational?8:0))}));
+ if(kind==="career")jobs.push({id:"stay",label:t().stayJob,desc:"",rate:100});
+ return jobs;
+}
+function gatePick(opt){
+ const p=gatePlayer();
+ if(opt.id==="stay"){gateState.result={ok:true,stay:true};gateState.phase="result";renderGate();cpuGateMaybe();return;}
+ gateState.choice=opt;
+ const passCards=Math.round(opt.rate/10);
+ gateState.cards=shuffle(Array.from({length:10},(_,i)=>i<passCards));
+ gateState.phase="cards";renderGate();cpuGateMaybe();
+}
+function cpuGateMaybe(){
+ const p=gatePlayer();
+ if(p.type==="cpu")scheduleCpu("gate2"+Math.random(),1500,()=>{
+   if(screen==="gate"&&gateState)cpuGate();});
+}
+function gateDraw(i){
+ const p=gatePlayer(),kind=gateState.kind,opt=gateState.choice;
+ const ok=gateState.cards[i];
+ gateState.result={ok:ok,drawn:i};
+ if(kind==="university"){
+   if(ok){p.major=opt.id;p.vocational=false;}
+   else gateState.phase="failchoice";
+ }else{
+   if(ok){p.job=opt.id;}
+   else if(kind!=="career")p.job="unemployed";
+ }
+ if(gateState.phase!=="failchoice")gateState.phase="result";
+ save();renderGate();cpuGateMaybe();
+}
+function gateFailChoice(which){
+ const p=gatePlayer();
+ if(which==="cram"&&!p.cramUsed){
+   p.cramUsed=true;p.job="cram";
+   p.attrs.intel=clamp100(p.attrs.intel+3);p.attrs.grit=clamp100(p.attrs.grit+2);
+   const opt=gateState.choice;
+   const rate=passRate(p,MAJOR_WEIGHTS[opt.id],MAJOR_DIFF[opt.id]);
+   gateState.choice=Object.assign({},opt,{rate:rate});
+   gateState.cards=shuffle(Array.from({length:10},(_,i)=>i<Math.round(rate/10)));
+   gateState.phase="cards";gateState.result=null;
+   renderGate();cpuGateMaybe();return;
+ }
+ p.vocational=true;p.major=null;
+ gateState.result={ok:false,voc:true};gateState.phase="result";
+ save();renderGate();cpuGateMaybe();
+}
+function gateNext(){
+ gateState.queue.shift();save();advanceGate();
+}
+function renderGate(){
+ renderHeader();
+ const p=gatePlayer(),kind=gateState.kind;
+ $("gateTitle").textContent=kind==="university"?t().gateUniTitle
+   :kind==="jobRetry"?t().gateRetryTitle:kind==="career"?t().gateCareerTitle:t().gateJobTitle;
+ $("gateWho").innerHTML="";
+ const img=document.createElement("img");img.alt=playerName(p);
+ img.src=charAgeSrc(p.charId,G.stage,G.round);$("gateWho").appendChild(img);
+ const nm=document.createElement("div");nm.className="sumName";nm.textContent=playerName(p);
+ $("gateWho").appendChild(nm);
+ const body=$("gateBody");body.innerHTML="";
+ const ab=document.createElement("div");renderAttrs(ab,true,p);body.appendChild(ab);
+ if(gateState.phase==="choose"){
+   const tx=document.createElement("p");tx.className="small";
+   tx.textContent=kind==="university"?t().gateUniText:kind==="career"?t().gateCareerText:t().gateJobText;
+   body.appendChild(tx);
+   gateOptions().forEach(opt=>{
+     const b=btn(escapeHtml(opt.label)+(opt.desc?" · "+escapeHtml(opt.desc):"")
+       +"<br><b>"+escapeHtml(t().passRate(opt.rate))+"</b>",
+       p.type==="cpu"?()=>{}:()=>gatePick(opt),"choiceBtn");
+     if(p.type==="cpu")b.disabled=true;
+     body.appendChild(b);
+   });
+ }else if(gateState.phase==="cards"){
+   const tx=document.createElement("p");tx.className="small";
+   tx.textContent=t().passCards(Math.round(gateState.choice.rate/10))
+     +" · "+t().passRate(gateState.choice.rate);
+   body.appendChild(tx);
+   const grid=document.createElement("div");grid.className="cardGrid";
+   gateState.cards.forEach((c,i)=>{
+     const b=btn("?",p.type==="cpu"?()=>{}:()=>gateDraw(i),"rouletteCard");
+     if(p.type==="cpu")b.disabled=true;
+     grid.appendChild(b);
+   });
+   body.appendChild(grid);
+ }else if(gateState.phase==="failchoice"){
+   const tx=document.createElement("p");tx.className="small";tx.textContent=t().uniFailChoice;
+   body.appendChild(tx);
+   [["cram",t().cramChoice],["voc",t().vocChoice]].forEach(([id,label])=>{
+     const b=btn(escapeHtml(label),p.type==="cpu"?()=>{}:()=>gateFailChoice(id),"choiceBtn");
+     if(p.type==="cpu")b.disabled=true;
+     body.appendChild(b);
+   });
+ }else{
+   const r=gateState.result||{};
+   const tx=document.createElement("p");tx.className="gateResult";
+   tx.textContent=r.stay?t().stayJob
+     :r.voc?t().vocational
+     :r.ok?t().roulettePass+" "+(kind==="university"?t().majors[gateState.choice.id]:t().jobNames[gateState.choice.id])
+     :t().rouletteFail+" · "+t().jobFailLine;
+   body.appendChild(tx);
+   if(gateState.cards){
+     const grid=document.createElement("div");grid.className="cardGrid";
+     gateState.cards.forEach((c,i)=>{
+       const d=document.createElement("div");
+       d.className="rouletteCard shown"+(c?" pass":" fail")+(i===r.drawn?" drawn":"");
+       d.textContent=c?"✓":"✕";grid.appendChild(d);
+     });
+     body.appendChild(grid);
+   }
+ }
+ renderFooter();
+}
+/* ===== romance tile: 3 random locations + continue partner ===== */
+let romancePick=null;
+function startRomance(type){
+ const locs=shuffle(ROMANCE_LOCS).slice(0,3);
+ romancePick={type:type,locs:locs,mode:null};
+ renderRomance();show("gate");
+ if(S.type==="cpu")scheduleCpu("rom"+Math.random(),1400,()=>{
+   if(screen==="gate"&&romancePick)cpuRomance();});
+}
+function cpuRomance(){
+ if(S.partner&&Math.random()<0.65)romanceChoose("continue",romancePick.locs[0]);
+ else romanceChoose("new",romancePick.locs[Math.floor(Math.random()*3)]);
+}
+function renderRomance(){
+ renderHeader();
+ $("gateTitle").textContent=t().romancePick;
+ $("gateWho").innerHTML="";
+ const img=document.createElement("img");img.alt=playerName(S);
+ img.src=charAgeSrc(S.charId,G.stage,G.round);$("gateWho").appendChild(img);
+ const nm=document.createElement("div");nm.className="sumName";nm.textContent=playerName(S);
+ $("gateWho").appendChild(nm);
+ const body=$("gateBody");body.innerHTML="";
+ if(S.partner){
+   const tx=document.createElement("p");tx.className="small";
+   tx.textContent=t().partner+"："+S.partnerName+" · "+t().relLevel[relLevelOf(S)]
+     +" · "+t().romanceAffection(S.partnerName,S.partner.affection||0);
+   body.appendChild(tx);
+ }
+ romancePick.locs.forEach(loc=>{
+   const b=btn(escapeHtml(t().locs[loc.key])+" · "+escapeHtml(t().romanceNew),
+     S.type==="cpu"?()=>{}:()=>romanceChoose("new",loc),"choiceBtn");
+   if(S.type==="cpu")b.disabled=true;
+   body.appendChild(b);
+ });
+ if(S.partner){
+   romancePick.locs.forEach(loc=>{
+     const b=btn(escapeHtml(t().romanceContinue(S.partnerName))+" · "+escapeHtml(t().locs[loc.key]),
+       S.type==="cpu"?()=>{}:()=>romanceChoose("continue",loc),"choiceBtn");
+     if(S.type==="cpu")b.disabled=true;
+     body.appendChild(b);
+   });
+ }
+ renderFooter();
+}
+function romanceChoose(mode,loc){
+ const type=romancePick.type;romancePick=null;
+ let partner=S.partner;
+ if(mode==="new"||!partner){
+   const used=new Set(G.players.map(p=>p.charId));
+   let pool=CHARS.filter(id=>!used.has(id)&&(!partner||id!==partner.charId));
+   /* location influences who is likely met: weight by trait match */
+   const weighted=[];
+   pool.forEach(id=>{
+     const idx=CHARS.indexOf(id);
+     const trait=ATTR_KEYS[idx%5];
+     weighted.push(id);if(trait===loc.trait)weighted.push(id,id);
+   });
+   const charId=weighted[Math.floor(Math.random()*weighted.length)];
+   const memories=partner?(partner.memories||[]).concat([partner.charId]):[];
+   partner={charId:charId,affection:8,metLoc:loc.key,memories:memories};
+   S.partner=partner;
+   S.partnerName=defaultName(charId,L);
+   S.partnerNameZh=defaultName(charId,"zh");S.partnerNameFr=defaultName(charId,"fr");
+ }else{
+   S.partnerName=L==="zh"?S.partnerNameZh:S.partnerNameFr;
+ }
+ /* draw romance event: prefer loc-matched, then partner/family, then any */
+ let pool=poolFor(type);
+ const metaLoc=LOC_META[loc.key];
+ const matched=pool.filter(e=>e[6]&&e[6].romance&&
+   (e[6].romance.loc===metaLoc||(mode==="continue"&&(e[6].romance.loc==="partner"||e[6].romance.loc==="family"))));
+ if(matched.length&&Math.random()<0.7)pool=matched;
+ if(!pool.length)pool=EVENTS.filter(e=>e[1]===G.stage&&e[2]===type&&!(e[6]&&e[6].chainOnly));
+ const ev=pool[Math.floor(Math.random()*pool.length)];
+ G.lastSceneSrc=(SCENES[loc.scene]||{}).src;
+ S.lastEventId=ev[0];
+ S.emotion=type.endsWith("Y")?"happy":"sad";
+ S.pending={eventId:ev[0],phase:"choice",choiceIdx:null,fxLines:null,
+   romance:{mode:mode,loc:loc.key,scene:loc.scene,partnerId:partner.charId}};
+ save();renderEvent();show("event");
+}
+
 (function boot(){
  document.documentElement.lang=L==="zh"?"zh-Hant":"fr";
  renderHome();show("home");
