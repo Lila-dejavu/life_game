@@ -1099,9 +1099,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.17",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.18",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.17 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.18 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1162,9 +1162,9 @@ zh:{title:"人生棋盤 v0.10.17",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.17",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.18",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.17 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.18 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -3011,6 +3011,7 @@ const SOUND_KEY="lifePreviewSoundMuted";
 let soundMuted=storeGet(SOUND_KEY)==="1";
 let audioCtx=null,audioMaster=null,audioBgmGain=null,audioSfxGain=null;
 let bgmTimer=null,bgmStep=0,bgmNextTime=0,audioUnlocked=false;
+let iosPlaybackUnlocked=false,iosUnlockInFlight=false,silentAudioEl=null;
 const audioStats={bgmNotes:0,sfx:0,lastSfx:"",unlocks:0};
 function audioStageKey(){return (typeof G!=="undefined"&&G&&G.stage)||startStage||"baby";}
 function audioProfile(){
@@ -3060,10 +3061,13 @@ function audioNoise(when,dur,vol,filterFreq){
  src.connect(f);f.connect(g);g.connect(audioSfxGain);src.start(t0);
 }
 function scheduleBgm(){
- if(!audioCtx||soundMuted||document.hidden)return;
+ if(!audioCtx||soundMuted||document.hidden||audioCtx.state!=="running")return;
  const melody=[0,null,4,7, 9,null,7,4, 5,null,9,12, 9,7,4,null,
                0,null,4,7, 12,null,9,7, 5,4,2,null, 0,null,null,null];
  const roots=[-12,-17,-15,-19];
+ if(!Number.isFinite(bgmNextTime)||bgmNextTime<audioCtx.currentTime+.02){
+  bgmNextTime=audioCtx.currentTime+.05;
+ }
  while(bgmNextTime<audioCtx.currentTime+.65){
   const prof=audioProfile(),step=bgmStep%32,bar=Math.floor(step/8);
   const when=Math.max(bgmNextTime,audioCtx.currentTime+.02);
@@ -3082,17 +3086,58 @@ function scheduleBgm(){
  }
 }
 function startBgm(){
- if(!audioCtx||soundMuted||bgmTimer)return;
- bgmNextTime=Math.max(audioCtx.currentTime+.06,bgmNextTime||0);
- scheduleBgm();bgmTimer=setInterval(scheduleBgm,240);
+ if(!audioCtx||soundMuted||audioCtx.state!=="running")return;
+ if(!Number.isFinite(bgmNextTime)||bgmNextTime<audioCtx.currentTime+.02){
+  bgmNextTime=audioCtx.currentTime+.06;
+ }
+ if(!bgmTimer){scheduleBgm();bgmTimer=setInterval(scheduleBgm,240);}
 }
 function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}}
-function unlockAudio(){
+function unlockIOSPlayback(){
+ try{
+  if(navigator.audioSession&&navigator.audioSession.type!=="playback"){
+   navigator.audioSession.type="playback";
+  }
+ }catch(e){}
+ if(!iosPlaybackUnlocked&&!iosUnlockInFlight){
+  iosUnlockInFlight=true;
+  try{
+   if(!silentAudioEl){
+    const a=document.createElement("audio");
+    a.setAttribute("playsinline","");
+    a.setAttribute("webkit-playsinline","");
+    a.preload="auto";
+    a.src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    silentAudioEl=a;
+   }
+   const p=silentAudioEl.play();
+   if(p&&typeof p.then==="function"){
+    p.then(()=>{iosPlaybackUnlocked=true;iosUnlockInFlight=false;})
+     .catch(()=>{iosUnlockInFlight=false;});
+   }else{iosPlaybackUnlocked=true;iosUnlockInFlight=false;}
+  }catch(e){iosPlaybackUnlocked=true;iosUnlockInFlight=false;}
+ }
+}
+function unlockAudio(onReady){
  if(soundMuted)return;
+ unlockIOSPlayback();
  const ctx=ensureAudio();if(!ctx)return;
- const begin=()=>{audioUnlocked=true;audioStats.unlocks++;startBgm();};
- if(ctx.state==="suspended")ctx.resume().then(begin).catch(()=>{});
- else begin();
+ const begin=()=>{
+  if(soundMuted)return;
+  audioUnlocked=true;audioStats.unlocks++;
+  if(audioMaster)audioMaster.gain.setTargetAtTime(.52,ctx.currentTime,.02);
+  startBgm();
+  if(typeof onReady==="function")onReady();
+ };
+ if(ctx.state!=="running"){
+  try{
+   const b=ctx.createBuffer(1,1,22050),s=ctx.createBufferSource();
+   s.buffer=b;s.connect(ctx.destination);s.start(0);
+  }catch(e){}
+  const p=ctx.resume();
+  if(p&&typeof p.then==="function")p.then(begin).catch(()=>{});
+  else begin();
+ }else begin();
 }
 function playSfx(name){
  if(soundMuted||!audioCtx||audioCtx.state!=="running")return;
@@ -3124,21 +3169,34 @@ function setSoundMuted(muted){
  if(soundMuted){stopBgm();if(audioMaster&&audioCtx)
    audioMaster.gain.setTargetAtTime(0,audioCtx.currentTime,.03);}
  else{
-   unlockAudio();
-   if(audioMaster&&audioCtx)audioMaster.gain.setTargetAtTime(.52,audioCtx.currentTime,.03);
-   setTimeout(()=>playSfx("confirm"),80);
+   unlockAudio(()=>setTimeout(()=>playSfx("confirm"),40));
  }
  renderSoundBtn();
 }
-document.addEventListener("pointerdown",e=>{
- if(e.target&&e.target.closest&&e.target.closest("#soundBtn"))return;
- unlockAudio();
-},{capture:true,passive:true});
-document.addEventListener("keydown",()=>unlockAudio(),{capture:true});
+function onAudioGesture(e){
+ if(e&&e.target&&e.target.closest&&e.target.closest("#soundBtn"))return;
+ if(soundMuted)return;
+ if(!iosPlaybackUnlocked||!audioCtx||audioCtx.state!=="running"||!bgmTimer){
+  unlockAudio();
+ }
+}
+document.addEventListener("touchstart",onAudioGesture,{capture:true,passive:true});
+document.addEventListener("touchend",onAudioGesture,{capture:true,passive:true});
+document.addEventListener("pointerdown",onAudioGesture,{capture:true,passive:true});
+document.addEventListener("click",onAudioGesture,{capture:true,passive:true});
+document.addEventListener("keydown",()=>onAudioGesture(null),{capture:true});
 document.addEventListener("visibilitychange",()=>{
  if(!audioCtx)return;
  if(document.hidden){stopBgm();if(audioCtx.state==="running")audioCtx.suspend().catch(()=>{});}
- else if(!soundMuted&&audioUnlocked)audioCtx.resume().then(startBgm).catch(()=>{});
+ else if(!soundMuted&&audioUnlocked){
+  if(audioCtx.state!=="running")audioCtx.resume().then(startBgm).catch(()=>{});
+  else startBgm();
+ }
+});
+window.addEventListener("pageshow",()=>{
+ if(!audioCtx||soundMuted||!audioUnlocked||document.hidden)return;
+ if(audioCtx.state!=="running")audioCtx.resume().then(startBgm).catch(()=>{});
+ else startBgm();
 });
 $("soundBtn").onclick=()=>setSoundMuted(!soundMuted);
 $("speedBtn").onclick=()=>setCpuFast(!cpuFast);
@@ -5601,7 +5659,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.17 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.18 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5636,7 +5694,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.17 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.18 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
