@@ -204,7 +204,23 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
    Height transitions too, so a turn change grows/shrinks smoothly --
    pawn nodes persist across renders (see renderBoard) for this. */
 .pawnWrap{position:absolute;transform:translate(-50%,-96%);aspect-ratio:2/3;z-index:7;pointer-events:none;transition:left .5s ease,top .5s ease,height .45s ease}
-.pawnWrap .pawn{height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(50,30,10,.55));transition:scale .28s ease}
+.pawnWrap .pawn{position:relative;z-index:3;height:100%;width:auto;display:block;filter:drop-shadow(0 3px 2px rgba(50,30,10,.55));transition:scale .28s ease}
+.pawnWrap .pawnComp{position:absolute;bottom:0;width:auto;display:block;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(50,30,10,.48));transition:height .4s ease}
+.pawnWrap .pawnComp.partner{left:64%;bottom:3%;z-index:2}
+.pawnWrap .pawnComp.child0{left:-34%;bottom:-2%;z-index:4}
+.pawnWrap .pawnComp.child1{left:98%;bottom:-2%;z-index:4}
+.pawnWrap .pawnComp.child2{left:16%;bottom:-6%;z-index:5}
+.pawnWrap.cur .pawnComp{animation:pawnBob .95s ease-in-out infinite alternate}
+.pawnWrap.cur .pawnComp.partner{animation-delay:.08s}
+.pawnWrap.cur .pawnComp.child0{animation-delay:.14s}
+.pawnWrap.cur .pawnComp.child1{animation-delay:.20s}
+.pawnWrap.cur .pawnComp.child2{animation-delay:.26s}
+.pawnWrap.hopping .pawnComp{animation:pawnHop .56s ease-in-out}
+.pawnWrap.hopping .pawnComp.partner{animation-delay:.05s}
+.pawnWrap.hopping .pawnComp.child0{animation-delay:.09s}
+.pawnWrap.hopping .pawnComp.child1{animation-delay:.13s}
+.pawnWrap.hopping .pawnComp.child2{animation-delay:.17s}
+@media (prefers-reduced-motion:reduce){.pawnWrap .pawnComp{animation:none;transition:none}}
 /* crawling baby art faces right; on the top row the loop runs right to
    left, so the pawn mirrors to face left instead of crawling backwards.
    The standalone scale property composes with the bob/hop transform
@@ -1075,9 +1091,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.14",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.15",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.14 · 1–4 人一起玩 · 事件池 1120 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.15 · 1–4 人一起玩 · 事件池 1121 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1138,9 +1154,9 @@ zh:{title:"人生棋盤 v0.10.14",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.14",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.15",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.14 · 1 à 4 joueurs · 1120 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.15 · 1 à 4 joueurs · 1121 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -2005,7 +2021,7 @@ const EVENTS_FUTURE=[
  ["a-ry1","middleage","romanceY",["跟伴侶約會夜","Soirée amoureux"],["孩子長大，{name}和伴侶約會。","Enfants grands, {name} et partenaire en rendez-vous."],[["散步走一大圈，活動身體","Faire une grande marche pour bouger","他散步走了一大圈，身體暖起來，心情也鬆了。","Il fait une grande marche ; le corps se réchauffe et l'esprit se détend.","stamina+1,health+2,mood+1,money-120","family+3","gentle"],["散步看夕陽聊天","Promenade soleil couchant","夕陽美，感情更好。","Beau soleil couchant, liens renforcés.","stamina+1,health+2,mood+2","family+2","calm"],["騎車繞一圈再回來","Faire un tour à vélo avant de rentrer","他騎車繞了一圈，風吹著很舒服，腿也活動到了。","Il fait un tour à vélo ; le vent est agréable et les jambes ont bien bougé.","stamina+1,health+2,mood+3,money-40","family+2","social"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"partner","meet":[]}}],
  ["a-ry2","middleage","romanceY",["伴侶驚喜禮物","Cadeau surprise partenaire"],["伴侶驚喜禮物很感動。","Cadeau surprise partenaire, ému. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["做伸展運動，活動筋骨","Faire des étirements pour se dérouiller","他做伸展運動活動筋骨，肩膀和背都鬆開了。","Il fait des étirements ; les épaules et le dos se détendent.","stamina+1,health+2,mood+1","family+3","gentle"],["走路去，順便運動","Y aller à pied, pour bouger au passage","他走路去，順便運動，到了之後精神反而更好。","Il y va à pied, pour bouger au passage, et arrive en meilleure forme.","stamina+1,health+2,mood+3,money-80","family+2","gentle"],["快走三十分鐘不間斷","Marcher vite trente minutes sans s'arrêter","他快走三十分鐘不間斷，呼吸變深，身體暖起來。","Il marche vite trente minutes sans s'arrêter ; la respiration s'approfondit et le corps se réchauffe.","stamina+1,health+2,mood+2,money-150","family+3","social"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"partner","meet":[]}}],
  ["a-ry3","middleage","romanceY",["全家公園野餐","Pique-nique familial"],["全家野餐孫子跑來跑去。","Pique-nique familial, petits-enfants courent."],[["陪孫子玩飛盤","Frisbee petits-enfants","玩飛盤笑聲多，感情好。","Frisbee et rires, bons liens.","stamina+1,mood+3","family+3","sport"],["快走三十分鐘不間斷","Marcher vite trente minutes sans s'arrêter","他快走三十分鐘不間斷，呼吸變深，身體暖起來。","Il marche vite trente minutes sans s'arrêter ; la respiration s'approfondit et le corps se réchauffe.","stamina+1,health+2,mood+2","family+3","calm"],["分享食物野餐","Nourriture pique-nique partagée","食物分享，像派對。","Partage, comme une fête.","moral+1,mood+1","family+2","gentle"]],{"scene":"park","tag":"comfort","cast":"all","romance":{"loc":"family","meet":[]}}],
- ["a-ry4","middleage","romanceY",["孩子結婚喜悅","Mariage des enfants joie"],["孩子結婚，{name}哭了。","Mariage des enfants, {name} pleure. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["分享趣事，逗大家笑","Partager une anecdote et faire rire tout le monde","他分享趣事逗大家笑，笑聲讓大家更親近。","Il partage une anecdote qui fait rire tout le monde ; les rires rapprochent chacun.","charm+1,mood+3","family+3","gentle"],["熱情招呼，讓大家放鬆","Accueillir chaleureusement, détendre tout le monde","他熱情招呼，讓大家放鬆下來，氣氛變得溫暖。","Il accueille chacun chaleureusement ; tout le monde se détend et l'ambiance devient douce.","charm+1,health+2,mood+2","family+2","art"],["說故事給大家聽","Raconter une histoire à tout le monde","他說故事給大家聽，大家聽得入迷，還想再聽一個。","Il raconte une histoire ; tout le monde écoute, captivé, et en demande une autre.","charm+1,mood+2","family+3","gentle"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"family","meet":[]}}],
+ ["a-ry4","middleage","romanceY",["孩子結婚喜悅","Mariage de l'enfant"],["孩子終於披上禮服步入禮堂，看著他微笑回頭，{name}感動得紅了眼眶。","L'enfant avance vers l'autel tout sourire ; {name} essuie une larme de joie."],[["上台致詞祝福新人並笑著分享孩子的童年趣事","Faire un discours plein d'humour et de tendresse pour les mariés","全場又哭又笑響起熱烈掌聲，婚禮溫馨得讓人難忘。","Toute la salle rit et s'émeut sous les applaudissements.","charm+1,mood+2","family+3","social"],["陪孩子走完婚禮流程並一路攙扶忙碌迎接親友","Accompagner son enfant tout au long de la cérémonie et accueillir les invités","孩子紅著眼說謝謝爸媽一路養育，從此展開新生活。","L'enfant remercie ses parents avec émotion avant sa nouvelle vie.","stamina+1,mood+2","family+3","gentle"],["把存了多年的成家禮金交給孩子並合影留念","Offrir la cagnotte préparée depuis des années et poser pour la photo","看著孩子成家立業，心裡既不捨又滿滿驕傲。","Entre émotion et fierté, le cœur déborde de bonheur.","grit+1,mood+2,money-300","family+3","stubborn"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"family","meet":[]}}],
  ["a-ry5","middleage","romanceY",["伴侶一起做飯","Cuisine couple"],["跟伴侶做飯廚房笑聲多。","Cuisine couple, rires cuisine. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["邀大家一起聊天玩樂","Inviter tout le monde à discuter et s'amuser","他邀大家一起聊天玩樂，笑聲不斷，感情更好了。","Il invite tout le monde à discuter et s'amuser ; les rires fusent et les liens se renforcent.","charm+1,mood+3","family+2","craft"],["試新食譜創意","Nouvelle recette créative","新菜成功，記下來。","Nouveau plat réussi, noté.","intel+1,mood+1","family+3","curious"],["講得大家都笑，聊得熱鬧","Faire rire tout le monde, discuter joyeusement","他講得大家都笑，氣氛熱鬧起來，大家都更親近了。","Il fait rire tout le monde ; l'ambiance devient joyeuse et chacun se sent plus proche.","charm+1,mood+2","family+3","social"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"partner","meet":[]}}],
  ["a-ry6","middleage","romanceY",["全家旅行","Voyage familial"],["全家火車旅行孫子興奮。","Train familial, petits-enfants excités. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["火車上陪孫子玩遊戲","Jeux petits-enfants train","遊戲開心，車程一下就過去。","Jeux joyeux, trajet vite passé.","mood+1","family+3","social"],["跟伴侶規劃行程","Itinéraire partenaire planifié","行程規劃好，旅行順利。","Itinéraire planifié, voyage fluide.","mood+2","family+3","calm"],["看窗外風景聊天","Paysage discussion","風景美，聊很多。","Beau paysage, longue discussion.","mood+3","family+3","calm"]],{"scene":"station","tag":"comfort","cast":"all","romance":{"loc":"family","meet":[]}}],
  ["a-ry7","middleage","romanceY",["結婚紀念日","Anniversaire mariage"],["結婚紀念日準備驚喜。","Anniversaire mariage, surprise préparée. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["準備驚喜晚餐","Dîner surprise","晚餐浪漫，伴侶感動哭了。","Dîner romantique, partenaire ému aux larmes.","mood+2,money-180","family+3","gentle"],["送花和卡片","Fleurs carte","花卡片，伴侶開心。","Fleurs et carte, partenaire contente.","mood+1,money-90","family+3","gentle"],["重溫結婚照片聊天","Photos mariage discussion","照片回憶，聊很久。","Souvenirs photos, longue discussion.","mood+2","family+2","social"]],{"scene":"home-family","tag":"comfort","cast":"all","romance":{"loc":"partner","meet":[]}}],
@@ -2016,7 +2032,7 @@ const EVENTS_FUTURE=[
  ["a-rb2","middleage","romanceB",["照顧孫子累壞","Petits-enfants épuisants"],["照顧孫子累壞睡不好。","Petits-enfants épuisants, mauvais sommeil. Entre eux, c'est un peu tendu, il cherche comment ouvrir la discussion."],[["跟伴侶輪流照顧孫子","Tour de rôle petits-enfants couple","輪流照顧好一點，但還是累工作沒精神。","Tour de rôle aide un peu, mais toujours fatigué au travail.","moral+1,health-4,mood-1","family+3","calm"],["請孩子自己照顧孫子","Enfants soignent petits-enfants","孩子照顧休息，但欠人情不安。","Enfants soignent, repos, mais dette inquiète.","","family+2","social"],["硬撐照顧孫子","Tenir petits-enfants","硬撐照顧，累得生病了。","Tient, malade de fatigue.","moral+1,health-6","family+3","stubborn"]],{"scene":"home-family","tag":"tired","cast":"all","romance":{"loc":"family","meet":[]}}],
  ["a-rb3","middleage","romanceB",["跟伴侶錢吵架","Dispute argent couple"],["家庭開支吵架。","Dispute dépenses familiales. Entre eux, c'est un peu tendu, il cherche comment ouvrir la discussion."],[["冷靜討論家庭預算","Budget familial calmement discuté","預算討論好一點，但吵架讓他整晚不想說話。","Budget discuté, un peu mieux, mais dispute enlève envie de parler.","","family-1","calm"],["堅持自己花錢方式","Insister dépenses méthode","僵持幾天，家庭氣氛差。","Blocage plusieurs jours, mauvaise ambiance.","grit+1,mood-1","","stubborn"],["請家人調解金錢","Famille tranche argent","調解完了，但伴侶之間還是有疙瘩。","Tranché, mais gêne restante.","mood-1","family+1","social"]],{"scene":"home-family","tag":"argue","cast":"all","romance":{"loc":"partner","meet":[]}}],
  ["a-rb4","middleage","romanceB",["伴侶生病擔心","Partenaire malade inquiétude"],["伴侶生病發燒擔心。","Partenaire malade fièvre, inquiétude. Entre eux, c'est un peu tendu, il cherche comment ouvrir la discussion."],[["帶伴侶看醫生","Partenaire médecin","看醫生吃藥好一點，但擔心睡不好工作分心。","Médecin et médicaments, un peu mieux, mais inquiétude, mauvaise nuit, travail distrait.","moral+1,mood+1,money-80","family+2","brave"],["在家照顧伴侶休息","Soigner partenaire maison repos","照顧伴侶，但請假工作落後壓力大。","Soins, mais congé et retard travail, pression.","moral+1,mood-1","family+3","gentle"],["請家人幫忙照顧伴侶","Famille aide partenaire malade","家人幫忙。","Famille aide.","","family+3","social"]],{"scene":"home-family","tag":"scared","cast":"all","romance":{"loc":"partner","meet":[]}}],
- ["a-rb5","middleage","romanceB",["孩子搬出去想念","Enfants partis, manque"],["孩子搬出去想念空巢。","Enfants partis, nid vide, manque. Entre eux, c'est un peu tendu, il cherche comment ouvrir la discussion."],[["跟孩子視訊聊天","Vidéo enfants discussion","視訊聊天好一點，但想念強烈睡不好。","Vidéo aide un peu, mais manque fort, mauvaise nuit.","mood-1","family+2","social"],["找興趣填補空巢時間","Loisirs nid vide","興趣填補時間。","Loisirs remplissent.","","family+1","craft"],["生悶氣不聯絡孩子","Bouillonner sans contact enfants","不聯絡，孩子也不聯絡感情淡了。","Pas de contact, liens fanés.","mood-3","family+3","stubborn"]],{"scene":"home-family","tag":"wait","cast":"all","romance":{"loc":"family","meet":[]}}],
+ ["a-rb5","middleage","romanceB",["孩子搬出去想念","Enfants partis, manque"],["孩子搬出去想念空巢。","Enfants partis, nid vide, manque. Entre eux, c'est un peu tendu, il cherche comment ouvrir la discussion."],[["跟孩子視訊聊天","Vidéo enfants discussion","視訊聊天好一點，但想念強烈睡不好。","Vidéo aide un peu, mais manque fort, mauvaise nuit.","mood-1","family+2","social"],["找興趣填補空巢時間","Loisirs nid vide","興趣填補時間。","Loisirs remplissent.","","family+1","craft"],["生悶氣不聯絡孩子","Bouillonner sans contact enfants","不聯絡，孩子也不聯絡感情淡了。","Pas de contact, liens fanés.","mood-3","family-1","stubborn"]],{"scene":"home-family","tag":"wait","cast":"all","romance":{"loc":"family","meet":[]}}],
  ["a-rb6","middleage","romanceB",["忘記紀念日","Anniversaire oublié"],["結婚二十多年，他第一次把紀念日忘得乾乾淨淨。","Après plus de vingt ans de mariage, il oublie leur anniversaire pour la première fois."],[["道歉準備驚喜補救","Excuses surprise rattrapage","驚喜補救原諒一點，但心裡愧疚幾天。","Surprise, pardon partiel, mais culpabilité plusieurs jours.","moral+1,mood+1,money-200","family+1","gentle"],["買花禮物道歉","Fleurs cadeau excuses","花禮物道歉，但伴侶難過不想說話。","Fleurs et cadeau, mais partenaire triste sans parler.","moral+1,mood-1,money-150","family-1","gentle"],["覺得紀念日不重要","Anniversaire pas important","伴侶更生氣，冷戰幾天。","Partenaire plus fâché, silence plusieurs jours.","mood-3","family-2","stubborn"]],{"scene":"home-family","tag":"fail","cast":"all","romance":{"loc":"partner","meet":[]}}],
  ["a-ly1","middleage","lifeY",["規劃退休生活","Planifier vie"],["規劃退休生活興趣旅行。日常的小事裡，他想把日子過得踏實一點。","Vie retraite, loisirs et voyages planifiés. Dans les petites choses du quotidien, il veut avancer posément."],[["列退休想做的事清單","Liste choses","清單寫滿，期待。","Liste remplie, hâte à la retraite.","mood+2","","calm"],["跟伴侶討論退休夢想","Rêves retraite couple","討論開心，目標一致。","Discussion joyeuse, objectif commun.","mood+1","family+2","social"],["存退休旅遊基金","Fonds voyage","存錢踏實，有安全感。","Économies tranquilles, sécurité.","grit+1,mood+1","","calm"]],{"scene":"home-family","tag":"daily"}],
  ["a-ly2","middleage","lifeY",["幫孩子帶孫子","Petits-enfants gardés"],["幫孩子帶孫子玩耍。日常的小事裡，他想把日子過得踏實一點。","Petits-enfants gardés et jeux. Dans les petites choses du quotidien, il veut avancer posément."],[["陪孫子玩遊戲講故事","Jeux histoires petits-enfants","遊戲故事笑聲多，感情好。","Jeux et histoires, rires, bons liens.","","family+3,friend+1","gentle"],["教孫子畫畫手工","Dessin artisanat petits-enfants","孫子學得開心，作品可愛。","Petits-enfants apprennent joyeusement, œuvres adorables.","moral+1,mood+1","family+2","art"],["帶孫子公園玩耍","Parc petits-enfants","公園玩耍笑聲多，感情好。","Parc et rires, bons liens.","mood+1","family+3","sport"]],{"scene":"home-family","tag":"daily","cast":"all"}],
@@ -2375,6 +2391,7 @@ const EVENTS_FUTURE=[
  ["a-rom3","middleage","romanceB",["忽略伴侶的生日小驚喜","Passer à côté d'une petite attention"],["伴侶悄悄準備了手作點心想替{name}慶生，他卻忙著滑手機回工作訊息沒注意到。","Le partenaire prépare une petite surprise d'anniversaire, mais {name} reste absorbé par ses messages pro."],[["立刻放下手機誠懇道歉並開心品嚐","Poser le téléphone, s'excuser et savourer la surprise","伴侶笑著說下次不准再那麼忙，兩人甜甜蜜蜜慶生。","Le partenaire sourit et ils fêtent l'anniversaire dans la bonne humeur.","moral+1,mood-2","family+2","gentle"],["跟伴侶好好聊天感謝對方一直放在心上","Remercier tendrement son partenaire et discuter ensemble","說開後兩個人笑著切蛋糕，氣氛重新暖起來。","Une fois le téléphone oublié, ils coupent le gâteau en riant.","charm+1,mood-1","family+2","calm"],["敷衍咬一口又低頭滑手機忽略對方","Goûter distraitement puis retourner sur son écran","伴侶默默把點心收進冰箱，一整晚沒再多說話。","Le partenaire range le gâteau en silence, visiblement déçu.","mood-1","family-2","stubborn"]],{"scene":"home-family","tag":["argue","reconcile"],"romance":{"loc":"partner","meet":["gentle","calm"]}}],
  ["r-rom1","retire","romanceY",["退休後每天一起晨走買菜","Marche matinale et marché à deux"],["退休後時間變多了，{name}和伴侶養成每天早起散步去市場買菜的習慣。","À la retraite, {name} et son partenaire prennent l'habitude d'aller au marché à pied chaque matin."],[["手牽手慢慢散步順便活動筋骨","Marcher main dans la main pour rester en forme","走完一圈身體暖呼呼的，體力比上班時還好。","Cette promenade quotidienne leur donne une forme épatante.","stamina+1,health+2,mood+2","family+2","nature"],["一路跟攤販打招呼聊天挑最新鮮食材","Discuter avec les marchands et choisir les meilleurs produits","攤主都笑說這對夫妻感情真好，還多送一把青菜。","Les commerçants admirent leur complicité et offrent un petit bonus.","charm+1,mood+2,money-40","family+3","social"],["主動幫忙提重重的菜籃不讓伴侶累著","Porter les paniers lourds pour ménager son partenaire","伴侶笑著挽住他的手臂，平凡的早晨格外幸福。","Le partenaire prend son bras en souriant : un bonheur tout simple.","moral+1,mood+2","family+3","gentle"]],{"scene":"market","tag":"play","romance":{"loc":"partner","meet":["nature","gentle"]}}],
  ["r-rom2","retire","romanceB",["退休整天在家起小磨擦","Petites tensions à force d'être toujours ensemble"],["兩個人突然整天待在家裡，連遙控器放哪裡、幾點吃飯都起了點小爭執。","Soudain ensemble toute la journée à la maison, de petits détails créent des tensions."],[["冷靜溝通給彼此留一點獨處興趣時間","Communiquer calmement et garder chacun son espace","各自有了小天地後，晚上相聚反而更有話聊。","Avec chacun son moment libre, ils se retrouvent le soir avec plaisir.","charm+1,mood-2","family+2","calm"],["主動退一步道歉並泡兩杯熱茶說笑","Faire un pas vers l'autre autour d'un bon thé","笑著說老夫老妻還吵架太好笑，立刻言歸於好。","Ils rient de leur petite querelle et se réconcilient aussitôt.","moral+1,mood-1","family+2","gentle"],["生氣不說話各自關門冷戰一整天","Bouder chacun dans sa pièce toute la journée","屋子裡安靜得發冷，兩個人心裡都不好受。","Un silence pesant s'installe dans toute la maison.","mood-1","family-2","stubborn"]],{"scene":"home-adult","tag":["argue","reconcile"],"romance":{"loc":"partner","meet":["calm","gentle"]}}],
+ ["r-rom3","retire","romanceY",["送孩子步入禮堂","Accompagner son enfant au mariage"],["小時候總愛黏在身後的孩子如今長大結婚了，{name}和伴侶盛裝出席見證幸福時刻。","L'enfant autrefois toujours collé à eux se marie aujourd'hui ; {name} et son partenaire assistent émus à la cérémonie."],[["陪孩子牽手走紅毯並真心祝福對方幸福一生","Accompagner son enfant jusqu'à l'autel avec tendresse et bénédictions","把手交給新人的那一刻，覺得這一生最大的責任圓滿了。","En confiant sa main, un grand sentiment d'accomplissement les envahit.","moral+1,mood+2","family+3","gentle"],["跟親家與親友開心聊天合影慶祝","Discuter joyeusement avec les deux familles et fêter l'union","婚宴上笑聲不斷，兩家人熱鬧得像認識多年。","Les deux familles rient et célèbrent ensemble comme de vieux amis.","charm+1,mood+2,money-200","family+3","social"],["陪伴侶在場邊慢慢散步回味養育孩子的點滴","Marcher doucement avec son partenaire en évoquant leurs souvenirs","孩子展翅高飛了，接下來就是兩個人悠閒的退休時光。","L'enfant prend son envol ; place maintenant à leur douce retraite à deux.","stamina+1,health+2,mood+2","family+2","calm"]],{"scene":"home-family","tag":"comfort","romance":{"loc":"family","meet":[]}}],
  ["o-rom1","old","romanceY",["牽手重溫當年老唱片","Réécouter ensemble leurs vieux disques"],["午後下起毛毛雨，{name}和伴侶翻出年輕時最愛的老唱片，在客廳裡靜靜聽著。","Par un après-midi pluvieux, {name} et son partenaire réécoutent leurs vieux disques favoris."],[["牽著伴侶的手聊起當年第一次聽這首歌","Tenir la main de son partenaire en évoquant leurs souvenirs","兩個人相視而笑，歲月好像在音樂裡慢了下來。","Ils se sourient tendrement ; le temps semble s'arrêter avec la musique.","charm+1,mood+2","family+3","social"],["替伴侶披上毛毯泡杯熱茶靜靜休息","Mettre une couverture sur son partenaire et se reposer","屋裡暖暖的，有彼此陪伴就是最安心的歸宿。","Bien au chaud côte à côte, ils se sentent profondément en paix.","health+2,mood+2","family+2","gentle"],["把每張唱片背後的故事寫進家族回憶冊","Noter l'histoire de chaque disque dans un carnet souvenir","想留給後輩看，讓這份溫柔一直傳下去。","Un trésor de souvenirs doux à transmettre aux générations suivantes.","intel+1,mood+2","family+2","language"]],{"scene":"home-adult","tag":"comfort","romance":{"loc":"partner","meet":["gentle","calm"]}}],
  ["y-doc1","young","workY",["首次獨立值班救回病患","Première garde réussie en autonomie"],["深夜急診送來狀況危急的病患，首次獨立值班的{name}臨危不亂完成處置。","En pleine nuit, {name} réussit sa première garde en autonomie face à une urgence critique."],[["冷靜研判症狀迅速做出正確診斷","Analyser les symptômes et poser le bon diagnostic","病患轉危為安，資深醫師在交班時特別誇獎他。","Le patient est hors de danger ; le chef de service le félicite.","intel+1,mood+2,money+200","","curious"],["溫柔安撫焦急的家屬並耐心照顧病患","Rassurer les proches et veiller sur le patient","家屬紅著眼眶連聲道謝，讓他更堅定從醫初心。","Les proches le remercient avec émotion ; sa vocation se renforce.","moral+1,mood+2,money+150","friend+2","gentle"],["撐過整夜高壓值班後準時交班","Tenir toute la garde avec rigueur jusqu'à la relève","雖然雙腿發軟，但扛住第一場硬仗信心大增。","Épuisé mais fier d'avoir tenu bon toute la nuit.","grit+1,mood+1,money+180","","stubborn"]],{"scene":"job-doctor-a","tag":"success","job":"doctor"}],
  ["f-doc1","family","workB",["連續門診超時身心俱疲","Consultations à la chaîne épuisantes"],["流感季病人暴增，{name}連看十小時門診連水都沒空喝幾口。","En pleine saison de grippe, {name} enchaîne dix heures de consultations sans pause."],[["堅持把最後一位病人仔細看完不馬虎","Examiner jusqu'au dernier patient avec le même soin","雖然累壞了，但問心無愧，病人也頻頻致謝。","Exténué mais fier de n'avoir négligé personne.","grit+1,mood-1","","stubborn"],["請護理師協助協調順序，抽空喝水休息五分鐘","Demander de l'aide à l'équipe et souffler cinq minutes","稍微喘口氣後思緒清楚多了，順利看完門診。","Cette courte pause lui redonne la clarté pour finir sereinement.","health+1,mood-1","friend+1","calm"],["耐心安慰久候的病患化解現場焦躁","Apaiser patiemment les patients qui attendent","候診室氣氛緩和下來，大家都能體諒醫護辛苦。","La salle d'attente se détend et chacun comprend l'effort des soignants.","moral+1,mood-1","friend+2","gentle"]],{"scene":"job-doctor-b","tag":["tired","comfort"],"job":"doctor"}],
@@ -3142,6 +3159,17 @@ function syncPlayerDerived(p){
    while(p.childBirthAges.length<p.children)p.childBirthAges.push(base[p.childBirthAges.length]||35);
  }
  p.children=p.childBirthAges.length;
+ p.childChars=Array.isArray(p.childChars)?p.childChars.filter(id=>CHARS.includes(id)):[];
+ while(p.childChars.length<p.childBirthAges.length){
+   const used=new Set([p.charId,p.partner&&p.partner.charId,...p.childChars].filter(Boolean));
+   const pool=CHARS.filter(id=>!used.has(id));
+   const pick=pool.length?pool[Math.floor(Math.random()*pool.length)]:CHARS[p.childChars.length%CHARS.length];
+   p.childChars.push(pick);
+ }
+ if(p.childChars.length>p.childBirthAges.length)p.childChars.length=p.childBirthAges.length;
+ p.childLeft=Array.isArray(p.childLeft)?p.childLeft.map(Boolean):[];
+ while(p.childLeft.length<p.childBirthAges.length)p.childLeft.push(false);
+ if(p.childLeft.length>p.childBirthAges.length)p.childLeft.length=p.childBirthAges.length;
  p.married=!!(p.married&&p.partner);
  p.relationshipStatus=p.married?"married":(p.partner?"dating":"single");
  p.pastPartners=Array.isArray(p.pastPartners)?p.pastPartners:[];
@@ -4206,6 +4234,48 @@ function closeGrowNotice(){
  growNoticeOpen=false;$("growOverlay").classList.add("hidden");
  renderBoard();show("board");
 }
+function childAgeKey(age){
+ if(age<1)return "baby-crawl";
+ if(age<=3)return "baby";
+ if(age<=5)return "preschool";
+ if(age<=8)return "elementary-early";
+ if(age<=11)return "elementary";
+ if(age<=14)return "middle";
+ if(age<=17)return "high";
+ return "young";
+}
+function childHeightPct(age){
+ if(age<1)return 34;
+ if(age<=3)return 42;
+ if(age<=5)return 50;
+ if(age<=8)return 58;
+ if(age<=11)return 64;
+ if(age<=14)return 72;
+ if(age<=17)return 78;
+ return 84;
+}
+function familySpritesFor(p,stageKey,round){
+ const out=[];
+ if(!p||!p.married||!p.partner||!p.partner.charId)return out;
+ out.push({slot:"partner",src:charAgeSrc(p.partner.charId,stageKey,round),
+   alt:(L==="zh"?p.partnerNameZh:p.partnerNameFr)||t().partner,h:92});
+ const age=currentAge(stageKey,round);
+ const births=Array.isArray(p.childBirthAges)?p.childBirthAges:[];
+ const chars=Array.isArray(p.childChars)?p.childChars:[];
+ const left=Array.isArray(p.childLeft)?p.childLeft:[];
+ let shown=0;
+ births.forEach((bAge,k)=>{
+   const cAge=age-bAge;
+   /* 孩子 0–24 歲且尚未結婚離家時與父母同行；結婚／離家後不再一起出現 */
+   if(!left[k]&&cAge>=0&&cAge<25&&shown<3){
+     const cid=chars[k]||CHARS[(k+3)%CHARS.length];
+     out.push({slot:"child"+shown,src:charSrc(cid,"age",childAgeKey(cAge)),
+       alt:defaultName(cid,L),h:childHeightPct(cAge)});
+     shown++;
+   }
+ });
+ return out;
+}
 function renderBoard(){
  renderHeader();
  const cfg=stageCfg(G.stage),cell=cfg.cell;
@@ -4308,6 +4378,19 @@ function renderBoard(){
    const src=(p.job&&JOBS.includes(p.job)&&["young","family","middleage"].includes(G.stage))
      ?charSrc(p.charId,"job",p.job):charAgeSrc(p.charId,G.stage,G.round);
    if(pawn.getAttribute("src")!==src)pawn.src=src;
+   const fam=familySpritesFor(p,G.stage,G.round);
+   const famSig=fam.map(f=>f.slot+"|"+f.src+"|"+f.h).join(";");
+   if(wrap.dataset.famSig!==famSig){
+     wrap.dataset.famSig=famSig;
+     wrap.querySelectorAll(".pawnComp").forEach(el=>el.remove());
+     fam.forEach(f=>{
+       const im=document.createElement("img");
+       im.className="pawnComp "+f.slot;
+       im.draggable=false;im.alt=f.alt;im.src=f.src;
+       im.style.height=f.h+"%";
+       wrap.appendChild(im);
+     });
+   }
    if(wrap.parentNode!==pawnLayer)pawnLayer.appendChild(wrap);
  });
  setStageChar($("boardStage"),$("boardChar"),charAgeSrc(S.charId,G.stage,G.round),S.emotion||"calm");
@@ -4873,6 +4956,26 @@ function choose(i){
      "À "+ag+" ans, naissance de son enfant n°"+S.childBirthAges.length);
    lines.push({zh:T.zh.childLine,fr:T.fr.childLine});
  }
+ if(S.childBirthAges&&S.childBirthAges.length){
+   const agNow=currentAge(G.stage,G.round);
+   const isLeaveEv=(ev[0]==="a-ry4"||ev[0]==="r-rom3"||ev[0]==="a-rb5");
+   let markedByEv=false;
+   S.childBirthAges.forEach((bAge,k)=>{
+     if(S.childLeft[k])return;
+     const cAge=agNow-bAge;
+     const leaveNow=(cAge>=25)||(isLeaveEv&&!markedByEv&&cAge>=18);
+     if(leaveNow){
+       S.childLeft[k]=true;
+       if(isLeaveEv)markedByEv=true;
+       const nth=k+1;
+       const marriedEv=(ev[0]==="a-ry4"||ev[0]==="r-rom3"||cAge>=25);
+       addMilestone(S,G.stage,agNow,"childLeave",
+         agNow+" 歲時第 "+nth+" 個孩子"+(marriedEv?"長大結婚成家，搬出去展開新生活":"搬出去獨立生活"),
+         "À "+agNow+" ans, son enfant n°"+nth+(marriedEv?" se marie et fonde son propre foyer":" prend son indépendance"));
+       lines.push({zh:T.zh.childLeaveLine(nth,marriedEv),fr:T.fr.childLeaveLine(nth,marriedEv)});
+     }
+   });
+ }
  syncPlayerDerived(S);
  if(S.pending.romance)setTimeout(()=>playSfx("romance"),180);
  else setTimeout(()=>playSfx(moodFx>=0?"eventGood":"eventBad"),160);
@@ -5426,7 +5529,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.14 · 1–4 人一起玩 · 事件池 1120 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.15 · 1–4 人一起玩 · 事件池 1121 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5438,6 +5541,7 @@ Object.assign(T.zh,{
  romanceSwitchOk:"確定換人",romanceSwitchCancel:"取消，繼續跟現任約會",
  relLevel:["認識","曖昧","心動","交往中","穩定交往","已婚"],
  marriedLine:name=>"和"+name+"結婚了",childLine:"家裡多了一個小寶寶",
+ childLeaveLine:(n,m)=>"第 "+n+" 個孩子"+(m?"長大結婚成家搬出去了":"搬出去獨立生活了")+"，之後不再跟在身邊同行。",
  proposalTitle:"求婚時刻",proposalText:name=>"和"+name+"的感情已經很深厚，對方問你願不願意攜手步入婚姻？",
  proposalAccept:"答應結婚",proposalDecline:"再等等，先維持交往",
  proposalDeclined:"決定先不急著結婚，繼續維持穩定交往。",
@@ -5460,7 +5564,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.14 · 1 à 4 joueurs · 1120 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.15 · 1 à 4 joueurs · 1121 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
@@ -5472,6 +5576,7 @@ Object.assign(T.fr,{
  romanceSwitchOk:"Confirmer le changement",romanceSwitchCancel:"Annuler, rester avec mon partenaire",
  relLevel:["Rencontre","Ambigu","Coup de cœur","En couple","Relation stable","Mariés"],
  marriedLine:name=>"Mariage avec "+name,childLine:"Un bébé arrive dans la famille",
+ childLeaveLine:(n,m)=>"L'enfant n°"+n+(m?" s'est marié et a fondé son foyer":" a pris son envol")+" : il ne marche plus à vos côtés sur le plateau.",
  proposalTitle:"Demande en mariage",proposalText:name=>"Votre lien avec "+name+" est très fort : souhaitez-vous vous marier ?",
  proposalAccept:"Accepter et se marier",proposalDecline:"Attendre encore, rester en couple",
  proposalDeclined:"Décision prise d'attendre encore et de rester en relation stable.",
