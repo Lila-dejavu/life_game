@@ -1100,9 +1100,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.23",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.24",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.23 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.24 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1163,9 +1163,9 @@ zh:{title:"人生棋盤 v0.10.23",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.23",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.24",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.23 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.24 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -3765,9 +3765,17 @@ function renderFooter(){
        if(G.stage==="baby")enterPreschool();
        else if(G.stage==="preschool")enterElementary();
        else if(G.stage==="high")startGate("university",()=>enterStage("university"));
-       else if(G.stage==="university")startGate("job",()=>enterStage("young"));
-       else if(G.stage==="young"&&G.players.some(p=>p.employed))
-         startGate("career",()=>enterStage("family"));
+       else if(G.stage==="university"){
+         const toJob=()=>startGate("job",()=>enterStage("young"));
+         if(G.players.some(p=>p.job==="cram"))startGate("uniRetry",toJob);
+         else toJob();
+       }
+       else if(G.stage==="young"){
+         const afterRetry=()=>G.players.some(p=>p.employed)
+           ?startGate("career",()=>enterStage("family")):enterStage("family");
+         if(G.players.some(p=>!p.employed))startGate("jobRetry",afterRetry);
+         else afterRetry();
+       }
        else if(G.stage==="family"){
          const afterRetry=()=>G.players.some(p=>p.employed)
            ?startGate("career",()=>enterStage(nextKey)):enterStage(nextKey);
@@ -4571,9 +4579,11 @@ function eventEligible(ev,p,stage,round,romMode){
  const txt=(ev[3][0]||"")+" "+(ev[4][0]||"");
  const fullTxt=txt+" "+(Array.isArray(ev[5])?ev[5].map(c=>(c[0]||"")+" "+(c[2]||"")).join(" "):"");
  const age=currentAge(stage,round);
- /* Employment gating */
+ /* Employment & cram gating */
  const isUnempEv=(meta.job==="unemployed")||/待業|投履歷|求職|面試成功/.test(txt);
  const isCramEv=(meta.job==="cram")||/補習班|重考/.test(txt);
+ if(isCramEv){if(p.job!=="cram")return false;}
+ else if(p.job==="cram"&&(ev[2]==="schoolY"||ev[2]==="schoolB")&&stage==="university"){return false;}
  if(isUnempEv){if(p.employed)return false;}
  else if(meta.job&&JOBS.includes(meta.job)){if(!p.employed||p.jobId!==meta.job)return false;}
  else if(!isCramEv&&(ev[2]==="workY"||ev[2]==="workB")&&["young","family","middleage"].includes(stage)){
@@ -5148,6 +5158,12 @@ function afterEvent(){
    if(G.stage==="elementary"&&gradeOf(G.round+1)>gradeOf(G.round))giveAllowance();
    G.round++;G.turn=0;S=G.players[0];
    save();
+   if(G.stage==="university"&&G.round===Math.floor(stageRounds()/2)&&!G.uniRetryDone
+      &&G.players.some(p=>p.job==="cram")){
+     G.uniRetryDone=true;
+     startGate("uniRetry",()=>{renderBoard();show("board");});
+     return;
+   }
    if(G.stage==="young"&&G.round===Math.floor(stageRounds()/2)&&!G.jobRetryDone
       &&G.players.some(p=>!p.employed)){
      G.jobRetryDone=true;
@@ -5670,7 +5686,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.23 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.24 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5694,7 +5710,10 @@ Object.assign(T.zh,{
  wheelHint:r=>"綠色合格區佔 "+r+"%，轉動轉盤決定結果。",
  wheelSpin:"轉動轉盤",wheelSpinning:"轉盤轉動中…",wheelPass:"合格",wheelFail:"未合格",
  roulettePick:"轉動轉盤",roulettePass:"合格！",rouletteFail:"沒合格",
- uniFailChoice:"沒考上，怎麼辦？",cramChoice:"重考（先用功準備，再轉一次）",vocChoice:"去職業學校學一技之長",
+ uniFailChoice:"沒考上，怎麼辦？",cramChoice:"進入補習班重考（進補習班棋盤準備）",vocChoice:"去職業學校學一技之長",
+ cramEntered:"進入補習班重考！先在棋盤上用功累積實力，之後再挑戰考試。",
+ cramRetryTitle:"補習班重考挑戰",cramRetryFail2:"第 2 次考試沒通過，繼續留在補習班衝刺最後一次機會！",
+ cramRetryFail3:"三次考試都沒通過，結束補習直接進入求職階段！",
  jobFailLine:"這次沒合格，先待業，之後還有機會再試。",
  econLine:(inc,exp,bal)=>"收入 "+inc+" €，支出 "+exp+" €，金錢剩 "+bal+" €",
  endingScore:v=>"人生總評 "+v,endingBest:"最突出的地方",
@@ -5705,7 +5724,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.23 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.24 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
@@ -5729,7 +5748,10 @@ Object.assign(T.fr,{
  wheelHint:r=>"Zone verte : "+r+" % de réussite. Lance la roue !",
  wheelSpin:"Lancer la roue",wheelSpinning:"La roue tourne…",wheelPass:"Réussi",wheelFail:"Échec",
  roulettePick:"Lancer la roue",roulettePass:"Réussi !",rouletteFail:"Pas réussi",
- uniFailChoice:"Pas admis, que faire ?",cramChoice:"Réviser et relancer la roue",vocChoice:"École professionnelle",
+ uniFailChoice:"Pas admis, que faire ?",cramChoice:"Prépa de rattrapage (s'entraîner sur le plateau)",vocChoice:"École professionnelle",
+ cramEntered:"Entrée en prépa ! Progresse sur le plateau avant de repasser l'examen.",
+ cramRetryTitle:"Nouvelle tentative d'examen",cramRetryFail2:"2e échec : on continue la prépa pour une dernière chance !",
+ cramRetryFail3:"3e échec : fin de la prépa, place à la recherche d'emploi !",
  jobFailLine:"Pas qualifié cette fois : sans emploi pour l'instant, une autre occasion viendra.",
  econLine:(inc,exp,bal)=>"Revenus "+inc+" €, dépenses "+exp+" €, reste "+bal+" €",
  endingScore:v=>"Bilan de vie : "+v,endingBest:"Point le plus marquant",
@@ -5865,7 +5887,9 @@ function passRate(p,weights,diff){
 }
 function startGate(kind,after,customQueue){
  const q=Array.isArray(customQueue)?customQueue.slice():G.players.map((p,i)=>i)
-   .filter(i=>kind==="jobRetry"?!G.players[i].employed:kind==="career"?G.players[i].employed:true);
+   .filter(i=>kind==="uniRetry"?G.players[i].job==="cram"
+     :kind==="jobRetry"?!G.players[i].employed
+     :kind==="career"?G.players[i].employed:true);
  gateState={kind:kind,after:after,queue:q,
    phase:"choose",choice:null,cards:null,result:null};
  if(!gateState.queue.length){const a=after;gateState=null;a();return;}
@@ -5902,7 +5926,7 @@ function cpuGate(){
 function gateOptions(){
  const p=gatePlayer(),kind=gateState.kind;
  if(kind==="proposal")return [{id:"accept",label:t().proposalAccept,desc:"",rate:100},{id:"decline",label:t().proposalDecline,desc:"",rate:100}];
- if(kind==="university")
+ if(kind==="university"||kind==="uniRetry")
    return Object.keys(MAJOR_WEIGHTS).map(m=>({id:m,label:t().majors[m],desc:t().majorDesc[m],
      rate:passRate(p,MAJOR_WEIGHTS[m],MAJOR_DIFF[m])}));
  const jobList=kind==="career"?JOBS.filter(j=>j!==p.job):JOBS;
@@ -6036,15 +6060,26 @@ function gateFinishSpin(ok){
  const p=gatePlayer(),kind=gateState.kind,opt=gateState.choice;
  gateState.result={ok:ok};
  const ag=STAGE_AGE[G.stage]||currentAge(G.stage,G.round);
- if(kind==="university"){
+ if(kind==="university"||kind==="uniRetry"){
    if(ok){
-     p.major=opt.id;p.vocational=false;
-     addMilestone(p,"university",18,"uni","18 歲考上大學"+T.zh.majors[opt.id]+"系",
-       "À 18 ans, admis en "+T.fr.majors[opt.id].toLowerCase()+" à l'université");
-   }else{
-     addMilestone(p,"high",18,"uniFail","18 歲大學考試落榜，面臨重考與職校抉擇",
+     p.major=opt.id;p.vocational=false;if(p.job==="cram")p.job=null;syncPlayerDerived(p);
+     addMilestone(p,"university",ag,"uni",(kind==="uniRetry"?ag+" 歲重考成功，考上大學":ag+" 歲考上大學")+T.zh.majors[opt.id]+"系",
+       "À "+ag+" ans, admis en "+T.fr.majors[opt.id].toLowerCase()+" à l'université");
+   }else if(kind==="university"){
+     addMilestone(p,"high",18,"uniFail","18 歲大學考試落榜，面臨補習重考與職校抉擇",
        "À 18 ans, échec à l'examen d'entrée à l'université");
      gateState.phase="failchoice";
+   }else{
+     p.cramFails=(p.cramFails||1)+1;
+     if(p.cramFails>=3){
+       p.job=null;p.major=null;p.vocational=false;syncPlayerDerived(p);
+       addMilestone(p,"university",ag,"uniFail",ag+" 歲三次大學考試未通過，直接進入求職階段",
+         "À "+ag+" ans, après trois échecs à l'examen, entrée directe dans la recherche d'emploi");
+       gateState.result={ok:false,cramOut:true};
+     }else{
+       p.job="cram";syncPlayerDerived(p);
+       gateState.result={ok:false,cramAgain:true};
+     }
    }
  }else{
    if(ok){
@@ -6074,16 +6109,13 @@ function gateFailChoice(which){
  playSfx("confirm");
  const p=gatePlayer();
  if(which==="cram"&&!p.cramUsed){
-   p.cramUsed=true;p.job="cram";syncPlayerDerived(p);
-   p.attrs.intel=clamp100(p.attrs.intel+3);p.attrs.grit=clamp100(p.attrs.grit+2);
-   const opt=gateState.choice;
-   const rate=passRate(p,MAJOR_WEIGHTS[opt.id],MAJOR_DIFF[opt.id]);
-   gateState.choice=Object.assign({},opt,{rate:rate});
-   gateState.wheel={rate:rate,deg:0,spinning:false,spun:false,ok:null};
-   gateState.phase="cards";gateState.result=null;
-   renderGate();cpuGateMaybe();return;
+   p.cramUsed=true;p.cramFails=1;p.job="cram";p.major=null;p.vocational=false;syncPlayerDerived(p);
+   addMilestone(p,"university",18,"cram","18 歲進入補習班重考，準備捲土重來",
+     "À 18 ans, entrée en prépa pour repasser l'examen");
+   gateState.result={ok:false,cram:true};gateState.phase="result";
+   save();renderGate();cpuGateMaybe();return;
  }
- p.vocational=true;p.major=null;syncPlayerDerived(p);
+ p.vocational=true;p.major=null;p.job=null;syncPlayerDerived(p);
  addMilestone(p,"university",18,"voc","18 歲進入職業學校學一技之長",
    "À 18 ans, entrée en école professionnelle");
  gateState.result={ok:false,voc:true};gateState.phase="result";
@@ -6097,6 +6129,7 @@ function renderGate(){
  const p=gatePlayer(),kind=gateState.kind;
  $("gateTitle").textContent=kind==="proposal"?t().proposalTitle
    :kind==="university"?t().gateUniTitle
+   :kind==="uniRetry"?t().cramRetryTitle
    :kind==="jobRetry"?t().gateRetryTitle:kind==="career"?t().gateCareerTitle:t().gateJobTitle;
  $("gateWho").innerHTML="";
  const img=document.createElement("img");img.alt=playerName(p);
@@ -6108,7 +6141,7 @@ function renderGate(){
  if(gateState.phase==="choose"){
    const tx=document.createElement("p");tx.className="small";
    tx.textContent=kind==="proposal"?t().proposalText(L==="zh"?p.partnerNameZh:p.partnerNameFr)
-     :kind==="university"?t().gateUniText:kind==="career"?t().gateCareerText:t().gateJobText;
+     :(kind==="university"||kind==="uniRetry")?t().gateUniText:kind==="career"?t().gateCareerText:t().gateJobText;
    body.appendChild(tx);
    gateOptions().forEach(opt=>{
      const cardsN=Math.round(opt.rate/10);
@@ -6144,8 +6177,11 @@ function renderGate(){
    tx.textContent=r.married?t().marriedLine(L==="zh"?p.partnerNameZh:p.partnerNameFr)
      :r.declined?t().proposalDeclined
      :r.stay?t().stayJob
+     :r.cram?t().cramEntered
+     :r.cramAgain?t().cramRetryFail2
+     :r.cramOut?t().cramRetryFail3
      :r.voc?t().vocational
-     :r.ok?t().roulettePass+" "+(kind==="university"?t().majors[gateState.choice.id]:t().jobNames[gateState.choice.id])
+     :r.ok?t().roulettePass+" "+((kind==="university"||kind==="uniRetry")?t().majors[gateState.choice.id]:t().jobNames[gateState.choice.id])
      :t().rouletteFail+" · "+t().jobFailLine;
    body.appendChild(tx);
    if(gateState.wheel&&gateState.wheel.spun){
