@@ -85,7 +85,8 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .stageCard.locked{opacity:.55;cursor:default;background:rgba(238,238,230,.9)}
 .stageCard.locked .sState{color:#8a7358}
 /* character select */
-#selHead,#genderHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#selHead,#genderHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+#selHead .small,#genderHead .small{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #selHead h2,#genderHead h2{margin:0}
 /* gender select: two big cards */
 #genderGrid{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:10px;margin:9px 0 2px}
@@ -521,6 +522,13 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .endingMiniBtn{border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--ink)}
 .endingMiniBtn:active{border-color:var(--sig);color:var(--sig)}
 @media (max-width:460px){
+ header{padding:5px 8px;gap:5px}
+ #gameTitle{font-size:14.5px;letter-spacing:.01em}
+ #headerActions{gap:4px}
+ #soundBtn,#speedBtn{min-width:0;padding:4px 7px;font-size:11.5px}
+ #langBtn{padding:4px 10px;font-size:12.5px}
+ #nameInput{font-size:14.5px;padding:6px 9px}
+ #scr-setup{padding-bottom:10px}
  .growthTimeline{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px 4px}
  .gtImgWrap{height:58px}
  .gtImgWrap img{max-height:56px}
@@ -1091,9 +1099,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.16",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.17",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.16 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.17 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1154,13 +1162,13 @@ zh:{title:"人生棋盤 v0.10.16",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.16",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.17",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.16 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.17 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
- selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
+ selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Prénom (défaut : "+name+")",
  startLife:"Commencer le jeu",
  ageNames:{baby:"Bébé",preschool:"Maternelle",elementary:"Primaire","elementary-early":"Primaire",middle:"Collège",high:"Lycée",young:"Jeune adulte",middleaged:"Âge mûr",elderly:"Vieillesse"},
  jobNames:{doctor:"Médecin",nurse:"Infirmier",police:"Policier",firefighter:"Pompier",chef:"Chef cuisinier",teacher:"Enseignant",engineer:"Ingénieur",programmer:"Programmeur",politician:"Politicien"},
@@ -4090,7 +4098,8 @@ function safeArea(){
  /* HUD & minimap now live outside #boardScene, so the entire board viewport
     is unobstructed; reserve top headroom so tall top-row pawns never clip. */
  const scene=$("boardScene"),vw=scene.clientWidth,vh=scene.clientHeight;
- const left=14,right=Math.max(left+40,vw-14),top=52,bottom=Math.max(top+40,vh-14);
+ const top=vh<280?26:52;
+ const left=14,right=Math.max(left+40,vw-14),bottom=Math.max(top+40,vh-14);
  return {vw:vw,vh:vh,left:left,right:right,top:top,bottom:bottom,
   cx:(left+right)/2,cy:(top+bottom)/2};
 }
@@ -4114,7 +4123,7 @@ function clampBoardView(){
  boardView.x=w<=(sa.right-sa.left)?(sa.left+sa.right-w)/2
    :Math.min(sa.left,Math.max(sa.right-w,boardView.x));
  boardView.y=h<=(sa.bottom-sa.top)?(sa.top+sa.bottom-h)/2
-   :Math.min(sa.top+24,Math.max(sa.bottom-h,boardView.y));
+   :Math.min(sa.top+24,Math.max(sa.bottom-28-h,boardView.y));
 }
 function applyBoardView(anim){
  const scene=$("boardScene");
@@ -5592,7 +5601,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.16 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.17 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5627,7 +5636,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.16 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.17 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
