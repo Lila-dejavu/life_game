@@ -32,14 +32,27 @@ img{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain;-we
 input,textarea{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 button{touch-action:manipulation;font-family:inherit;color:inherit;cursor:pointer}
 .hidden{display:none!important}
-header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:3px solid #3f284e;background:rgba(91,58,110,.92);color:var(--cream)}
+header{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:3px solid #3f284e;background:rgba(91,58,110,.92);color:var(--cream)}
 #gameTitle{font-size:18px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 #langBtn{border:2px solid var(--sig);color:var(--sig);background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;font-weight:700;flex:0 0 auto}
 #gameTitle{min-width:0;overflow:hidden;text-overflow:ellipsis}
 #headerActions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
-#soundBtn,#speedBtn{border:2px solid rgba(255,248,231,.85);color:var(--cream);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 9px;font-size:12.5px;font-weight:700;flex:0 0 auto;min-width:66px}
+#soundBtn,#speedBtn{border:2px solid rgba(255,248,231,.85);color:var(--cream);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 9px;font-size:12.5px;font-weight:700;flex:0 0 auto;min-width:60px}
 #speedBtn[aria-pressed="true"]{background:#f4c542;color:#4a3200;border-color:#fff3c4}
 #soundBtn[aria-pressed="true"]{opacity:.72;text-decoration:line-through}
+#speedMenu{position:absolute;right:10px;top:calc(100% + 6px);z-index:1200;width:min(286px,calc(100vw - 20px));background:rgba(255,250,235,.98);color:var(--ink);border:2.5px solid var(--line);border-radius:14px;padding:10px 11px;box-shadow:0 10px 24px rgba(40,24,10,.38);display:flex;flex-direction:column;gap:9px}
+#speedMenu.hidden{display:none}
+.spdGroup{display:flex;flex-direction:column;gap:5px}
+.spdLabel{font-size:12px;font-weight:700;color:#6c4f31}
+.spdSeg{display:flex;gap:5px}
+.spdOpt{flex:1 1 0;border:2px solid rgba(122,74,33,.55);background:#fff;color:var(--ink);border-radius:999px;padding:5px 4px;font-size:12px;font-weight:700;text-align:center}
+.spdOpt.on{background:var(--purple);color:var(--cream);border-color:#3f284e}
+body[data-move-speed="2"] .pawnWrap{transition:left .22s ease,top .22s ease,height .28s ease}
+body[data-move-speed="2"] .pawnWrap.hopping .pawn,body[data-move-speed="2"] .pawnWrap.hopping .pawnComp{animation-duration:.24s}
+body[data-move-speed="2"] #boardScene.anim #boardWorld{transition:transform .28s ease}
+body[data-move-speed="3"] .pawnWrap{transition:left .11s ease,top .11s ease,height .2s ease}
+body[data-move-speed="3"] .pawnWrap.hopping .pawn,body[data-move-speed="3"] .pawnWrap.hopping .pawnComp{animation-duration:.13s}
+body[data-move-speed="3"] #boardScene.anim #boardWorld{transition:transform .16s ease}
 #loadingOverlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#8fd45e,#5da23d);color:#33241a;text-align:center;padding:24px;transition:opacity .35s ease}
 #loadingOverlay.done{opacity:0;pointer-events:none}
 #loadingOverlay .loadingTitle{font-size:28px;font-weight:800;letter-spacing:.06em}
@@ -609,9 +622,19 @@ footer .ver{flex:1;text-align:center;color:#e8dcc8;font-size:12px;align-self:cen
 <header>
   <div id="gameTitle">人生棋盤</div>
   <div id="headerActions">
-    <button id="speedBtn" type="button" aria-pressed="false">電腦：正常</button>
+    <button id="speedBtn" type="button" aria-pressed="false" aria-expanded="false">速度 1x</button>
     <button id="soundBtn" type="button" aria-pressed="false">聲音開</button>
     <button id="langBtn" type="button" aria-label="Français / 中文"></button>
+  </div>
+  <div id="speedMenu" class="hidden" role="dialog" aria-label="速度設定">
+    <div class="spdGroup">
+      <div class="spdLabel" id="moveSpdLabel">擲骰與移動速度（玩家＋電腦）</div>
+      <div class="spdSeg" id="moveSpdSeg"></div>
+    </div>
+    <div class="spdGroup">
+      <div class="spdLabel" id="textSpdLabel">文字顯示速度</div>
+      <div class="spdSeg" id="textSpdSeg"></div>
+    </div>
   </div>
 </header>
 <main id="mainScroll">
@@ -1100,9 +1123,12 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.26",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.27",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"速度 1x",cpuFast:"速度 2x",cpuFastAria:"調整擲骰、移動與文字速度",
+ moveSpdLabel:"擲骰與移動速度（玩家＋電腦）",moveSpdOpts:[["1","正常 1x"],["2","快速 2x"],["3","極速 3x"]],
+ textSpdLabel:"文字顯示速度",textSpdOpts:[["slow","慢"],["normal","中"],["fast","快"],["instant","立即"]],
+ speedBtnFmt:s=>"速度 "+s+"x",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.26 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.27 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1163,9 +1189,12 @@ zh:{title:"人生棋盤 v0.10.26",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.26",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.27",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Vitesse 1x",cpuFast:"Vitesse 2x",cpuFastAria:"Régler la vitesse des dés, déplacements et textes",
+ moveSpdLabel:"Dés & déplacement (joueurs + ordi)",moveSpdOpts:[["1","1x"],["2","2x"],["3","3x"]],
+ textSpdLabel:"Vitesse du texte",textSpdOpts:[["slow","Lent"],["normal","Moyen"],["fast","Rapide"],["instant","Direct"]],
+ speedBtnFmt:s=>"Vitesse "+s+"x",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.26 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.27 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -2786,8 +2815,14 @@ window.addEventListener("pageshow",()=>{
  else startBgm();
 });
 $("soundBtn").onclick=()=>setSoundMuted(!soundMuted);
-$("speedBtn").onclick=()=>setCpuFast(!cpuFast);
+$("speedBtn").onclick=e=>{e.stopPropagation();toggleSpeedMenu();};
 $("growOkBtn").onclick=()=>closeGrowNotice();
+document.addEventListener("click",e=>{
+ const m=$("speedMenu");
+ if(!m||m.classList.contains("hidden"))return;
+ if(e.target&&e.target.closest&&(e.target.closest("#speedMenu")||e.target.closest("#speedBtn")))return;
+ closeSpeedMenu();
+});
 window.__lifeAudio={
  get muted(){return soundMuted;},get unlocked(){return audioUnlocked;},
  get contextState(){return audioCtx?audioCtx.state:"none";},
@@ -2807,12 +2842,102 @@ document.addEventListener("contextmenu",e=>{
 let totalPlayers=4,slotTypes=["human","cpu","cpu","cpu"],setupQueue=[],setupIdx=0,picked={};
 let cpuTimers=[],cpuStep=null;
 const CPU_FAST_KEY="lifePreviewCpuFast";
-let cpuFast=storeGet(CPU_FAST_KEY)==="1";
-function cpuDelay(ms){return cpuFast?Math.max(170,Math.round(ms*.3)):ms;}
-function renderSpeedBtn(){const b=$("speedBtn");if(!b)return;b.textContent=cpuFast?t().cpuFast:t().cpuNormal;b.setAttribute("aria-pressed",cpuFast?"true":"false");b.setAttribute("aria-label",t().cpuFastAria);b.title=t().cpuFastAria;}
-function setCpuFast(on){cpuFast=!!on;storeSet(CPU_FAST_KEY,cpuFast?"1":"0");renderSpeedBtn();
- if(cpuStep&&cpuStep.fn){const step=cpuStep;clearCpuTimers();cpuStep=step;cpuAfter(cpuDelay(step.ms||600),()=>{const f=cpuStep&&cpuStep.key===step.key?cpuStep.fn:null;clearCpuTimers();if(f)f();});}}
-window.__lifeCpuFast={get fast(){return cpuFast;},set:setCpuFast,delay:cpuDelay};
+const MOVE_SPEED_KEY="lifePreviewMoveSpeed",TEXT_SPEED_KEY="lifePreviewTextSpeed";
+const TEXT_SPEED_MS={slow:62,normal:34,fast:15,instant:0};
+let moveSpeed=(()=>{
+ const s=parseInt(storeGet(MOVE_SPEED_KEY)||"",10);
+ if(s===1||s===2||s===3)return s;
+ return storeGet(CPU_FAST_KEY)==="1"?2:1;
+})();
+let textSpeed=(()=>{
+ const s=storeGet(TEXT_SPEED_KEY)||"fast";
+ return s in TEXT_SPEED_MS?s:"fast";
+})();
+let cpuFast=moveSpeed>1;
+let speedMenuOpen=false;
+function cpuDelay(ms){
+ if(moveSpeed===3)return Math.max(140,Math.round(ms*.26));
+ if(moveSpeed===2)return Math.max(220,Math.round(ms*.48));
+ return ms;
+}
+function syncMoveSpeedAttr(){if(document.body)document.body.dataset.moveSpeed=String(moveSpeed);}
+function renderSpeedMenu(){
+ const m=$("speedMenu");if(!m)return;
+ $("moveSpdLabel").textContent=t().moveSpdLabel;
+ $("textSpdLabel").textContent=t().textSpdLabel;
+ const ms=$("moveSpdSeg");ms.innerHTML="";
+ t().moveSpdOpts.forEach(([val,label])=>{
+   const b=document.createElement("button");b.type="button";
+   b.className="spdOpt"+(String(moveSpeed)===val?" on":"");
+   b.textContent=label;b.onclick=()=>setMoveSpeed(parseInt(val,10));
+   ms.appendChild(b);
+ });
+ const ts=$("textSpdSeg");ts.innerHTML="";
+ t().textSpdOpts.forEach(([val,label])=>{
+   const b=document.createElement("button");b.type="button";
+   b.className="spdOpt"+(textSpeed===val?" on":"");
+   b.textContent=label;b.onclick=()=>setTextSpeed(val);
+   ts.appendChild(b);
+ });
+}
+function toggleSpeedMenu(force){
+ speedMenuOpen=typeof force==="boolean"?force:!speedMenuOpen;
+ const m=$("speedMenu"),b=$("speedBtn");
+ if(m)m.classList.toggle("hidden",!speedMenuOpen);
+ if(b)b.setAttribute("aria-expanded",speedMenuOpen?"true":"false");
+ if(speedMenuOpen)renderSpeedMenu();
+}
+function closeSpeedMenu(){if(speedMenuOpen)toggleSpeedMenu(false);}
+function renderSpeedBtn(){
+ const b=$("speedBtn");if(!b)return;
+ b.textContent=t().speedBtnFmt(moveSpeed);
+ b.setAttribute("aria-pressed",moveSpeed>1?"true":"false");
+ b.setAttribute("aria-label",t().cpuFastAria);b.title=t().cpuFastAria;
+ syncMoveSpeedAttr();
+ if(speedMenuOpen)renderSpeedMenu();
+}
+function setMoveSpeed(spd){
+ moveSpeed=(spd===3?3:spd===2?2:1);
+ cpuFast=moveSpeed>1;
+ storeSet(MOVE_SPEED_KEY,String(moveSpeed));
+ storeSet(CPU_FAST_KEY,cpuFast?"1":"0");
+ renderSpeedBtn();
+ if(cpuStep&&cpuStep.fn){const step=cpuStep;clearCpuTimers();cpuStep=step;cpuAfter(cpuDelay(step.ms||600),()=>{const f=cpuStep&&cpuStep.key===step.key?cpuStep.fn:null;clearCpuTimers();if(f)f();});}
+}
+function setTextSpeed(spd){
+ textSpeed=(spd in TEXT_SPEED_MS)?spd:"fast";
+ storeSet(TEXT_SPEED_KEY,textSpeed);
+ renderSpeedMenu();
+}
+function setCpuFast(on){setMoveSpeed(on?2:1);}
+const typeTimers={};
+function finishType(id){
+ const tmr=typeTimers[id];
+ if(tmr){clearInterval(tmr.timer);delete typeTimers[id];const el=$(id);if(el)el.textContent=tmr.full;}
+}
+function typeText(id,fullStr,sig){
+ const el=$(id);if(!el)return;
+ if(typeTimers[id]){clearInterval(typeTimers[id].timer);delete typeTimers[id];}
+ const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const ms=TEXT_SPEED_MS[textSpeed]||0;
+ if(ms<=0||reduced||el.dataset.typedSig===sig||!fullStr){
+   el.dataset.typedSig=sig;el.textContent=fullStr||"";return;
+ }
+ el.dataset.typedSig=sig;el.textContent="";
+ const chars=Array.from(fullStr);let idx=0;
+ const timer=setInterval(()=>{
+   idx++;
+   el.textContent=chars.slice(0,idx).join("");
+   if(idx>=chars.length){clearInterval(timer);delete typeTimers[id];}
+ },ms);
+ typeTimers[id]={timer:timer,full:fullStr};
+}
+document.addEventListener("click",e=>{
+ if(e.target&&e.target.closest&&e.target.closest("#eventCard")){
+   finishType("eventText");finishType("resultText");
+ }
+});
+window.__lifeCpuFast={get fast(){return cpuFast;},get moveSpeed(){return moveSpeed;},get textSpeed(){return textSpeed;},set:setCpuFast,setMoveSpeed:setMoveSpeed,setTextSpeed:setTextSpeed,delay:cpuDelay};
 renderSpeedBtn();
 /* emotion motion: plays once per event phase (arriving, then the result),
    keyed so language toggles / re-renders resume it instead of replaying */
@@ -4230,8 +4355,13 @@ function rollDice(){
  const flip=()=>{let n;do{n=1+Math.floor(Math.random()*6);}while(n===face);face=n;setDiceFace(n);};
  flip();
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- const cpuFastRoll=cpuFast&&S.type==="cpu";
- const flipTimer=setInterval(flip,cpuFastRoll?55:110);
+ const spd=moveSpeed;
+ const flipMs=spd===3?40:spd===2?65:110;
+ const rollMs=spd===3?200:spd===2?360:(reduced?350:780);
+ const preHopMs=spd===3?130:spd===2?250:(reduced?300:620);
+ const hopMs=spd===3?120:spd===2?230:540;
+ const postHopMs=spd===3?160:spd===2?280:640;
+ const flipTimer=setInterval(flip,flipMs);
  setTimeout(()=>{
    clearInterval(flipTimer);
    diceFace=steps;diceSteps=steps;setDiceFace(steps);
@@ -4250,12 +4380,12 @@ function rollDice(){
        hopping=true;
        renderBoard();
        done++;
-       if(done<steps)setTimeout(hop,cpuFastRoll?175:620);
-       else setTimeout(()=>{hopping=false;rolling=false;hideDice();landOnTile(steps);},cpuFastRoll?240:720);
+       if(done<steps)setTimeout(hop,hopMs);
+       else setTimeout(()=>{hopping=false;rolling=false;hideDice();landOnTile(steps);},postHopMs);
      };
      hop();
-   },cpuFastRoll?230:(reduced?350:700));
- },cpuFastRoll?300:(reduced?350:830));
+   },preHopMs);
+ },rollMs);
 }
 function landOnTile(steps){
  if(G.tiles[S.pos]==="romanceY"||G.tiles[S.pos]==="romanceB"){
@@ -4430,7 +4560,8 @@ function renderEvent(){
  $("eventTitle").textContent=fill(ev[3][L==="zh"?0:1]);
  $("eventWhen").textContent=t().round(G.round,stageRounds())
    +((S.sickTurns||0)>0?" · "+t().sickTurns(S.sickTurns):"");
- $("eventText").textContent=fill(ev[4][L==="zh"?0:1]);
+ const evSig=[G.stage,G.round,G.turn,ev[0],L].join("|");
+ typeText("eventText",fill(ev[4][L==="zh"?0:1]),evSig);
  const cw=$("choiceWrap"),rw=$("resultWrap");
  if(S.pending.phase==="choice"){
    rw.classList.add("hidden");cw.classList.remove("hidden");cw.innerHTML="";
@@ -4462,7 +4593,7 @@ function renderEvent(){
  }else{
    cw.classList.add("hidden");rw.classList.remove("hidden");
    const c=choicesFor(ev)[S.pending.choiceIdx]||ev[5][S.pending.choiceIdx];
-   $("resultText").textContent=fill(c[L==="zh"?2:3]);
+   typeText("resultText",fill(c[L==="zh"?2:3]),evSig+"|r|"+S.pending.choiceIdx);
    const ul=$("fxList");ul.innerHTML="";
    (S.pending.fxLines||[]).forEach(line=>{
      const li=document.createElement("li");li.innerHTML=line[L];ul.appendChild(li);
@@ -5272,7 +5403,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.26 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.27 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5310,7 +5441,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.26 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.27 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
@@ -5619,7 +5750,8 @@ function gateSpin(){
    const pad=Math.min(4,failDeg/3);
    theta=passDeg+pad+Math.random()*Math.max(0.5,failDeg-pad*2);
  }
- const fast=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)||(gatePlayer().type==="cpu"&&cpuFast);
+ const reduced=(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches);
+ const fast=reduced||moveSpeed===3;
  const spins=fast?2:5;
  const targetDeg=spins*360+(360-theta);
  w.spinning=true;w.ok=ok;w.deg=targetDeg;
@@ -5634,7 +5766,7 @@ function gateSpin(){
    disk.style.transform="rotate("+targetDeg.toFixed(1)+"deg)";
  }
  if(gateSpinTimer)clearTimeout(gateSpinTimer);
- const dur=fast?650:2500;
+ const dur=fast?650:moveSpeed===2?1250:2400;
  gateSpinTimer=setTimeout(()=>{
    gateSpinTimer=null;
    if(!gateState||gateState.phase!=="cards")return;
