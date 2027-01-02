@@ -1124,12 +1124,12 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.28",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"速度 1x",cpuFast:"速度 2x",cpuFastAria:"調整擲骰、移動與文字速度",
+zh:{title:"人生棋盤 v0.10.29",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"速度 1x",cpuFast:"速度 2x",cpuFastAria:"調整擲骰、移動與文字速度",
  moveSpdLabel:"擲骰與移動速度（玩家＋電腦）",moveSpdOpts:[["1","正常 1x"],["2","快速 2x"],["3","極速 3x"]],
  textSpdLabel:"文字顯示速度",textSpdOpts:[["slow","慢"],["normal","中"],["fast","快"],["instant","立即"]],
  speedBtnFmt:s=>"速度 "+s+"x",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.28 · 1–4 人一起玩 · 事件池 1188 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.29 · 1–4 人一起玩 · 事件池 1204 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1190,12 +1190,12 @@ zh:{title:"人生棋盤 v0.10.28",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.28",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Vitesse 1x",cpuFast:"Vitesse 2x",cpuFastAria:"Régler la vitesse des dés, déplacements et textes",
+fr:{title:"Le plateau de la vie v0.10.29",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Vitesse 1x",cpuFast:"Vitesse 2x",cpuFastAria:"Régler la vitesse des dés, déplacements et textes",
  moveSpdLabel:"Dés & déplacement (joueurs + ordi)",moveSpdOpts:[["1","1x"],["2","2x"],["3","3x"]],
  textSpdLabel:"Vitesse du texte",textSpdOpts:[["slow","Lent"],["normal","Moyen"],["fast","Rapide"],["instant","Direct"]],
  speedBtnFmt:s=>"Vitesse "+s+"x",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.28 · 1 à 4 joueurs · 1188 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.29 · 1 à 4 joueurs · 1204 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -2464,6 +2464,23 @@ const EVENTS_FUTURE=[
  ["u-crm6","university","hobbyY",["公園慢跑紓壓充電","Footing au parc pour souffler"],["連續刷題好幾天，{name}決定趁傍晚去公園慢跑流點汗，替腦袋充充電。","Après des jours d'exercices, {name} va courir au parc en fin d'après-midi pour s'aérer."],[["穩穩慢跑三十分鐘把壓力甩掉","Courir trente minutes d'un bon rythme","流了一身汗，緊繃了好幾天的肩膀終於徹底放鬆。","La sueur emporte la tension accumulée depuis des jours.","stamina+1,health+2,mood+2","","sport"],["邊散步邊默背單字與公式","Marcher tranquillement en récitant ses formules","活動身體又順便複習，記憶比坐著硬背更牢。","Bouger tout en révisant fixe bien mieux les notions.","intel+1,stamina+1,mood+1","","calm"],["坐在長椅吹風深呼吸調整步調","S'asseoir sur un banc et respirer profondément","看著夕陽慢慢深呼吸，心裡安定了下來。","Face au soleil couchant, son esprit s'apaise.","health+2,mood+2","","gentle"]],{"scene":"park","tag":"comfort","job":"cram"}],
  ["u-crm7","university","hobbyB",["自習室讀到眼睛發酸","Fatigue visuelle en salle d'étude"],["週末在自習室坐了一整天，{name}覺得眼睛又乾又酸，字都快糊在一起。","Après toute une journée en salle d'étude, {name} a les yeux secs et les lignes se brouillent."],[["先收書出去散步二十分鐘保護眼睛","Sortir marcher vingt minutes pour reposer ses yeux","走完一圈回來眼睛舒服多了，晚上也比較好睡。","Une marche de vingt minutes soulage vite sa fatigue.","health+2,mood-1","","calm"],["閉眼休息五分鐘再咬牙做完最後十題","Fermer les yeux cinq minutes puis finir dix exercices","雖然有點累，但完成預定進度讓他心裡踏實。","Fatigué mais satisfait d'avoir tenu son objectif.","grit+2,mood-2","","stubborn"],["揉著眼睛硬撐結果越看越亂","Se frotter les yeux et forcer malgré la fatigue","效率變得很差，還頭痛了一整個晚上。","L'efficacité chute et il termine avec un mal de tête.","health-2,mood-2","","shy"]],{"scene":"library","tag":"tired","job":"cram"}],
  ["u-crm8","university","hobbyB",["重考前夕失眠焦慮","Insomnie avant le rattrapage"],["想到再過不久就要再次應考，{name}躺在床上翻來覆去怎麼都睡不著。","À l'approche du nouvel examen, {name} se retourne dans son lit sans trouver le sommeil."],[["起床喝杯溫牛奶做伸展慢慢入睡","Boire du lait chaud et s'étirer pour dormir","身體放鬆後終於睡著了，隔天精神還算穩定。","Le corps détendu, il finit par s'endormir paisiblement.","health+2,mood-1","","calm"],["把明天複習計畫寫下來讓腦袋清空","Noter son plan de révision pour vider son esprit","把焦慮變成具體清單後，心裡踏實了不少。","Mettre ses idées sur papier apaise aussitôt l'anxiété.","intel+1,grit+1,mood-1","","curious"],["躺著滑手機看到凌晨更焦慮","Faire défiler son téléphone jusqu'à l'aube","越看越緊張，隔天上補習班差點睡著。","Encore plus stressé, il lutte contre le sommeil le lendemain.","health-3,mood-2","","shy"]],{"scene":"job-cram-b","tag":["tired","scared"],"job":"cram"}],
+ /* ===== v0.10.29 真實戀愛階段事件：心動曖昧 (phase:"crush") 與 交往約會 (phase:"dating") ===== */
+ ["rom-cr1","high","romanceY",["電影院的微妙距離","Frisson au cinéma"],["電影院燈光暗下來，{name}和{partner}同時伸手拿爆米花，指尖輕輕碰到，心跳瞬間漏了一拍。","Les lumières s'éteignent au cinéma ; les doigts de {name} et {partner} s'effleurent dans le pop-corn, et son cœur rate un battement."],[["微紅著臉小聲說「你先拿」","Rougir et murmurer « vas-y d'abord »","對方也悄悄紅了耳根，兩個人整場電影都心不在焉卻甜甜的。","L'autre rougit aussi ; toute la séance est douce et troublante.","charm+1,mood+2","friend+2","gentle"],["散場後興奮聊劇情，約下次再一起看","Discuter du film en sortant et proposer une prochaine séance","兩個人一路聊到街口還捨不得分開，眼神裡藏不住期待。","Ils parlent jusqu'au coin de la rue, déjà impatients de se revoir.","charm+1,mood+2","friend+2","social"],["偷偷遞上自己準備的溫熱飲料","Lui tendre discrètement une boisson chaude","對方驚訝地接過飲料，笑著說你怎麼知道我喜歡這個口味。","Surpris, l'autre sourit en demandant comment il a deviné son goût préféré.","moral+1,mood+2,money-10","friend+2","brave"]],{"scene":"cinema","tag":"comfort","cast":"all","romance":{"loc":"cinema","phase":"crush","stages":["middle","high","university","young"]}}],
+ ["rom-cr2","high","romanceY",["河邊晚風裡的外套","La veste dans la brise du soir"],["傍晚河邊起風了，{partner}把外套輕輕披在{name}肩上，衣領還留著淡淡的溫度。","Le vent se lève près de la rivière ; {partner} pose doucement sa veste sur les épaules de {name}, encore toute chaude."],[["拉緊外套笑著道謝，心裡暖烘烘的","Serrer la veste en remerciant avec un sourire","對方看著他笑得特別溫柔，空氣裡好像飄著甜甜的味道。","L'autre le regarde avec tendresse ; l'air du soir semble tout doux.","charm+1,mood+2","friend+2","gentle"],["靠著欄杆聊起彼此的小秘密","S'appuyer à la rambarde et confier ses petits secrets","聊著聊著天色都暗了，發現兩個人有好多只有彼此懂的默契。","La nuit tombe doucement et leur complicité grandit à chaque mot.","charm+1,mood+2","friend+2","social"],["提議一起沿著河堤慢慢走一段路","Proposer de marcher ensemble le long de la berge","微風吹過，兩人的影子在路燈下靠得越來越近。","Sous les réverbères, leurs ombres se rapprochent pas à pas.","stamina+1,mood+2","friend+2","calm"]],{"scene":"riverside","tag":"comfort","cast":"all","romance":{"loc":"riverside","phase":"crush","stages":["middle","high","university","young"]}}],
+ ["rom-cr3","university","romanceY",["書店書架間的對視","Regards croisés à la librairie"],["在安靜的書店書架前，{name}和{partner}同時伸手抽同一本小說，抬頭對上視線的瞬間兩個人的耳朵都紅了。","Dans les allées calmes de la librairie, {name} et {partner} attrapent le même roman ; leurs regards se croisent et leurs joues s'empourprent."],[["笑著說「我們品味好像」，順勢聊起喜歡的作家","Sourire : « On a les mêmes goûts ! » et parler d'auteurs","越聊越發現彼此連最冷門的書都看過，心裡一陣怦然心動。","Ils se découvrent les mêmes lectures secrètes : un vrai coup de cœur.","intel+1,charm+1,mood+2","friend+2","language"],["把書讓給對方，約好讀完再交換心得","Lui laisser le livre et promettre d'en discuter ensuite","對方開心地點點頭，還偷偷記下見面的時間。","L'autre accepte avec joie et note déjà le prochain rendez-vous.","moral+1,mood+2","friend+2","gentle"],["問對方願不願意一起去隔壁喝杯茶聊書","Proposer un thé juste à côté pour parler de livres","兩個人坐在窗邊聊了一整個下午，完全忘了時間。","Ils discutent tout l'après-midi près de la fenêtre sans voir le temps passer.","charm+1,mood+2,money-12","friend+2","brave"]],{"scene":"bookstore","tag":"comfort","cast":"all","romance":{"loc":"bookstore","phase":"crush","stages":["middle","high","university","young"]}}],
+ ["rom-cr4","high","romanceY",["咖啡杯套上的小字","Un petit mot sur le gobelet"],["{partner}遞給{name}一杯熱飲，低頭一看，杯套上偷偷寫著「今天也很開心見到你」，旁邊還畫了顆小星星。","{partner} tend une boisson chaude à {name} ; sur le carton, un petit mot discret dit : « Tellement content de te voir aujourd'hui » avec une petite étoile."],[["笑著把杯套小心收進口袋珍藏","Glisser précieusement le carton dans sa poche en souriant","對方看到他的動作忍不住害羞笑了，氣氛甜得發亮。","En voyant ce geste, l'autre sourit timidement ; l'instant est magique.","charm+1,mood+2","friend+2","gentle"],["拿起筆在對方杯套上回寫一句悄悄話","Répondre par un petit mot sur son gobelet à lui","對方讀完瞬間笑彎了眼，兩個人像藏著秘密一樣開心。","L'autre lit le mot avec un grand sourire complice.","charm+1,mood+2","friend+2","brave"],["抬頭直視對方眼睛說「我也是」","Le regarder dans les yeux et dire « Moi aussi »","心跳快得像要跳出來，對方紅著臉輕輕點了點頭。","Son cœur bat à tout rompre ; l'autre hoche la tête en rougissant.","grit+1,charm+1,mood+2","friend+2","social"]],{"scene":"cafe","tag":"comfort","cast":"all","romance":{"loc":"cafe","phase":"crush","stages":["middle","high","university","young"]}}],
+ ["rom-dt1","high","romanceY",["咖啡館的情侶下午茶","Goûter en amoureux au café"],["和{partner}坐在最喜歡的咖啡館窗邊老位子，兩個人靠在一起分吃一塊蛋糕，笑聲不斷。","Installés à leur table habituelle près de la fenêtre, {name} et {partner} partagent un gâteau en riant tendrement."],[["笑著遞紙巾幫對方擦掉嘴角的奶泡","Essuyer en riant la mousse au coin de ses lèvres","對方愣了一下隨即害羞笑開，輕輕握住了他的手。","L'autre sourit timidement et lui serre doucement la main.","charm+1,mood+2,money-15","friend+2","gentle"],["靠在一起翻雜誌計畫下次週末小旅行","Feuilleter un magazine ensemble pour rêver d'une escapade","兩個人邊討論邊笑，滿心期待下一次的兩人約會。","Ils imaginent déjà leur prochaine escapade avec des étoiles dans les yeux.","charm+1,mood+2,money-15","friend+2","social"],["點了對方最愛的飲品給一個小驚喜","Commander sa boisson préférée par surprise","{partner}驚喜得眼睛發亮，說跟你在一起每天都很甜。","{partner} rayonne de joie : « Chaque jour avec toi est si doux. »","moral+1,mood+2,money-18","friend+2","brave"]],{"scene":"cafe","tag":"comfort","cast":"all","romance":{"loc":"cafe","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt2","high","romanceY",["電影院的十指緊扣","Mains entrelacées au cinéma"],["和{partner}一起看期待已久的電影，燈暗下來後，對方悄悄伸手牽住{name}的手，十指緊扣。","Au cinéma avec {partner}, dès que la salle s'assombrit, leurs mains se cherchent et s'entrelacent doucement."],[["輕輕回握住對方的手，專心享受並肩的溫度","Serrer doucement sa main et savourer ce moment","掌心傳來的溫度讓人安心又心動，比電影本身還浪漫。","La chaleur de sa main rend la séance encore plus romantique que le film.","charm+1,mood+2,money-20","friend+2","gentle"],["散場後牽著手熱烈討論結局和最喜歡的片段","Sortir main dans la main en commentant la fin du film","兩個人意見有合有不合，笑鬧著走完一整條街。","Ils débattent du film en riant tout le long de la rue.","intel+1,mood+2,money-20","friend+2","social"],["買一桶大爆米花兩個人輪流偷餵對方","Partager un grand pop-corn en se taquinant","黑暗裡偷偷相視而笑，覺得幸福原來這麼簡單。","Des regards complices dans le noir : le bonheur tout simple.","charm+1,mood+2,money-24","friend+2","play"]],{"scene":"cinema","tag":"comfort","cast":"all","romance":{"loc":"cinema","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt3","high","romanceY",["公園長椅的黃昏約會","Crépuscule sur un banc du parc"],["傍晚和{partner}在公園散步累了，並肩坐在長椅上看夕陽，對方輕輕把頭靠了過來。","En fin d'après-midi au parc, {name} et {partner} s'assoient sur un banc face au coucher de soleil ; l'autre pose doucement la tête sur son épaule."],[["安靜地讓對方靠著，一起看天空染成橘紅色","Rester tranquille et admirer le ciel orangé ensemble","什麼話都不用說，光是在彼此身邊就覺得無比幸福。","Pas besoin de mots : être ensemble suffit à remplir le cœur.","charm+1,mood+2","friend+2","gentle"],["拿出手機拍下兩個人被夕陽照亮的笑臉","Prendre une photo de leurs sourires dorés par le soleil","看著照片裡兩個人燦爛的樣子，約好要一直保存著。","Ils gardent précieusement ce sourire doré en souvenir.","charm+1,mood+2","friend+2","social"],["分吃一支剛買的霜淇淋，邊走邊笑","Partager une glace en marchant et en riant","晚風微涼但心裡暖暖的，兩個人一路牽著手捨不得分開。","La brise est fraîche mais leurs cœurs sont tout chauds.","stamina+1,mood+2,money-8","friend+2","calm"]],{"scene":"park","tag":"comfort","cast":"all","romance":{"loc":"park","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt4","high","romanceY",["河邊步道的牽手散步","Balade main dans la main au bord de l'eau"],["和{partner}沿著河邊步道慢慢散步，水面映著黃昏的燈火，兩個人十指緊扣聊著未來。","{name} et {partner} marchent main dans la main au bord de la rivière illuminée, en rêvant à leur avenir."],[["脫下外套披在對方肩上擋風","Poser sa veste sur ses épaules contre le vent","對方笑著靠得更近，說有你在身邊一點都不冷。","L'autre se blottit plus près en souriant : « Avec toi, je n'ai jamais froid. »","moral+1,mood+2","friend+2","gentle"],["聊起以後想一起去旅行的城市清單","Lister ensemble les villes où voyager un jour","兩個人越說越興奮，約好要一個一個實現。","Ils rient en dressant leur liste de rêves à réaliser à deux.","charm+1,mood+2","friend+2","social"],["放慢腳步走完整段河堤，聽著水聲放空","Marcher lentement tout le long du quai en écoutant l'eau","活動筋骨又徹底放鬆，覺得這段感情越來越踏實。","Cette marche paisible rend leur lien encore plus solide.","stamina+1,health+2,mood+2","friend+2","calm"]],{"scene":"riverside","tag":"comfort","cast":"all","romance":{"loc":"riverside","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt5","university","romanceY",["書店裡的專屬選書","Un livre choisi l'un pour l'autre"],["和{partner}約好在書店各自替對方挑一本書，結帳後在門口的長椅上交換禮物。","{name} et {partner} se choisissent chacun un livre à la librairie et se l'échangent sur un banc dehors."],[["在扉頁夾進一張親手寫的告白小卡","Glisser un petit mot tendre dans la couverture","對方翻開書看到卡片時眼睛亮了起來，緊緊抱了抱他。","En découvrant le mot, l'autre rayonne et le serre fort dans ses bras.","charm+1,mood+2,money-18","friend+2","gentle"],["坐下來念一段書裡最喜歡的話給對方聽","Lire à voix haute un passage préféré","溫柔的聲音讓午後變得好安靜，兩個人都笑得很甜。","Sa voix douce suspend le temps pour un après-midi délicieux.","intel+1,charm+1,mood+2,money-18","friend+2","language"],["約好這週讀完後再去咖啡館交換讀後感","Promettre d'en discuter au café la semaine prochaine","多了一個只有兩個人知道的小約定，心裡滿是期待。","Une nouvelle promesse secrète rien qu'à eux deux.","intel+1,mood+2,money-18","friend+2","social"]],{"scene":"bookstore","tag":"comfort","cast":"all","romance":{"loc":"bookstore","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt6","high","romanceY",["週末市集的情侶採買","Flânerie en couple au marché"],["週末牽著{partner}的手逛熱鬧的市集，一起挑水果、試吃小點心，像默契十足的小情侶。","Main dans la main avec {partner} au marché du week-end, ils choisissent des fruits et goûtent des douceurs avec complicité."],[["一起挑新鮮食材，約好回去動手做晚餐","Choisir des ingrédients frais pour cuisiner ensemble","提著滿滿一袋戰利品笑著回家，期待一起下廚的時光。","Ils rentrent les bras chargés et le cœur joyeux, prêts à cuisiner à deux.","moral+1,mood+2,money-22","friend+2","craft"],["幫對方挑了一樣可愛的小飾品送給他","Lui choisir un joli petit bijou en cadeau","對方開心地馬上戴上，問他好不好看。","L'autre le porte aussitôt en demandant en riant si ça lui va bien.","charm+1,mood+2,money-25","friend+2","gentle"],["買一份熱騰騰的小點心兩個人邊走邊分吃","Partager une gourmandise chaude en flânant","你一口我一口笑鬧著逛完整個市集，超級幸福。","Ils partagent chaque bouchée en riant dans les allées animées.","stamina+1,mood+2,money-15","friend+2","social"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt7","high","romanceY",["圖書館的甜蜜自習","Révisions complices à la bibliothèque"],["和{partner}約在圖書館並肩自習，對方偷偷在便利貼畫了個可愛笑臉推過來。","À la bibliothèque côte à côte avec {partner}, l'autre fait glisser un post-it avec un petit sourire dessiné."],[["在便利貼背面畫一顆小愛心推回去","Dessiner un petit cœur au dos et le lui renvoyer","兩個人憋著笑不敢出聲，卻覺得讀書變得一點都不無聊。","Ils retiennent leur rire en silence ; réviser ensemble devient un vrai plaisir.","intel+1,charm+1,mood+2","friend+2","gentle"],["互相抽考重點，約好考完去吃大餐慶祝","Se faire réciter les cours et prévoir un dîner après","一起進步的感覺真好，效率高得驚人。","Progresser ensemble leur donne une énergie formidable.","intel+1,grit+1,mood+2","friend+2","stubborn"],["休息時間一起溜去走廊分喝一杯飲料","Partager une boisson dans le couloir à la pause","短短十分鐘的悄悄話，讓整個人重新充滿電。","Dix minutes de confidences suffisent à recharger leurs batteries.","charm+1,mood+2,money-8","friend+2","social"]],{"scene":"library","tag":"comfort","cast":"all","romance":{"loc":"library","phase":"dating","stages":["middle","high","university","young"]}}],
+ ["rom-dt8","high","romanceY",["麵包店的週末早餐約會","Petit déjeuner complice à la boulangerie"],["週末一早和{partner}約在轉角麵包店，剛出爐的可頌香氣撲鼻而來。","Tôt le week-end, {name} retrouve {partner} à la boulangerie du coin où flottent les parfums de croissants chauds."],[["一人咬一半不同口味的麵包互相分享","Partager deux viennoiseries différentes à moitié","笑著幫對方拍掉嘴角麵包屑，早晨甜得剛剛好。","Ils rient en essuyant les miettes ; un matin parfaitement doux.","charm+1,mood+2,money-12","friend+2","gentle"],["搶先一步買好對方最愛的可頌遞過去","Prendre de vitesse pour lui offrir son croissant préféré","對方感動地說你連我最愛哪一款都記得清清楚楚。","L'autre est touché qu'il se souvienne toujours de son préféré.","moral+1,mood+2,money-14","friend+2","brave"],["坐在窗邊喝熱可可聊這一週的趣事","Siroter un chocolat chaud près de la fenêtre en discutant","兩個人慢悠悠地享受早餐，覺得這是最棒的週末開場。","Un début de week-end paisible et rempli de rires.","charm+1,mood+2,money-15","friend+2","social"]],{"scene":"bakery","tag":"comfort","cast":"all","romance":{"loc":"bakery","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt9","high","romanceY",["月台送別的捨不得","Au revoir tendre sur le quai"],["約會結束送{partner}到車站月台，車快進站了，兩個人卻還牽著手捨不得分開。","Après le rendez-vous, {name} accompagne {partner} sur le quai ; le train approche, mais leurs mains refusent de se lâcher."],[["趁上車前偷偷把小點心塞進對方口袋","Glisser discrètement une friandise dans sa poche","對方摸到口袋裡的小驚喜，隔著車窗笑得特別燦爛。","En découvrant la surprise, l'autre lui sourit tendrement à travers la vitre.","moral+1,mood+2,money-8","friend+2","gentle"],["隔著車窗一直揮手直到列車開遠","Faire signe par la fenêtre jusqu'au bout du quai","立刻收到對方傳來的訊息：「已經開始想你了。」","Un message arrive aussitôt : « Tu me manques déjà. »","charm+1,mood+2","friend+2","social"],["約好下次換自己搭車去找對方","Promettre de venir le voir la prochaine fois","才剛分開就已經滿心期待下一次見面。","À peine séparés, ils ont déjà hâte aux retrouvailles.","grit+1,mood+2","friend+2","brave"]],{"scene":"station","tag":"comfort","cast":"all","romance":{"loc":"station","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-dt10","high","romanceY",["繞遠路的牽手回家","Rentrer en faisant un détour main dans la main"],["天色漸暗，{name}和{partner}明明順路卻故意挑了最遠的一條小路慢慢走回家。","Le soir tombe ; {name} et {partner} choisissent exprès le chemin le plus long pour rentrer ensemble."],[["一人戴一邊耳機聽同一首喜歡的歌","Partager les écouteurs sur la même chanson","旋律在夜風裡輕輕流淌，兩個人步伐越走越一致。","La mélodie berce leurs pas synchronisés dans la brise du soir.","charm+1,mood+2","friend+2","music"],["牽著手數路燈一路說說笑笑","Compter les réverbères en riant main dans la main","明明走了半小時卻覺得才過了五分鐘，捨不得說再見。","Une demi-heure passe comme cinq minutes ; difficile de se quitter.","stamina+1,mood+2","friend+2","social"],["送到家門口還回頭比了個大愛心","Faire un signe de cœur devant la porte","對方笑著揮手目送，心裡暖呼呼地走回自己家。","L'autre rit et fait signe longtemps ; son cœur déborde de chaleur.","charm+1,mood+2","friend+2","brave"]],{"scene":"wayhome","tag":"comfort","cast":"all","romance":{"loc":"wayhome","phase":"dating","stages":["middle","high","university","young"]}}],
+ ["rom-db1","high","romanceB",["約會遲到的小彆扭","Petit retard au rendez-vous"],["約好在咖啡館見面，{partner}遲到了二十分鐘才氣喘吁吁跑來，滿臉愧疚。","{partner} arrive essoufflé avec vingt minutes de retard au café, tout penaud."],[["笑著遞上溫水說「沒關係，人平安就好」","Lui tendre de l'eau en souriant : « L'essentiel c'est que tu sois là »","對方鬆了一口氣主動點了點心賠罪，兩人很快又笑成一團。","Soulagé, l'autre offre le dessert pour se faire pardonner ; les rires reviennent vite.","moral+1,mood-1","friend+2","gentle"],["撒嬌說罰你今天請客並好好陪我聊天","Bouder un peu pour plaisanter et réclamer une douceur","對方笑著連聲答應，本來的小委屈一下就煙消雲散。","L'autre accepte en riant et la petite contrariété s'envole aussitôt.","charm+1,mood-1","friend+1","social"],["板著臉冷戰不說話，氣氛僵了半天","Faire la tête en silence et plomber l'ambiance","整場約會都悶悶不樂，回家後反而更後悔沒好好說開。","Le rendez-vous reste glacial, et il regrette ensuite sa froideur.","mood-2","friend-2","stubborn"]],{"scene":"cafe","tag":["argue","reconcile"],"cast":"all","romance":{"loc":"cafe","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
+ ["rom-db2","high","romanceB",["一點點吃醋的小情緒","Un petit pincement de jalousie"],["在公園散步時看到{partner}和熟人聊得很開心，{name}心裡突然酸酸的有點吃醋。","En voyant {partner} rire chaleureusement avec une connaissance au parc, {name} sent un petit pincement de jalousie."],[["散步時坦白說自己剛剛有點小吃醋","Avouer doucement qu'il a été un peu jaloux","對方笑著牽緊他的手說你太可愛了，兩人的心貼得更近。","L'autre lui serre la main en riant tendrement ; leur lien en sort renforcé.","charm+1,mood-1","friend+2","brave"],["深呼吸調整心情，大度地一起加入聊天","Respirer profondément et rejoindre la conversation avec aisance","聊開後發現只是普通朋友，心裡瞬間舒坦多了。","En discutant, il réalise que c'est un simple ami et se détend aussitôt.","moral+1,mood-1","friend+1","calm"],["悶在心裡不講話，整路都走得很快","Tout garder pour soi et marcher vite sans parler","{partner}一頭霧水，兩個人就這樣沉默著分開。","{partner} ne comprend pas ce silence et ils se quittent froidement.","mood-2","friend-2","shy"]],{"scene":"park","tag":["argue","reconcile"],"cast":"all","romance":{"loc":"park","phase":"dating","stages":["middle","high","university","young","family","middleage"]}}],
  ["y-crm1","young","workY",["下班衝補習搞懂大魔王考題","Comprendre enfin un sujet ardu en cours du soir"],["邊工作邊準備考試的{name}，今晚在補習班終於把卡了一個月的大題徹底搞懂！","En cours du soir, {name} maîtrise enfin le chapitre qui le bloquait depuis un mois !"],[["趁記憶猶新立刻多練三題強化理解","Enchaîner trois exercices pour ancrer la méthode","每一題都順順解出來，感覺離上榜又近了一大步。","Chaque exercice passe sans accroc : le but se rapproche.","intel+1","","curious"],["把解法分享給旁邊苦惱的補習同學","Partager l'astuce avec un camarade bloqué","對方恍然大悟直說謝謝，兩個人約好一起加油。","Son voisin comprend aussitôt et le remercie chaleureusement.","moral+1,mood+2","friend+2","gentle"],["連續三個月下班準時報到毫不缺課","Assister fidèlement aux cours du soir depuis trois mois","回頭看自己的堅持，真心替自己感到驕傲。","En mesurant sa constance, il ressent une vraie fierté.","grit+1,mood+2","","stubborn"]],{"scene":"job-cram-a","tag":"study","job":"cram"}],
  ["y-crm2","young","workY",["補習名師點名稱讚思路","Félicité par le professeur en cours du soir"],["補習班老師在黑板上展示{name}的作答，稱讚他的解題架構比標準答案還俐落。","Le professeur affiche la copie de {name} au tableau et salue la clarté de sa méthode."],[["大方上台講解自己的解題邏輯","Expliquer clairement sa démarche devant la salle","講完後全場鼓掌，連原本害羞的自己都更有自信。","La salle applaudit et sa confiance en lui grandit.","charm+1","friend+2","perform"],["課後請教老師還有哪裡能再精進","Demander au professeur comment aller encore plus loin","又學到兩個關鍵技巧，筆記越積越厚實。","Il repart avec deux astuces précieuses de plus.","intel+1,mood+2","","curious"],["把誇獎收進心裡繼續每天固定刷題","Garder cet élan et continuer à s'entraîner chaque jour","不驕傲也不鬆懈，穩穩往目標邁進。","Sans relâcher l'effort, il avance droit vers son objectif.","grit+1,mood+2","","stubborn"]],{"scene":"job-cram-a","tag":"success","job":"cram"}],
  ["y-crm3","young","workB",["補習到深夜錯過末班公車","Dernier bus manqué après le cours du soir"],["留在教室多問了幾題，走出補習班時才發現末班公車剛開走，夜風冷颼颼的。","À force de poser des questions après le cours, {name} rate le dernier bus dans le vent froid."],[["索性快走回家當作晚間運動暖身","Rentrer d'un bon pas pour se réchauffer","走到家反而渾身暖呼呼的，順便把剛學的公式背熟。","La marche rapide le réchauffe tout en révisant ses formules.","stamina+1,mood-1","","sport"],["搭計程車回家早點睡覺明天才有體力","Prendre un taxi pour bien dormir et récupérer","雖然花了一筆車錢，但換來充足睡眠很值得。","Le trajet coûte un peu, mais le repos est précieux.","health+1,mood-1,money-40","","calm"],["跟同路同學合搭順便聊天互相打氣","Partager un trajet avec un camarade et discuter","一路吐苦水兼打氣，覺得重考路上有伴真好。","Partager ce retour rend la soirée bien moins pénible.","charm+1,mood-1,money-20","friend+2","social"]],{"scene":"job-cram-b","tag":["wait","tired"],"job":"cram"}],
@@ -3021,7 +3038,7 @@ function syncPlayerDerived(p){
  while(p.childLeft.length<p.childBirthAges.length)p.childLeft.push(false);
  if(p.childLeft.length>p.childBirthAges.length)p.childLeft.length=p.childBirthAges.length;
  p.married=!!(p.married&&p.partner);
- p.relationshipStatus=p.married?"married":(p.partner?"dating":"single");
+ p.relationshipStatus=p.married?"married":(p.partner&&p.partner.dating?"dating":p.partner?"crush":"single");
  p.pastPartners=Array.isArray(p.pastPartners)?p.pastPartners:[];
  p.milestones=Array.isArray(p.milestones)?p.milestones:[];
 }
@@ -4845,9 +4862,12 @@ function choose(i){
    else if(rom.mode==="new")lines.push({zh:T.zh.romanceMet(S.partnerNameZh),fr:T.fr.romanceMet(S.partnerNameFr)});
    lines.push({zh:T.zh.romanceAffection(S.partnerNameZh,S.partner.affection,aff)+" · "+T.zh.relLevel[relLevelOf(S)],
                fr:T.fr.romanceAffection(S.partnerNameFr,S.partner.affection,aff)+" · "+T.fr.relLevel[relLevelOf(S)]});
-   /* Never auto-marry: when affection reaches >=85 in young/family/middleage,
-      queue an interactive proposal choice after this event. */
-   if(!S.married&&S.partner.affection>=85&&["young","family","middleage"].includes(G.stage)
+   /* Never auto-date or auto-marry: queue interactive confession at >=45 when still crushing,
+      and interactive proposal at >=85 when already dating in young/family/middleage. */
+   if(!S.married&&!S.partner.dating&&S.partner.affection>=45
+      &&S.confessAskedKey!==(G.stage+":"+S.partner.charId)){
+     S.pendingConfess=true;
+   }else if(!S.married&&S.partner.dating&&S.partner.affection>=85&&["young","family","middleage"].includes(G.stage)
       &&S.proposalAskedStage!==G.stage){
      S.pendingProposal=true;
    }
@@ -4889,7 +4909,14 @@ function choose(i){
 function afterEvent(){
  clearCpuTimers();
  S.pending=null;S.note=null;
- if(S.pendingProposal&&S.partner&&!S.married){
+ if(S.pendingConfess&&S.partner&&!S.partner.dating&&!S.married){
+   S.pendingConfess=false;
+   S.confessAskedKey=G.stage+":"+S.partner.charId;
+   const pIdx=G.turn;
+   startGate("confess",()=>afterEvent(),[pIdx]);
+   return;
+ }
+ if(S.pendingProposal&&S.partner&&S.partner.dating&&!S.married){
    S.pendingProposal=false;
    S.proposalAskedStage=G.stage;
    const pIdx=G.turn;
@@ -5445,17 +5472,24 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.28 · 1–4 人一起玩 · 事件池 1188 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.29 · 1–4 人一起玩 · 事件池 1204 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
  unemployed:"待業中",cramLabel:"重考準備中",vocational:"職業學校",
- romancePick:"去哪裡？",romanceNew:"認識新的人",romanceContinue:name=>"繼續跟"+name+"約會",
+ romancePick:"去哪裡？",romanceNew:"認識新的人",
+ romanceContinue:name=>"約"+name+"見面（曖昧升溫）",
+ romanceContinueDating:name=>"和"+name+"約會（交往中）",
+ romanceContinueMarried:name=>"和伴侶"+name+"約會",
  romanceMet:name=>"遇到了"+name,romanceReunion:name=>"與舊識"+name+"重逢了！",
  romanceAffection:(name,v,d)=>name+"的好感度 "+v+(d!==undefined&&d!==0?"（"+(d>0?"+":"")+d+"）":""),
  romanceSwitchConfirm:name=>"確定要結束與"+name+"的關係，改去認識新對象嗎？（舊相遇會保留，未來仍有機會重逢）",
- romanceSwitchOk:"確定換人",romanceSwitchCancel:"取消，繼續跟現任約會",
- relLevel:["認識","曖昧","心動","交往中","穩定交往","已婚"],
+ romanceSwitchOk:"確定換人",romanceSwitchCancel:"取消，繼續跟對方相處",
+ relLevel:["認識","有好感","曖昧心動","交往中","穩定交往","已婚"],
+ confessTitle:"心動告白時刻",confessText:name=>"和"+name+"相處越來越心動，要鼓起勇氣向對方告白、正式開始交往嗎？",
+ confessAccept:"鼓起勇氣告白（正式交往）",confessDecline:"再等等，先享受現在的曖昧",
+ confessAccepted:name=>"告白成功！和"+name+"紅著臉牽起手，正式開始交往了。",
+ confessDeclined:"決定先不急著告白，繼續細細品嚐這份心動與曖昧。",
  marriedLine:name=>"和"+name+"結婚了",childLine:"家裡多了一個小寶寶",
  childLeaveLine:(n,m)=>"第 "+n+" 個孩子"+(m?"長大結婚成家搬出去了":"搬出去獨立生活了")+"，之後不再跟在身邊同行。",
  proposalTitle:"求婚時刻",proposalText:name=>"和"+name+"的感情已經很深厚，對方問你願不願意攜手步入婚姻？",
@@ -5483,17 +5517,24 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.28 · 1 à 4 joueurs · 1188 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.29 · 1 à 4 joueurs · 1204 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
  unemployed:"Sans emploi",cramLabel:"Préparation au rattrapage",vocational:"École professionnelle",
- romancePick:"Où aller ?",romanceNew:"Rencontrer quelqu'un de nouveau",romanceContinue:name=>"Continuer avec "+name,
+ romancePick:"Où aller ?",romanceNew:"Rencontrer quelqu'un de nouveau",
+ romanceContinue:name=>"Retrouver "+name+" (rapprochement)",
+ romanceContinueDating:name=>"Rendez-vous avec "+name+" (en couple)",
+ romanceContinueMarried:name=>"Sortie avec "+name,
  romanceMet:name=>"Rencontre avec "+name,romanceReunion:name=>"Retrouvailles avec "+name+" !",
  romanceAffection:(name,v,d)=>"Affection de "+name+" : "+v+(d!==undefined&&d!==0?" ("+(d>0?"+":"")+d+")":""),
  romanceSwitchConfirm:name=>"Mettre fin à la relation avec "+name+" pour rencontrer quelqu'un de nouveau ? (Votre ancienne rencontre reste en mémoire et pourra réapparaître.)",
- romanceSwitchOk:"Confirmer le changement",romanceSwitchCancel:"Annuler, rester avec mon partenaire",
- relLevel:["Rencontre","Ambigu","Coup de cœur","En couple","Relation stable","Mariés"],
+ romanceSwitchOk:"Confirmer le changement",romanceSwitchCancel:"Annuler, rester avec cette personne",
+ relLevel:["Rencontre","Intérêt","Coup de cœur","En couple","Relation stable","Mariés"],
+ confessTitle:"Moment de déclaration",confessText:name=>"Ton cœur bat fort pour "+name+" : veux-tu lui avouer tes sentiments et sortir ensemble ?",
+ confessAccept:"Avouer mes sentiments (sortir ensemble)",confessDecline:"Attendre encore, profiter de cet élan",
+ confessAccepted:name=>"Déclaration réussie ! Main dans la main, vous êtes désormais en couple avec "+name+".",
+ confessDeclined:"Décision prise d'attendre encore et de savourer ces doux débuts.",
  marriedLine:name=>"Mariage avec "+name,childLine:"Un bébé arrive dans la famille",
  childLeaveLine:(n,m)=>"L'enfant n°"+n+(m?" s'est marié et a fondé son foyer":" a pris son envol")+" : il ne marche plus à vos côtés sur le plateau.",
  proposalTitle:"Demande en mariage",proposalText:name=>"Votre lien avec "+name+" est très fort : souhaitez-vous vous marier ?",
@@ -5598,7 +5639,8 @@ function relLevelOf(p){
  if(!p.partner)return -1;
  if(p.married)return 5;
  const a=p.partner.affection||0;
- return a>=75?4:a>=50?3:a>=30?2:a>=15?1:0;
+ if(p.partner.dating)return a>=75?4:3;
+ return a>=35?2:a>=18?1:0;
 }
 function jobNameOf(p){
  if(!p.job)return null;
@@ -5677,8 +5719,8 @@ function advanceGate(){
 }
 function cpuGate(){
  const p=gatePlayer();
- if(gateState.kind==="proposal"){
-   if(gateState.phase==="choose")gatePick({id:Math.random()<0.75?"accept":"decline"});
+ if(gateState.kind==="proposal"||gateState.kind==="confess"){
+   if(gateState.phase==="choose")gatePick({id:Math.random()<0.78?"accept":"decline"});
    else gateNext();
    return;
  }
@@ -5696,6 +5738,7 @@ function cpuGate(){
 }
 function gateOptions(){
  const p=gatePlayer(),kind=gateState.kind;
+ if(kind==="confess")return [{id:"accept",label:t().confessAccept,desc:"",rate:100},{id:"decline",label:t().confessDecline,desc:"",rate:100}];
  if(kind==="proposal")return [{id:"accept",label:t().proposalAccept,desc:"",rate:100},{id:"decline",label:t().proposalDecline,desc:"",rate:100}];
  if(kind==="university"||kind==="uniRetry"){
    const cramExtra=kind==="uniRetry"?((p.cramBonus||0)+((p.cramFails||1)*6)):0;
@@ -5711,6 +5754,21 @@ function gateOptions(){
 function gatePick(opt){
  playSfx("confirm");
  const p=gatePlayer();
+ if(gateState.kind==="confess"){
+   if(opt.id==="accept"&&p.partner){
+     p.partner.dating=true;
+     p.partner.affection=Math.min(100,(p.partner.affection||45)+8);
+     syncPlayerDerived(p);
+     const ag=currentAge(G.stage,G.round);
+     addMilestone(p,G.stage,ag,"dating",ag+" 歲向"+p.partnerNameZh+"告白成功，正式開始交往",
+       "À "+ag+" ans, déclaration réussie : début de couple avec "+p.partnerNameFr);
+     gateState.result={ok:true,confessed:true};
+     playSfx("romance");
+   }else{
+     gateState.result={ok:false,confessDeclined:true};
+   }
+   gateState.phase="result";save();renderGate();cpuGateMaybe();return;
+ }
  if(gateState.kind==="proposal"){
    if(opt.id==="accept"&&p.partner){
      p.married=true;syncPlayerDerived(p);
@@ -5901,7 +5959,8 @@ function gateNext(){
 function renderGate(){
  renderHeader();
  const p=gatePlayer(),kind=gateState.kind;
- $("gateTitle").textContent=kind==="proposal"?t().proposalTitle
+ $("gateTitle").textContent=kind==="confess"?t().confessTitle
+   :kind==="proposal"?t().proposalTitle
    :kind==="university"?t().gateUniTitle
    :kind==="uniRetry"?t().cramRetryTitle
    :kind==="jobRetry"?t().gateRetryTitle:kind==="career"?t().gateCareerTitle:t().gateJobTitle;
@@ -5914,12 +5973,13 @@ function renderGate(){
  const ab=document.createElement("div");renderAttrs(ab,true,p);body.appendChild(ab);
  if(gateState.phase==="choose"){
    const tx=document.createElement("p");tx.className="small";
-   tx.textContent=kind==="proposal"?t().proposalText(L==="zh"?p.partnerNameZh:p.partnerNameFr)
+   tx.textContent=kind==="confess"?t().confessText(L==="zh"?p.partnerNameZh:p.partnerNameFr)
+     :kind==="proposal"?t().proposalText(L==="zh"?p.partnerNameZh:p.partnerNameFr)
      :(kind==="university"||kind==="uniRetry")?t().gateUniText:kind==="career"?t().gateCareerText:t().gateJobText;
    body.appendChild(tx);
    gateOptions().forEach(opt=>{
      const cardsN=Math.round(opt.rate/10);
-     const rateInfo=(kind==="proposal"||opt.id==="stay")?"":"<br><b>"+escapeHtml(t().passCards(cardsN,opt.rate))+"</b>";
+     const rateInfo=(kind==="proposal"||kind==="confess"||opt.id==="stay")?"":"<br><b>"+escapeHtml(t().passCards(cardsN,opt.rate))+"</b>";
      const b=btn(escapeHtml(opt.label)+(opt.desc?" · "+escapeHtml(opt.desc):"")+rateInfo,
        p.type==="cpu"?()=>{}:()=>gatePick(opt),"choiceBtn");
      if(p.type==="cpu")b.disabled=true;
@@ -5948,7 +6008,9 @@ function renderGate(){
  }else{
    const r=gateState.result||{};
    const tx=document.createElement("p");tx.className="gateResult";
-   tx.textContent=r.married?t().marriedLine(L==="zh"?p.partnerNameZh:p.partnerNameFr)
+   tx.textContent=r.confessed?t().confessAccepted(L==="zh"?p.partnerNameZh:p.partnerNameFr)
+     :r.confessDeclined?t().confessDeclined
+     :r.married?t().marriedLine(L==="zh"?p.partnerNameZh:p.partnerNameFr)
      :r.declined?t().proposalDeclined
      :r.stay?t().stayJob
      :r.cram?t().cramEntered
@@ -5966,10 +6028,47 @@ function renderGate(){
 }
 /* ===== romance tile: 3 random locations + continue partner ===== */
 let romancePick=null;
+function romanceEventsFor(type,mode){
+ const isMarried=mode==="continue"&&S.partner&&S.married;
+ const isDating=mode==="continue"&&S.partner&&S.partner.dating&&!S.married;
+ const phase=isMarried?"married":isDating?"dating":"crush";
+ const stageMatch=e=>{
+   const rm=e[6]&&e[6].romance;
+   if(rm&&Array.isArray(rm.stages))return rm.stages.includes(G.stage);
+   return e[1]===G.stage;
+ };
+ const phaseMatch=e=>{
+   const rm=e[6]&&e[6].romance;
+   if(phase==="married"){
+     if(rm&&(rm.loc==="partner"||rm.loc==="family"))return true;
+     if(rm&&rm.phase==="dating"&&e[0]!=="rom-dt6")return true;
+     return false;
+   }else if(phase==="dating"){
+     if(rm&&rm.phase==="dating")return true;
+     if(rm&&(rm.loc==="partner"||rm.loc==="family")&&!/結婚紀念日|孩子|孫子|曾孫/.test(e[3][0]))return true;
+     if(type==="romanceB"&&rm&&rm.loc==="any"&&!/告白被拒絕|喜歡的人有對象|不敢告白/.test(e[3][0]))return true;
+     return false;
+   }else{
+     if(rm&&rm.phase==="dating")return false;
+     if(rm&&(rm.loc==="partner"||rm.loc==="family")&&!["retire","old"].includes(G.stage))return false;
+     return true;
+   }
+ };
+ const fresh=EVENTS.filter(e=>stageMatch(e)&&e[2]===type&&!S.used.includes(e[0])
+   &&!(e[6]&&e[6].chainOnly)&&condMet(e)&&eventEligible(e,S,G.stage,G.round,mode)&&phaseMatch(e));
+ const all=EVENTS.filter(e=>stageMatch(e)&&e[2]===type
+   &&!(e[6]&&e[6].chainOnly)&&eventEligible(e,S,G.stage,G.round,mode)&&phaseMatch(e));
+ if(phase==="married"){
+   const marriedOnly=arr=>arr.filter(e=>e[6]&&e[6].romance&&(e[6].romance.loc==="partner"||e[6].romance.loc==="family"));
+   const mf=marriedOnly(fresh);
+   if(mf.length)return {fresh:mf,all:marriedOnly(all).length?marriedOnly(all):all};
+ }
+ return {fresh:fresh,all:all};
+}
 function startRomance(type){
  const modeHint=S.partner?"continue":"new";
- let cand=poolFor(type,modeHint);
- if(!cand.length)cand=EVENTS.filter(e=>e[1]===G.stage&&e[2]===type&&!(e[6]&&e[6].chainOnly)&&eventEligible(e,S,G.stage,G.round,modeHint));
+ const {fresh,all}=romanceEventsFor(type,modeHint);
+ const cand=fresh.length?fresh:all;
  const matchedLocs=ROMANCE_LOCS.filter(loc=>cand.some(e=>eventMatchesLoc(e,loc)));
  let locs=shuffle(matchedLocs).slice(0,3);
  if(locs.length<3){
@@ -6017,8 +6116,11 @@ function renderRomance(){
  }
  if(S.partner){
    const pName=L==="zh"?S.partnerNameZh:S.partnerNameFr;
+   const contLbl=S.married?t().romanceContinueMarried(pName)
+     :S.partner.dating?t().romanceContinueDating(pName)
+     :t().romanceContinue(pName);
    romancePick.locs.forEach(loc=>{
-     const b=btn(escapeHtml(t().romanceContinue(pName))+" · "+escapeHtml(t().locs[loc.key]),
+     const b=btn(escapeHtml(contLbl)+" · "+escapeHtml(t().locs[loc.key]),
        S.type==="cpu"?()=>{}:()=>romanceChoose("continue",loc,true),"choiceBtn");
      if(S.type==="cpu")b.disabled=true;
      body.appendChild(b);
@@ -6068,7 +6170,7 @@ function romanceChoose(mode,loc,confirmed){
      charId=weighted[Math.floor(Math.random()*weighted.length)];
    }
    const memories=prevPartner?(prevPartner.memories||[]).concat([prevPartner.charId]):[];
-   partner={charId:charId,affection:startAff,metLoc:loc.key,memories:memories};
+   partner={charId:charId,affection:startAff,metLoc:loc.key,memories:memories,dating:false};
    S.partner=partner;
    S.partnerNameZh=defaultName(charId,"zh");S.partnerNameFr=defaultName(charId,"fr");
    S.partnerName=L==="zh"?S.partnerNameZh:S.partnerNameFr;
@@ -6081,17 +6183,15 @@ function romanceChoose(mode,loc,confirmed){
  }else{
    S.partnerName=L==="zh"?S.partnerNameZh:S.partnerNameFr;
  }
- /* draw romance event: strictly enforce eventEligible + location match + exclude r-rb3/o-rb3 from park dating */
+ /* draw romance event: strictly enforce phase (crush vs dating) + location match */
  const isParkChildEv=e=>(e[0]==="r-rb3"||e[0]==="o-rb3")&&loc.key==="park";
- const basePool=poolFor(type,mode).filter(e=>!isParkChildEv(e));
- const stagePool=EVENTS.filter(e=>e[1]===G.stage&&e[2]===type&&!(e[6]&&e[6].chainOnly)&&eventEligible(e,S,G.stage,G.round,mode)&&!isParkChildEv(e));
+ const {fresh:romFresh,all:romAll}=romanceEventsFor(type,mode);
+ const basePool=romFresh.filter(e=>!isParkChildEv(e));
+ const stagePool=romAll.filter(e=>!isParkChildEv(e));
  const exactFresh=basePool.filter(e=>eventMatchesLoc(e,loc));
  const exactAny=stagePool.filter(e=>eventMatchesLoc(e,loc));
- const genericFresh=basePool.filter(e=>e[6]&&e[6].romance&&
-   (e[6].romance.loc==="any"||(mode==="continue"&&(e[6].romance.loc==="partner"||e[6].romance.loc==="family"))));
  let pool=exactFresh.length?exactFresh
    :exactAny.length?exactAny
-   :genericFresh.length?genericFresh
    :basePool.length?basePool
    :stagePool;
  if(!pool.length)pool=EVENTS.filter(e=>e[1]===G.stage&&(e[2]==="romanceY"||e[2]==="lifeY")&&!(e[6]&&e[6].chainOnly)&&eventEligible(e,S,G.stage,G.round,mode)&&!isParkChildEv(e));
