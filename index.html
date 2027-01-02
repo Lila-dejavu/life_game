@@ -473,7 +473,7 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .sumCard ul{margin:3px 0;padding-left:17px}
 .sumCard li{line-height:1.6;font-size:12.5px}
 .sumCard .attrRow{font-size:12px}
-/* ending upgrade (v0.10.11): hero card, growth timeline, title dex, radar, awards, collapsible details */
+/* ending upgrade (v0.10.12): hero card, growth timeline, title dex, radar, awards, collapsible details */
 .endingHero{display:flex;flex-direction:column;gap:10px}
 .titleBanner{background:linear-gradient(135deg,#fff4d2,#f7d98c);border:2.5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .titleBannerTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -1064,15 +1064,15 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.11",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.12",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.10 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.12 · 1–4 人一起玩 · 事件池 1014 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
  selTitle:"選角色",boy:n=>"男生 "+n,girl:n=>"女生 "+n,namePh:name=>"取個名字（留空就叫"+name+"）",
  startLife:"開始遊戲",
- ageNames:{baby:"嬰兒",preschool:"學齡前",elementary:"小學",middle:"中學",high:"高中",young:"青年",middleaged:"中年",elderly:"老年"},
+ ageNames:{baby:"嬰兒",preschool:"學齡前",elementary:"小學","elementary-early":"小學",middle:"中學",high:"高中",young:"青年",middleaged:"中年",elderly:"老年"},
  jobNames:{doctor:"醫生",nurse:"護理師",police:"警察",firefighter:"消防員",chef:"廚師",teacher:"老師",engineer:"工程師",programmer:"程式設計師",politician:"政治家"},
  round:(r,n)=>"第 "+r+" / "+n+" 回合",
  ageBaby:m=>m<12?m+" 個月大":"1 歲 "+(m-12)+" 個月",
@@ -1127,15 +1127,15 @@ zh:{title:"人生棋盤 v0.10.11",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.11",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.12",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.10 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.12 · 1 à 4 joueurs · 1014 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
  selTitle:"Choisis ton personnage",boy:n=>"Garçon "+n,girl:n=>"Fille "+n,namePh:name=>"Un prénom (sinon : "+name+")",
  startLife:"Commencer le jeu",
- ageNames:{baby:"Bébé",preschool:"Maternelle",elementary:"Primaire",middle:"Collège",high:"Lycée",young:"Jeune adulte",middleaged:"Âge mûr",elderly:"Vieillesse"},
+ ageNames:{baby:"Bébé",preschool:"Maternelle",elementary:"Primaire","elementary-early":"Primaire",middle:"Collège",high:"Lycée",young:"Jeune adulte",middleaged:"Âge mûr",elderly:"Vieillesse"},
  jobNames:{doctor:"Médecin",nurse:"Infirmier",police:"Policier",firefighter:"Pompier",chef:"Chef cuisinier",teacher:"Enseignant",engineer:"Ingénieur",programmer:"Programmeur",politician:"Politicien"},
  round:(r,n)=>"Tour "+r+" / "+n,
  ageBaby:m=>m<12?m+" mois":"1 an et "+(m-12)+" mois",
@@ -3065,7 +3065,7 @@ function normalizePlayer(p,stage){
 }
 function loadSave(){
  try{
-  const g=JSON.parse(storeGet(SAVE_KEY));
+  let g=JSON.parse(storeGet(SAVE_KEY));if(!g){for(const k of ["lifeGameSave","lifeSave","renShengSave"]){try{g=JSON.parse(storeGet(k));}catch(e){}if(g){storeSet(SAVE_KEY,JSON.stringify(g));break;}}}
   if(g&&(g.v===SAVE_VERSION||g.v===7||g.v===6||g.v===5||g.v===4)&&Array.isArray(g.players)&&g.players.length>=1&&g.players.length<=4
      &&stageCfg(g.stage)&&stageCfg(g.stage).rounds&&Array.isArray(g.tiles)){
    scatterSavedTiles(g);g.players.forEach(p=>normalizePlayer(p,g.stage));return g;
@@ -5067,7 +5067,7 @@ function renderSummary(){
  const colon=L==="zh"?"：":" : ";
  /* baby summary shows the standing toddler big (nextAge would jump
     straight to the preschool art and skip her) */
- const nextAge=G.stage==="baby"?"baby":nextKey?stageCfg(nextKey).age:"elderly";
+ const nextAge=G.stage==="baby"?"baby":nextKey?ageKeyFor(nextKey,1):"elderly";
  $("summaryTitle").textContent=G.stage==="old"?t().endingTitle
    :{baby:t().summaryBabyTitle,preschool:t().summaryPreTitle,
      elementary:t().summaryElemTitle}[G.stage]
@@ -5249,7 +5249,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.11 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.12 · 1–4 人一起玩 · 事件池 1014 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5281,7 +5281,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.11 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.12 · 1 à 4 joueurs · 1014 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
