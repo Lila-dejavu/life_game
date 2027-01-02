@@ -1006,28 +1006,28 @@ const STAGES=[
  {key:"elementary",age:"elementary",rounds:36,rep:"girl-1",
   tiles:[...Array(8).fill("schoolY"),...Array(6).fill("schoolB"),...Array(6).fill("hobbyY"),...Array(3).fill("hobbyB"),...Array(8).fill("lifeY"),...Array(5).fill("lifeB")],
   bg:window.ASSETS["inline/board-elementary-bg.webp"],grid:[10,10],cell:96,pawnH:154,defaultK:0.686},
- {key:"middle",age:"middle",rep:"boy-4",rounds:36,grid:[10,10],cell:96,pawnH:154,defaultK:0.66,
+ {key:"middle",age:"middle",rep:"boy-4",rounds:36,grid:[10,10],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{schoolY:10,schoolB:6,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:1,romanceB:1},
   bg:window.ASSETS["inline/board-middle-bg.webp"]},
- {key:"high",age:"high",rep:"girl-5",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
+ {key:"high",age:"high",rep:"girl-5",rounds:42,grid:[11,12],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{schoolY:12,schoolB:7,hobbyY:5,hobbyB:3,lifeY:6,lifeB:4,romanceY:3,romanceB:2},
   bg:window.ASSETS["inline/board-high-bg.webp"]},
- {key:"university",age:"young",rep:"boy-8",rounds:30,grid:[9,8],cell:96,pawnH:154,defaultK:0.652,
+ {key:"university",age:"young",rep:"boy-8",rounds:30,grid:[9,8],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{schoolY:8,schoolB:5,hobbyY:4,hobbyB:2,lifeY:3,lifeB:2,romanceY:4,romanceB:2},
   bg:window.ASSETS["inline/board-university-bg.webp"]},
- {key:"young",age:"young",rep:"girl-3",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
+ {key:"young",age:"young",rep:"girl-3",rounds:42,grid:[11,12],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{workY:12,workB:8,lifeY:8,lifeB:5,romanceY:5,romanceB:4},
   bg:window.ASSETS["inline/board-young-bg.webp"]},
- {key:"family",age:"young",rep:"boy-2",rounds:48,grid:[13,13],cell:96,pawnH:154,defaultK:0.652,
+ {key:"family",age:"young",rep:"boy-2",rounds:48,grid:[13,13],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{workY:10,workB:7,lifeY:14,lifeB:9,romanceY:5,romanceB:3},
   bg:window.ASSETS["inline/board-family-bg.webp"]},
- {key:"middleage",age:"middleaged",rep:"girl-6",rounds:42,grid:[11,12],cell:96,pawnH:154,defaultK:0.652,
+ {key:"middleage",age:"middleaged",rep:"girl-6",rounds:42,grid:[11,12],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{workY:10,workB:7,lifeY:12,lifeB:8,romanceY:3,romanceB:2},
   bg:window.ASSETS["inline/board-middleaged-bg.webp"]},
- {key:"retire",age:"elderly",rep:"boy-5",rounds:30,grid:[9,8],cell:96,pawnH:154,defaultK:0.624,
+ {key:"retire",age:"elderly",rep:"boy-5",rounds:30,grid:[9,8],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{hobbyY:8,hobbyB:4,lifeY:9,lifeB:5,romanceY:2,romanceB:2},
   bg:window.ASSETS["inline/board-elderly-bg.webp"]},
- {key:"old",age:"elderly",rep:"girl-2",rounds:24,grid:[7,7],cell:96,pawnH:154,defaultK:0.62,
+ {key:"old",age:"elderly",rep:"girl-2",rounds:24,grid:[7,7],cell:96,pawnH:188,defaultK:0.72,
   tileCounts:{hobbyY:5,hobbyB:3,lifeY:8,lifeB:5,romanceY:2,romanceB:1},
   bg:window.ASSETS["inline/board-oldage-bg.webp"]}
 ];
@@ -1099,9 +1099,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.18",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.19",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.18 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.19 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1162,9 +1162,9 @@ zh:{title:"人生棋盤 v0.10.18",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.18",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.19",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.18 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.19 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -4180,8 +4180,9 @@ function clampBoardView(){
  const w=cfg.worldW*boardView.k,h=cfg.worldH*boardView.k;
  boardView.x=w<=(sa.right-sa.left)?(sa.left+sa.right-w)/2
    :Math.min(sa.left,Math.max(sa.right-w,boardView.x));
+ const topPad=Math.max(sa.top+24,Math.round(cfg.pawnH*boardView.k*.72));
  boardView.y=h<=(sa.bottom-sa.top)?(sa.top+sa.bottom-h)/2
-   :Math.min(sa.top+24,Math.max(sa.bottom-28-h,boardView.y));
+   :Math.min(topPad,Math.max(sa.bottom-28-h,boardView.y));
 }
 function applyBoardView(anim){
  const scene=$("boardScene");
@@ -5659,7 +5660,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.18 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.19 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5694,7 +5695,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.18 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.19 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
