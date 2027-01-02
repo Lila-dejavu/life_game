@@ -390,6 +390,7 @@ h2{font-size:17px;margin:2px 0 8px;flex:0 0 auto}
 .choiceBtn.sickBlocked{opacity:.55;background:rgba(238,238,230,.95)}
 .choiceBtn .sickNote{display:block;font-size:12px;color:var(--sig);font-weight:700;margin-top:2px}
 .sickBadge{display:inline-block;background:var(--sig);color:#fff;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
+.statusBadge{display:inline-block;background:#5b3a6e;color:#fff8e7;border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:1px}
 #resultWrap{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
 #resultText{font-size:15px;line-height:1.55;background:rgba(255,250,235,.97);border:2.5px solid var(--line);border-radius:12px;padding:10px 14px}
 .fxList{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
@@ -1123,12 +1124,12 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.27",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"速度 1x",cpuFast:"速度 2x",cpuFastAria:"調整擲骰、移動與文字速度",
+zh:{title:"人生棋盤 v0.10.28",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"速度 1x",cpuFast:"速度 2x",cpuFastAria:"調整擲骰、移動與文字速度",
  moveSpdLabel:"擲骰與移動速度（玩家＋電腦）",moveSpdOpts:[["1","正常 1x"],["2","快速 2x"],["3","極速 3x"]],
  textSpdLabel:"文字顯示速度",textSpdOpts:[["slow","慢"],["normal","中"],["fast","快"],["instant","立即"]],
  speedBtnFmt:s=>"速度 "+s+"x",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.27 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.28 · 1–4 人一起玩 · 事件池 1188 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1189,12 +1190,12 @@ zh:{title:"人生棋盤 v0.10.27",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.27",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Vitesse 1x",cpuFast:"Vitesse 2x",cpuFastAria:"Régler la vitesse des dés, déplacements et textes",
+fr:{title:"Le plateau de la vie v0.10.28",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Vitesse 1x",cpuFast:"Vitesse 2x",cpuFastAria:"Régler la vitesse des dés, déplacements et textes",
  moveSpdLabel:"Dés & déplacement (joueurs + ordi)",moveSpdOpts:[["1","1x"],["2","2x"],["3","3x"]],
  textSpdLabel:"Vitesse du texte",textSpdOpts:[["slow","Lent"],["normal","Moyen"],["fast","Rapide"],["instant","Direct"]],
  speedBtnFmt:s=>"Vitesse "+s+"x",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.27 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.28 · 1 à 4 joueurs · 1188 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -1698,7 +1699,7 @@ const EVENTS_FUTURE=[
  ["h-ry4","high","romanceY",["公園晨跑的相遇","La rencontre au jogging du matin"],["公園晨跑，{name}常遇到同一個人。","Jogging au parc, {name} rencontre souvent la même personne."],[["跟對方打招呼一起跑","Saluer et courir ensemble","兩人一起跑，聊很多。","Ils courent ensemble et parlent beaucoup.","stamina+1,charm+1,mood+1","friend+3","sport"],["比賽誰跑得快","Faire une course","比賽開心，輸贏不重要。","Course joyeuse, gagner ou perdre peu importe.","stamina+1,mood+2","friend+1","brave"],["跑完一起吃早餐","Petit déjeuner ensemble après la course","早餐聊天，感情變好。","Petit déjeuner et discussion, liens renforcés.","stamina+1,charm+1","family+1,friend+2","social"]],{"scene":"park","tag":"comfort","cast":"all","romance":{"loc":"park","meet":["sport","nature","gentle"]}}],
  ["h-ry5","high","romanceY",["麵包店的店員","La vendeuse de la boulangerie"],["麵包店店員記得{name}喜歡的可頌。","La vendeuse de la boulangerie retient le croissant préféré de {name}."],[["謝謝她記得","La remercier de s'en souvenir","她笑了，說常客都記得。","Elle sourit et dit qu'elle retient tous les habitués.","charm+1,mood+2","friend+1","gentle"],["問她推薦新麵包","Demander sa recommandation","她推薦新麵包，很好吃。","Elle recommande un nouveau pain, délicieux.","mood+1","friend+2","curious"],["買麵包請她吃","Lui offrir un pain","她驚訝開心，說謝謝。","Surprise et contente, elle dit merci.","moral+1,mood+1,money-5","friend+1","brave"]],{"scene":"bakery","tag":"comfort","cast":"all","romance":{"loc":"bakery","meet":["gentle","craft","social"]}}],
  ["h-ry6","high","romanceY",["火車上的鄰座","Le voisin de train"],["火車上{name}鄰座看同一本書，兩人聊起來。","Dans le train, le voisin de {name} lit le même livre, ils discutent."],[["聊書的內容","Parler du livre","聊書聊得很開心，車程一下就過去。","Discussion joyeuse sur le livre, trajet vite passé.","intel+1,mood+1","friend+1","language"],["交換聯絡方式","Échanger leurs coordonnées","對方答應，他期待再聯絡。","L'autre accepte, il a hâte de recontacter.","charm+1,mood+2","family+1,friend+2","brave"],["約下次一起去書店","Proposer d'aller en librairie ensemble","對方開心答應，他很期待。","L'autre accepte avec joie, il a hâte.","charm+1,mood+3","friend+2","social"]],{"scene":"station","tag":"comfort","cast":"all","romance":{"loc":"station","meet":["language","explore","calm"]}}],
- ["h-ry7","high","romanceY",["市集的攤主女兒兒子","L'enfant du vendeur du marché"],["市集攤主的孩子幫忙賣東西，{name}常去買。","L'enfant du vendeur aide au marché, {name} y va souvent."],[["跟他聊天買東西","Discuter et acheter","聊很多，買的東西也多。","Longue discussion, beaucoup d'achats.","charm+1,mood+1,money-15","friend+2","social"],["幫忙搬貨","Aider à porter les marchandises","他幫忙搬貨，對方謝謝他。","Il aide à porter, l'autre le remercie.","stamina+1,moral+1","friend+2","gentle"],["約收攤後一起逛市集","Proposer de flâner après la fermeture","對方答應，兩人逛市集很開心。","L'autre accepte, flânerie joyeuse au marché.","charm+1,mood+1","friend+1","brave"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
+ ["h-ry7","high","romanceY",["市集裡的微笑","Le sourire du marché"],["週末市集的水果攤前，對方偷偷多塞了一顆最甜的草莓給{name}，還紅著臉移開視線。","Devant l'étal de fruits du marché, l'autre glisse en secret la plus douce fraise à {name} en rougissant."],[["微笑接過草莓，約他放學後再聊","Accepter la fraise avec un sourire et lui proposer de se revoir","對方眼睛一亮點點頭，兩人約好下課一起走去市集。","Son regard s'illumine ; ils se promettent de se retrouver après les cours.","charm+1,mood+2","friend+2","social"],["偷偷買杯熱可可回送給對方","Lui offrir un chocolat chaud en retour","遞出杯子時手指輕輕碰到，兩個人都忍不住笑出聲。","Leurs doigts s'effleurent en échangeant la tasse, et tous deux rient doucement.","moral+1,mood+2,money-10","friend+2","gentle"],["約收攤後沿著黃昏小路一起散步","Proposer une promenade au crépuscule après le marché","夕陽把影子拉得長長的，兩人並肩走著心裡暖暖的。","Sous le soleil couchant, ils marchent côte à côte, le cœur léger.","charm+1,mood+2","friend+2","brave"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
  ["h-ry8","high","romanceY",["操場邊的加油聲","Les encouragements au bord du terrain"],["比賽時{name}聽到有人大聲幫他加油。","En match, {name} entend quelqu'un l'encourager fort."],[["比賽後去謝謝他","Aller le remercier après le match","對方笑了，說你打得很好。","L'autre sourit et dit que tu as bien joué.","charm+1,mood+2","friend+1","gentle"],["邀他下次來看比賽","L'inviter au prochain match","對方答應，他比賽更有動力。","L'autre accepte, plus de motivation en match.","charm+1,mood+1","friend+2","brave"],["請他喝飲料","Lui offrir une boisson","兩人喝飲料聊天，感情變好。","Boissons et discussion, liens renforcés.","moral+1,mood+1,money-6","friend+2","social"]],{"scene":"sportsground","tag":"comfort","cast":"all","romance":{"loc":"school","meet":["sport","perform","social"]}}],
  ["h-ry9","high","romanceY",["還書時的巧遇","La rencontre au retour de livre"],["還書時{name}遇到借同一本書的人。","Au retour de livre, {name} rencontre quelqu'un qui emprunte le même."],[["推薦書的精彩部分","Recommander les meilleurs passages","對方聽得入迷，說謝謝推薦。","L'autre écoute fasciné et remercie pour la recommandation.","charm+1,mood+3","friend+1","language"],["問對方喜歡什麼書","Demander ses livres préférés","聊書聊很久，發現品味相同。","Longue discussion sur les livres, goûts communs.","intel+1,mood+1","friend+2","social"],["約讀書會","Proposer un club de lecture","對方答應，他期待讀書會。","L'autre accepte, il a hâte au club de lecture.","charm+1,mood+2","family+1,friend+1","brave"]],{"scene":"library","tag":"comfort","cast":"all","romance":{"loc":"library","meet":["language","calm","curious"]}}],
  ["h-rb1","high","romanceB",["告白被拒絕","La déclaration refusée"],["畢業前告白被拒絕，他在走廊站了很久才走回教室。","Aveu refusé avant la fin du lycée, il reste longtemps dans le couloir."],[["笑著說沒關係","Sourire et dire que ça va","他笑著說沒關係，但回家哭了幾天不想去咖啡館。","Il sourit, mais pleure à la maison et évite le café plusieurs jours.","charm+1,mood-1","friend+1","brave"],["躲著對方","Éviter l'autre","他躲著對方，心情差上課分心。","Il évite l'autre, triste et distrait en cours.","charm-1","friend-1","shy"],["跟朋友訴苦","Se confier à un ami","朋友安慰他，但心裡難過不敢再喜歡人。","Son ami le console, mais triste sans oser aimer à nouveau.","mood-2","friend+2","gentle"]],{"scene":"cafe","tag":"scared","cast":"all","romance":{"loc":"any","meet":[]}}],
@@ -1750,9 +1751,9 @@ const EVENTS_FUTURE=[
  ["u-sy12","university","schoolY",["獎學金申請成功","La bourse obtenue"],["獎學金申請成功，{name}很開心。","Bourse obtenue, {name} très content. Il réfléchit, puis décide de commencer par ce qu'il peut faire."],[["謝謝教授推薦","Remercier le prof pour la recommandation","教授說他值得，心裡暖暖的。","Le prof dit qu'il le mérite, cœur chaud.","charm+1,mood+2,money+500","","gentle"],["每月固定存一筆，照計畫執行","Épargner chaque mois et suivre le plan","他每月固定存一筆，幾個月後真的存到了，心裡踏實。","Il épargne chaque mois ; quelques mois plus tard, la somme est là, et il se sent tranquille.","grit+1,mood+1,money+500","","calm"],["請客找同學吃頓好料一起慶祝","Inviter ses camarades à bien manger pour fêter ça","他請客陪一起熬夜讀書的同學吃飯，大家分享喜悅超開心。","Il invite ses camarades de révision à fêter la bourse ensemble dans la joie.","moral+1,mood+1,money+500","","perform"]],{"scene":"uni-classroom","tag":"success"}],
  ["u-sy13","university","schoolY",["交換學生申請","La demande d'échange"],["交換學生申請，{name}準備資料。","Demande d'échange, {name} prépare les documents."],[["認真準備申請資料","Préparer sérieusement les documents","資料完整，收到錄取通知。","Documents complets, admission reçue.","grit+1","friend+2","stubborn"],["學交換國語言","Apprendre la langue du pays d'échange","語言進步，能簡單對話。","Langue progresse, conversations simples possibles.","intel+1,mood+1","","language"],["每天固定練習外語口說，為出國做準備","Pratiquer la langue chaque jour pour se préparer","他每天堅持練習聽說，對即將到來的交換生活充滿信心。","Il pratique la langue chaque jour et aborde son échange avec confiance.","grit+1,mood+1","friend+1","social"]],{"scene":"library","tag":"study"}],
  ["u-sy14","university","schoolY",["畢業典禮準備","Préparer la remise des diplômes"],["畢業典禮準備，{name}試穿學士服。","Préparation de la remise des diplômes, {name} essaie sa toge."],[["幫忙搬椅子佈置典禮會場活動身體","Aider à installer les chaises de la cérémonie","他幫忙搬運器材和排椅子，流了點汗但會場看起來超氣派。","Il aide à installer la salle ; un peu en sueur, mais tout est superbe.","stamina+1,health+2,mood+1","friend+2","social"],["幫忙佈置會場","Aider à décorer la salle","會場佈置漂亮，老師誇獎。","Salle décorée magnifiquement, prof félicite.","moral+1","friend+1","art"],["邀同班同學一起合影聊天留念","Inviter la promo à discuter et prendre des photos","大家笑著聊天拍了好多合照，約好畢業後也要常聯絡。","Ils rient, discutent et prennent plein de photos en promettant de rester en contact.","charm+1,mood+1","friend+1","language"]],{"scene":"uni-yard","tag":"comfort"}],
- ["u-sy15","university","schoolY",["補習班重考準備","Préparer le redoublement en prépa"],["補習班重考，{name}每天早起讀書。","Prépa pour repasser l'examen, {name} se lève tôt chaque jour pour étudier."],[["照計畫每天讀","Réviser chaque jour selon le plan","照計畫讀，進步看得見。","Plan suivi, progrès visibles.","intel+1,grit+1","","stubborn"],["跟同學組讀書會","Former un groupe de révision","讀書會互相教，效率高。","Apprentissage mutuel, efficacité haute.","intel+1","friend+1","social"],["問老師弱科問題","Poser des questions sur ses matières faibles","老師耐心講，弱科進步。","Prof explique patiemment, matières faibles progressent.","intel+1,mood+1","","curious"]],{"scene":"job-cram-a","tag":"study","job":"cram"}],
- ["u-sy16","university","schoolY",["補習班同學互相打氣","Encouragements entre camarades de prépa"],["補習班同學互相打氣，{name}覺得不孤單。","Encouragements entre camarades de prépa, {name} ne se sent pas seul."],[["跟同學分享讀書方法","Partager ses méthodes de révision","方法分享，大家進步。","Méthodes partagées, tout le monde progresse.","intel+1","friend+2","gentle"],["休息時聊天放鬆","Discuter pendant la pause","聊天放鬆，精神恢復。","Discussion relaxante, énergie retrouvée.","charm+1,mood+2","friend+2","social"],["約好一起考上","Se promettre de réussir ensemble","約好一起考上，動力十足。","Promesse de réussir ensemble, pleine motivation.","charm+1,mood+1","friend+3","brave"]],{"scene":"job-cram-b","tag":"comfort","cast":"all","job":"cram"}],
- ["u-sy17","university","schoolY",["重考模擬考進步","Progrès à l'examen blanc de prépa"],["補習班模擬考進步，{name}更有信心。","Progrès à l'examen blanc de prépa, {name} plus confiant."],[["檢討錯題繼續努力","Analyser les erreurs et continuer","檢討錯題，知道怎麼再進步。","Erreurs analysées, sait comment progresser.","intel+1","","stubborn"],["把整理好的錯題筆記分享給戰友一起複習","Partager ses fiches d'erreurs avec un camarade","他把重點整理好借同學一起看，互相鼓勵讓兩個人都更有把握。","Il partage ses fiches de révision avec un camarade ; ils s'encouragent mutuellement.","moral+1,mood+1","friend+2","social"],["留下來陪考得不理想的同學一起複習","Rester réviser avec un camarade déçu","他耐心地陪同學一題一題弄懂，同學感動得說謝謝。","Il reste patiemment réviser avec son camarade, qui le remercie chaleureusement.","moral+1,mood+2","","gentle"]],{"scene":"job-cram-a","tag":"success","job":"cram"}],
+ ["u-sy15","university","schoolY",["補習班重考準備","Préparer le redoublement en prépa"],["補習班重考，{name}每天早起讀書。","Prépa pour repasser l'examen, {name} se lève tôt chaque jour pour étudier."],[["照計畫每天讀","Réviser chaque jour selon le plan","照計畫讀，進步看得見。","Plan suivi, progrès visibles.","intel+2,grit+1","","stubborn"],["跟同學組讀書會","Former un groupe de révision","讀書會互相教，效率高。","Apprentissage mutuel, efficacité haute.","intel+2","friend+1","social"],["問老師弱科問題","Poser des questions sur ses matières faibles","老師耐心講，弱科進步。","Prof explique patiemment, matières faibles progressent.","intel+2,mood+1","","curious"]],{"scene":"job-cram-a","tag":"study","job":"cram"}],
+ ["u-sy16","university","schoolY",["補習班同學互相打氣","Encouragements entre camarades de prépa"],["補習班同學互相打氣，{name}覺得不孤單。","Encouragements entre camarades de prépa, {name} ne se sent pas seul."],[["跟同學分享讀書方法","Partager ses méthodes de révision","方法分享，大家進步。","Méthodes partagées, tout le monde progresse.","intel+2","friend+2","gentle"],["休息時聊天放鬆","Discuter pendant la pause","聊天放鬆，精神恢復。","Discussion relaxante, énergie retrouvée.","charm+1,mood+2","friend+2","social"],["約好一起考上","Se promettre de réussir ensemble","約好一起考上，動力十足。","Promesse de réussir ensemble, pleine motivation.","grit+2,mood+1","friend+3","brave"]],{"scene":"job-cram-b","tag":"comfort","cast":"all","job":"cram"}],
+ ["u-sy17","university","schoolY",["重考模擬考進步","Progrès à l'examen blanc de prépa"],["補習班模擬考進步，{name}更有信心。","Progrès à l'examen blanc de prépa, {name} plus confiant."],[["檢討錯題繼續努力","Analyser les erreurs et continuer","檢討錯題，知道怎麼再進步。","Erreurs analysées, sait comment progresser.","intel+2,grit+1","","stubborn"],["把整理好的錯題筆記分享給戰友一起複習","Partager ses fiches d'erreurs avec un camarade","他把重點整理好借同學一起看，互相鼓勵讓兩個人都更有把握。","Il partage ses fiches de révision avec un camarade ; ils s'encouragent mutuellement.","intel+1,moral+1,mood+1","friend+2","social"],["留下來陪考得不理想的同學一起複習","Rester réviser avec un camarade déçu","他耐心地陪同學一題一題弄懂，同學感動得說謝謝。","Il reste patiemment réviser avec son camarade, qui le remercie chaleureusement.","grit+1,moral+1,mood+2","friend+2","gentle"]],{"scene":"job-cram-a","tag":"success","job":"cram"}],
  ["u-sy18","university","schoolY",["專題研究發表","Présentation de recherche"],["專題研究發表，{name}講得很流暢。","Présentation de recherche, {name} parle avec fluidité."],[["自信發表完","Présenter avec confiance","發表成功，教授誇獎。","Présentation réussie, prof félicite.","intel+1,mood+2","","perform"],["把研究資料整理好分享給學弟妹參考","Partager ses notes de recherche aux plus jeunes","他用心把文獻和筆記整理好交給學弟妹，大家都說幫了大忙。","Il transmet ses notes bien classées aux plus jeunes, qui le remercient.","moral+1,mood+1","","curious"],["跟同學交流研究","Échanger les recherches avec des camarades","交流心得，學到很多。","Échange d'expériences, beaucoup appris.","charm+1","friend+1","social"]],{"scene":"uni-classroom","tag":"study"}],
  ["u-ch1","university","schoolY",["咖啡館打工","Petit boulot au café"],["咖啡館打工，{name}學做咖啡招呼客人。","Petit boulot au café, {name} apprend le café et l'accueil des clients."],[["學拉花做咖啡","Apprendre le latte art","拉花成功，客人誇獎。","Latte art réussi, clients louent.","intel+1,money+60","","craft"],["熱情招呼客人","Accueillir les clients avec enthousiasme","客人喜歡他，常來光顧。","Les clients l'aiment et reviennent souvent.","charm+1,mood+1,money+55","","social"],["存打工錢","Économiser l'argent du petit boulot","存錢心裡踏實，有目標。","Économies, esprit tranquille, objectif en tête.","grit+1,mood+1,money+50","","calm"]],{"scene":"cafe","tag":"daily","chain":{"root":"money","step":3},"chainOnly":true}],
  ["u-ch3","university","schoolB",["論文寫不出來","Le mémoire bloqué"],["論文寫不出來，{name}盯著空白頁面。事情不如預期，他站在原地想了想該怎麼辦。","Mémoire bloqué, {name} regarde la page blanche."],[["先寫大綱再填內容","Écrire le plan puis remplir","大綱寫好慢慢填，但進度落後焦慮睡不好。","Plan écrit, remplissage lent, mais retard anxieux, mauvaise nuit.","intel+1,health-2","","stubborn"],["問教授怎麼突破","Demander au prof comment débloquer","教授給建議，但心裡還是沒信心不敢寫。","Conseils du prof, mais sans confiance il n'ose plus écrire.","","","social"],["跟同學討論論文","Discuter du mémoire avec des camarades","討論出想法，但同學進度快他更焦慮。","Idées trouvées, mais camarades plus rapides, plus anxieux.","intel+1,mood-1","friend+1","social"]],{"scene":"uni-classroom","tag":"fail","chain":{"root":"thesis","step":2,"next":"u-ch4","after":8},"chainOnly":true}],
@@ -1788,7 +1789,7 @@ const EVENTS_FUTURE=[
  ["u-ry4","university","romanceY",["公園晨跑","Jogging universitaire"],["公園晨跑{name}常遇到同一個人。","Jogging au parc, {name} rencontre souvent la même personne."],[["一起跑步聊天","Courir ensemble en discutant","一起跑聊很多，感情變好。","Course ensemble, longue discussion, liens renforcés.","stamina+1,charm+1,health+4","friend+1","sport"],["比賽誰跑得快","Course de vitesse","比賽開心，輸贏不重要。","Course joyeuse, résultat peu importe.","stamina+1,mood+1","friend+1","brave"],["跑完一起吃早餐","Petit déjeuner ensemble","早餐聊天，感情更好。","Petit déjeuner et discussion, liens renforcés.","stamina+1,charm+1","friend+2","social"]],{"scene":"park","tag":"comfort","cast":"all","romance":{"loc":"park","meet":["sport","nature","gentle"]}}],
  ["u-ry5","university","romanceY",["麵包店的巧遇","Rencontre à la boulangerie universitaire"],["麵包店{name}買最後一個可頌，後面的人嘆氣。","À la boulangerie, {name} achète le dernier croissant, soupir derrière."],[["分一半給對方","Partager en deux","對方驚訝笑了，說下次請你。","Surpris et souriant, la prochaine fois c'est pour moi.","moral+1","friend+1","gentle"],["讓給對方買別的","Le lui laisser","對方謝謝，聊起喜歡的麵包。","Remerciement, discussion pains préférés.","moral+1,mood+1","friend+2","calm"],["笑著說這家最好吃","Dire que c'est le meilleur","對方同意，約下次一起排隊。","Accord, rendez-vous dans la file.","charm+1,mood+1","friend+1","social"]],{"scene":"bakery","tag":"comfort","cast":"all","romance":{"loc":"bakery","meet":["gentle","craft","social"]}}],
  ["u-ry6","university","romanceY",["火車鄰座","Voisin de train universitaire"],["火車鄰座看同一本書，聊起來。","Voisin de train lit le même livre, discussion."],[["聊書的內容","Parler du livre","聊書開心，車程一下就過去。","Discussion joyeuse, trajet vite passé.","intel+1,mood+1","friend+1","language"],["交換聯絡方式","Échanger les coordonnées","對方答應，期待再聯絡。","L'autre accepte, hâte de recontacter.","charm+1,mood+2","friend+2","brave"],["約一起去書店","Aller en librairie ensemble","對方答應，很期待。","L'autre accepte, grande hâte.","charm+1,mood+3","family-1,friend+2","social"]],{"scene":"station","tag":"comfort","cast":"all","romance":{"loc":"station","meet":["language","explore","calm"]}}],
- ["u-ry7","university","romanceY",["市集攤主孩子","Enfant du vendeur universitaire"],["市集攤主孩子幫忙，{name}常去買。","Enfant du vendeur aide au marché, {name} y va souvent."],[["聊天買東西","Discuter et acheter","聊很多，買的也多。","Longue discussion, beaucoup d'achats.","mood+1,money-20","friend+1","social"],["幫忙搬貨","Aider à porter","幫忙搬貨，對方謝謝。","Aide à porter, remerciement.","stamina+1,moral+1","friend+2","gentle"],["約收攤後逛市集","Flâner après la fermeture","對方答應，逛市集開心。","L'autre accepte, flânerie joyeuse.","charm+1","friend+1","brave"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
+ ["u-ry7","university","romanceY",["週末市集的默契","Complicité au marché"],["在週末市集的二手花攤前，{name}和對方同時伸手拿同一束乾燥花，四目相對笑了出來。","Au marché du week-end, {name} et l'autre tendent la main vers le même bouquet ; leurs regards se croisent avec un sourire."],[["笑著把花讓給對方，順勢聊起喜歡的花","Laisser le bouquet en souriant et parler de fleurs","兩人越聊越投機，不知不覺在花攤前站了半小時。","La conversation file si bien qu'ils restent une demi-heure devant l'étal.","charm+1,mood+2","friend+2","gentle"],["買下兩小束花，把其中一束送給對方","Acheter deux petits bouquets et lui en offrir un","對方驚喜地接過花，臉頰微紅地說會好好擺在書桌前。","L'autre accepte le bouquet en rougissant et promet de le garder sur son bureau.","moral+1,mood+2,money-15","friend+2","brave"],["約對方一起逛完市集喝杯咖啡","Proposer de finir le marché ensemble autour d'un café","兩人並肩穿過熱鬧的攤位，覺得週末變得特別閃亮。","Ils arpentent les allées côte à côte ; le week-end s'illumine d'un coup.","charm+1,mood+2,money-12","friend+2","social"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
  ["u-ry8","university","romanceY",["校園祭的相遇","Rencontre à la fête du campus"],["校園祭{name}攤位來了客人，聊得很開心。","Fête du campus, un client au stand de {name}, discussion joyeuse."],[["熱情介紹攤位食物","Présenter la nourriture avec enthousiasme","客人喜歡，買很多還聊天。","Client aime, achète beaucoup et discute.","charm+1,mood+2","friend+1","social"],["請客人試吃","Faire goûter","試吃好吃，客人誇獎。","Dégustation délicieuse, client loue.","moral+1,mood+1","friend+1","gentle"],["約校園祭後一起逛","Flâner ensemble après la fête","對方答應，期待一起逛。","L'autre accepte, hâte de flâner ensemble.","charm+1,mood+1","friend+2","brave"]],{"scene":"uni-yard","tag":"comfort","cast":"all","romance":{"loc":"school","meet":["social","craft","perform"]}}],
  ["u-ry9","university","romanceY",["宿舍鄰居","Voisin de dortoir"],["宿舍鄰居常在走廊遇到{name}，開始聊天。","Voisin de dortoir rencontre souvent {name} dans le couloir, discussion."],[["一起煮晚餐","Cuisiner le dîner ensemble","煮晚餐聊天，感情變好。","Dîner ensemble, liens renforcés.","charm+1","friend+2","craft"],["借東西互相幫忙","S'entraider en se prêtant des choses","互相幫忙，鄰居感情好。","Entraide, bonne relation de voisinage.","","friend+3","gentle"],["約週末一起出去玩","Sortir ensemble le week-end","對方答應，期待週末。","L'autre accepte, hâte au week-end.","charm+1,mood+1","friend+1","brave"]],{"scene":"dorm","tag":"comfort","cast":"all","romance":{"loc":"dorm","meet":["calm","craft","social"]}}],
  ["u-ry10","university","romanceY",["還書巧遇","Rencontre au retour de livre universitaire"],["還書時遇到借同一本書的人。","Au retour, rencontre avec quelqu'un qui emprunte le même livre."],[["推薦精彩部分","Recommander les meilleurs passages","對方聽入迷，謝謝推薦。","Écoute fascinée, remerciement.","charm+1,mood+1","family+1,friend+1","language"],["問喜歡什麼書","Demander ses livres préférés","聊書很久，品味相同。","Longue discussion, goûts communs.","mood+2","family+2,friend+1","social"],["約讀書會","Proposer un club de lecture","對方答應，期待讀書會。","L'autre accepte, hâte au club.","charm+1,mood+3","friend+1","brave"]],{"scene":"library","tag":"comfort","cast":"all","romance":{"loc":"library","meet":["language","calm","curious"]}}],
@@ -1873,7 +1874,7 @@ const EVENTS_FUTURE=[
  ["y-ry3","young","romanceY",["公園的狗","Chien au parc"],["公園遇到一隻狗，主人跑過來道歉。","Au parc, chien rencontré, maître arrive en s'excusant."],[["摸摸狗說沒關係","Caresser le chien","狗很親人，主人介紹名字。","Chien affectueux, maître présente son nom.","moral+1,mood+1","friend+1","gentle"],["跟主人聊狗","Parler du chien","聊狗的事，都喜歡動物。","Discussion chien, amour des animaux commun.","charm+1,mood+2","family-1,friend+1","social"],["約下次一起遛狗","Promener le chien ensemble","對方答應，期待週末。","L'autre accepte, hâte au week-end.","charm+1,mood+1","family-1,friend+2","brave"]],{"scene":"park","tag":"comfort","romance":{"loc":"park","meet":["nature","gentle","sport"]}}],
  ["y-ry4","young","romanceY",["麵包店巧遇","Rencontre à la boulangerie"],["麵包店買最後一個可頌，後面的人嘆氣。","Dernier croissant acheté, soupir derrière. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["分一半給對方","Partager en deux","對方驚訝笑了，說下次請你。","Surpris et souriant, la prochaine fois pour moi.","moral+1","friend+1","gentle"],["讓給對方買別的","Le lui laisser","對方謝謝，聊起喜歡的麵包。","Remerciement, discussion pains préférés.","moral+1,mood+1","friend+2","calm"],["笑著說這家最好吃","Dire que c'est le meilleur","對方同意，約下次一起排隊。","Accord, rendez-vous dans la file.","charm+1,mood+1","friend+1","social"]],{"scene":"bakery","tag":"comfort","romance":{"loc":"bakery","meet":["gentle","craft","social"]}}],
  ["y-ry5","young","romanceY",["月台共傘","Parapluie partagé"],["下雨月台，看到沒帶傘的人站在雨裡。","Pluie au quai, personne sans parapluie sous la pluie."],[["把傘分一半過去","Partager le parapluie","共傘等車，聊起工作生活。","Parapluie partagé, discussion travail et vie.","moral+1,mood+2","family+1,friend+1","gentle"],["借他自己的傘跑去車站","Prêter son parapluie et courir","淋雨跑，對方追上來說一起走。","Course sous la pluie, autre rattrape pour marcher ensemble.","stamina+1,moral+1","friend+1","brave"],["站在他旁邊擋雨","Protéger de la pluie à côté","對方發現了，笑著說謝謝。","Découverte, merci en souriant.","moral+1,mood+3","friend+1","shy"]],{"scene":"station","tag":"comfort","cast":"all","romance":{"loc":"station","meet":["calm","language","explore"]}}],
- ["y-ry6","young","romanceY",["市集攤主孩子","Enfant du vendeur"],["市集攤主孩子幫忙，常去買東西。","Enfant du vendeur aide, achats fréquents. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["逛完整個市集再繞去買對方推薦的點心","Faire tout le tour du marché à pied","他逛遍市集走了一大圈活動身體，又回來找對方聊天買點心。","Il parcourt tout le marché à pied avant de revenir acheter la spécialité recommandée.","stamina+1,health+2,mood+1,money-25","friend+1","social"],["幫忙搬貨","Aider à porter","幫忙搬貨，對方謝謝。","Aide à porter, remerciement.","stamina+1,moral+1","friend+2","gentle"],["約收攤後逛市集","Flâner après la fermeture","對方答應，逛市集開心。","L'autre accepte, flânerie joyeuse.","charm+1","friend+1","brave"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
+ ["y-ry6","young","romanceY",["花攤旁的悸動","Émoi au marché"],["假日市集的烘焙與花攤之間，{name}在人群裡一眼就看見那個總是帶著溫柔笑容的身影。","Entre les étals du marché, {name} repère aussitôt ce sourire chaleureux au milieu de la foule."],[["買一束小花走上前自然搭話","Acheter un petit bouquet et aller lui parler","對方看到他時眼睛彎成月牙，兩人約好一起吃早午餐。","Ses yeux pétillent en le voyant ; ils décident de bruncher ensemble.","charm+1,mood+2,money-20","friend+2","brave"],["幫對方挑好剛出爐的可頌並留下一張小紙條","Choisir un croissant chaud avec un petit mot","對方讀完紙條笑得特別甜，馬上追上來想多聊一會兒。","En lisant le mot, l'autre sourit tendrement et le rattrape aussitôt.","moral+1,mood+2,money-15","friend+2","gentle"],["並肩慢慢逛完整個市集聊近況","Flâner ensemble dans tout le marché en discutant","微風裡兩人的肩膀偶爾輕輕碰在一起，心裡小鹿亂撞。","Dans la brise, leurs épaules s'effleurent doucement ; son cœur bat la chamade.","stamina+1,health+2,mood+2","friend+2","social"]],{"scene":"market","tag":"comfort","cast":"all","romance":{"loc":"market","meet":["social","craft","nature"]}}],
  ["y-ry7","young","romanceY",["興趣社團夥伴","Partenaire de club"],["興趣社團夥伴默契很好。","Partenaire de club en grande complicité. Le cœur un peu chaud, il veut bien faire passer ce sentiment."],[["一起練習互相幫忙","S'entraîner et s'entraider","練習順利，感情變好。","Entraînement fluide, liens renforcés.","moral+1","friend+2","gentle"],["練習後一起吃飯","Manger ensemble après","吃飯聊天，聊很多。","Repas et longue discussion.","charm+1,money-20","friend+2","social"],["約週末一起出去玩","Sortir le week-end ensemble","對方答應，期待週末。","L'autre accepte, hâte au week-end.","charm+1,mood+1","friend+1","brave"]],{"scene":"club-room","tag":"comfort","cast":"all","romance":{"loc":"club","meet":["music","sport","craft","perform"]}}],
  ["y-ry8","young","romanceY",["健身房的相遇","Rencontre à la salle de sport"],["健身房常遇到同一個人一起運動。","À la salle de sport, même personne souvent pour s'entraîner."],[["一起運動互相鼓勵","S'entraîner et s'encourager","運動順利，感情變好。","Entraînement fluide, liens renforcés.","stamina+1,moral+1,health+4,mood+1","friend+1","sport"],["請教運動技巧","Demander des techniques","技巧學會，運動更有效。","Techniques apprises, entraînement plus efficace.","intel+1,stamina+1,mood+1","friend+1","curious"],["運動後一起喝果汁","Jus ensemble après le sport","喝果汁聊天，感情更好。","Jus et discussion, liens renforcés.","stamina+1,charm+1,mood+1,money-12","friend+2","social"]],{"scene":"gym","tag":"comfort","cast":"all","romance":{"loc":"gym","meet":["sport","brave","gentle"]}}],
  ["y-ry9","young","romanceY",["同事變朋友","Collègue devenu ami"],["同事跟{name}默契很好，常一起吃午餐。","Collègue en grande complicité, déjeuners fréquents ensemble."],[["一起吃午餐聊天","Déjeuner et discuter","午餐聊天，感情變好。","Déjeuner et discussion, liens renforcés.","charm+1,mood+1,money-18","friend+2","social"],["工作互相幫忙","S'entraider au travail","互相幫忙，工作順利。","Entraide, travail fluide.","moral+1","friend+2","gentle"],["約下班後一起出去玩","Sortir après le travail","對方答應，期待下班。","L'autre accepte, hâte à la fin du travail.","charm+1,mood+1","friend+1","brave"]],{"scene":"office","tag":"comfort","cast":"all","romance":{"loc":"work","meet":["social","craft","calm"]}}],
@@ -2458,7 +2459,11 @@ const EVENTS_FUTURE=[
  ["u-crm1","university","schoolY",["補習班模考大躍進","Grand bond à l'examen blanc de prépa"],["重考班最新一次全真模擬考放榜，{name}的總分一口氣衝進前十名！","Les résultats de l'examen blanc tombent : {name} entre soudain dans le top dix !"],[["趁熱打鐵把錯題再研究透徹","Analyser tout de suite les dernières erreurs","把最後幾處盲點補齊，對正式考試更有把握。","Les derniers points faibles corrigés, la confiance monte en flèche.","intel+1,mood+2","","curious"],["跟補習班戰友分享筆記互相打氣","Partager ses fiches et encourager ses camarades","大家互相加油，整個教室充滿正向能量。","Tout le groupe s'encourage dans une belle solidarité.","moral+1,mood+2","friend+2","gentle"],["堅持維持原本作息不因高分鬆懈","Garder le même rythme de travail sans se relâcher","穩紮穩打繼續往前，老師誇他心態最成熟。","Le professeur salue sa maturité et sa constance.","grit+1,mood+2","","stubborn"]],{"scene":"job-cram-a","tag":"success","job":"cram"}],
  ["u-crm2","university","schoolY",["補習班戰友組讀書會","Groupe de révision en classe prépa"],["幾個重考班同學約好每週三晚間互相抽問考點，邀{name}一起加入。","Des camarades de prépa proposent un groupe de révision chaque mercredi soir à {name}."],[["輪流上台講解難題順便檢驗理解度","Expliquer les notions difficiles à tour de rôle","教別人一次比自己讀三遍記得還牢。","Expliquer aux autres grave encore mieux les notions en mémoire.","intel+1,mood+2","friend+2","curious"],["讀書前先陪戰友在校園散步放鬆","Marcher un peu sur le campus avec le groupe avant de réviser","活動筋骨後大家精神都來了，讀書不再孤單。","Un peu de marche redonne de l'énergie à tout le groupe.","stamina+1,mood+2","friend+2","sport"],["每週準時出席堅持陪大家一起撐到大考","Venir fidèlement chaque semaine jusqu'à l'examen","有伴一起努力，枯燥的重考日子也變得溫暖。","Avec des compagnons de route, la préparation paraît plus légère.","grit+1,mood+2","friend+2","stubborn"]],{"scene":"job-cram-a","tag":"study","job":"cram"}],
  ["u-crm3","university","schoolB",["模擬考失常信心受挫","Examen blanc raté en prépa"],["補習班模擬考題型大改，{name}寫到一半卡住，發考卷時成績比預期低了一大截。","L'examen blanc change de format : {name} bloque en route et reçoit une note bien plus basse que prévu."],[["深呼吸把整份考卷徹底訂正搞懂","Respirer un coup et corriger toute la copie à fond","弄懂出題邏輯後，慶幸是在模考先踩到雷。","Mieux vaut repérer cette faiblesse maintenant qu'au vrai examen.","intel+1,mood-1","","curious"],["找補習班好友散步聊聊互相安慰","Marcher et en parler avec un ami de prépa","聽見大家也都考得不好，心裡瞬間輕鬆不少。","En voyant que tout le monde a peiné, la pression retombe.","charm+1,mood-1","friend+2","social"],["決定今晚好好睡一覺明天重整旗鼓","Bien dormir ce soir pour repartir frais demain","不讓一次挫折打垮，隔天精神飽滿重新出發。","Une bonne nuit efface le découragement du jour.","health+1,mood-1","","calm"]],{"scene":"job-cram-b","tag":["fail","comfort"],"job":"cram"}],
- ["u-crm4","university","schoolB",["補習連聽十小時眼痠頭昏","Dix heures de cours intensifs"],["考前衝刺班從早排到晚，{name}抄筆記抄到手腕發痠、眼睛也模糊了。","Les cours intensifs s'enchaînent du matin au soir ; {name} a le poignet raide et les yeux brouillés."],[["下課立刻做伸展並閉眼休息二十分鐘","S'étirer et reposer les yeux vingt minutes après le cours","好好休息一下，頭痛果然慢慢退去。","Cette vraie pause chasse peu à peu le mal de tête.","health+1,mood-1","","calm"],["出教室快走兩圈吹風活動筋骨","Sortir marcher vite pour se dégourdir les jambes","血液循環變好後，整個人重新清醒過來。","Quelques minutes de marche lui redonnent toute sa vivacité.","stamina+1,mood-1","","sport"],["照計畫把今天重點濃縮成一頁複習表","Résumer l'essentiel du jour sur une seule fiche","明天只要看這一頁，省時又有條理。","Une fiche claire lui fera gagner un temps précieux demain.","grit+1,mood-1","","stubborn"]],{"scene":"job-cram-b","tag":["tired","comfort"],"job":"cram"}],
+ ["u-crm4","university","schoolB",["補習連聽十小時眼痠頭昏","Dix heures de cours intensifs"],["考前衝刺班從早排到晚，{name}抄筆記抄到手腕發痠、眼睛也模糊了。","Les cours intensifs s'enchaînent du matin au soir ; {name} a le poignet raide et les yeux brouillés."],[["下課立刻做伸展並閉眼休息二十分鐘","S'étirer et reposer les yeux vingt minutes après le cours","好好休息一下，頭痛果然慢慢退去。","Cette vraie pause chasse peu à peu le mal de tête.","health+1,mood-1","","calm"],["出教室快走兩圈吹風活動筋骨","Sortir marcher vite pour se dégourdir les jambes","血液循環變好後，整個人重新清醒過來。","Quelques minutes de marche lui redonnent toute sa vivacité.","stamina+1,mood-1","","sport"],["照計畫把今天重點濃縮成一頁複習表","Résumer l'essentiel du jour sur une seule fiche","明天只要看這一頁，省時又有條理。","Une fiche claire lui fera gagner un temps précieux demain.","intel+1,grit+2,mood-1","","stubborn"]],{"scene":"job-cram-b","tag":["tired","comfort"],"job":"cram"}],
+ ["u-crm5","university","hobbyY",["咖啡館安靜自習衝刺","Révision tranquille au café"],["補習班休課半天，{name}帶上重點筆記找了一間安靜咖啡館專心自習。","Demi-journée sans cours de prépa : {name} emporte ses fiches dans un café calme pour réviser."],[["一口氣把弱科錯題本整理完","Mettre au propre tout son cahier d'erreurs","把容易錯的觀念一條條釐清，解題速度快了許多。","Les notions floues deviennent enfin limpides.","intel+2,mood+1,money-12","","curious"],["設定番茄鐘專心練完兩份模擬題","Faire deux sujets blancs au minuteur","照節奏完成兩份題目，對正式考試更有把握。","Deux sujets terminés dans les temps : la confiance monte.","intel+1,grit+2,mood+1,money-12","","stubborn"],["點杯熱飲放空二十分鐘再繼續讀","Prendre une boisson chaude et souffler vingt minutes","稍微喘口氣後，整個人重新找回專注力。","Cette vraie pause lui redonne tout son élan.","health+2,mood+2,money-12","","calm"]],{"scene":"cafe","tag":"study","job":"cram"}],
+ ["u-crm6","university","hobbyY",["公園慢跑紓壓充電","Footing au parc pour souffler"],["連續刷題好幾天，{name}決定趁傍晚去公園慢跑流點汗，替腦袋充充電。","Après des jours d'exercices, {name} va courir au parc en fin d'après-midi pour s'aérer."],[["穩穩慢跑三十分鐘把壓力甩掉","Courir trente minutes d'un bon rythme","流了一身汗，緊繃了好幾天的肩膀終於徹底放鬆。","La sueur emporte la tension accumulée depuis des jours.","stamina+1,health+2,mood+2","","sport"],["邊散步邊默背單字與公式","Marcher tranquillement en récitant ses formules","活動身體又順便複習，記憶比坐著硬背更牢。","Bouger tout en révisant fixe bien mieux les notions.","intel+1,stamina+1,mood+1","","calm"],["坐在長椅吹風深呼吸調整步調","S'asseoir sur un banc et respirer profondément","看著夕陽慢慢深呼吸，心裡安定了下來。","Face au soleil couchant, son esprit s'apaise.","health+2,mood+2","","gentle"]],{"scene":"park","tag":"comfort","job":"cram"}],
+ ["u-crm7","university","hobbyB",["自習室讀到眼睛發酸","Fatigue visuelle en salle d'étude"],["週末在自習室坐了一整天，{name}覺得眼睛又乾又酸，字都快糊在一起。","Après toute une journée en salle d'étude, {name} a les yeux secs et les lignes se brouillent."],[["先收書出去散步二十分鐘保護眼睛","Sortir marcher vingt minutes pour reposer ses yeux","走完一圈回來眼睛舒服多了，晚上也比較好睡。","Une marche de vingt minutes soulage vite sa fatigue.","health+2,mood-1","","calm"],["閉眼休息五分鐘再咬牙做完最後十題","Fermer les yeux cinq minutes puis finir dix exercices","雖然有點累，但完成預定進度讓他心裡踏實。","Fatigué mais satisfait d'avoir tenu son objectif.","grit+2,mood-2","","stubborn"],["揉著眼睛硬撐結果越看越亂","Se frotter les yeux et forcer malgré la fatigue","效率變得很差，還頭痛了一整個晚上。","L'efficacité chute et il termine avec un mal de tête.","health-2,mood-2","","shy"]],{"scene":"library","tag":"tired","job":"cram"}],
+ ["u-crm8","university","hobbyB",["重考前夕失眠焦慮","Insomnie avant le rattrapage"],["想到再過不久就要再次應考，{name}躺在床上翻來覆去怎麼都睡不著。","À l'approche du nouvel examen, {name} se retourne dans son lit sans trouver le sommeil."],[["起床喝杯溫牛奶做伸展慢慢入睡","Boire du lait chaud et s'étirer pour dormir","身體放鬆後終於睡著了，隔天精神還算穩定。","Le corps détendu, il finit par s'endormir paisiblement.","health+2,mood-1","","calm"],["把明天複習計畫寫下來讓腦袋清空","Noter son plan de révision pour vider son esprit","把焦慮變成具體清單後，心裡踏實了不少。","Mettre ses idées sur papier apaise aussitôt l'anxiété.","intel+1,grit+1,mood-1","","curious"],["躺著滑手機看到凌晨更焦慮","Faire défiler son téléphone jusqu'à l'aube","越看越緊張，隔天上補習班差點睡著。","Encore plus stressé, il lutte contre le sommeil le lendemain.","health-3,mood-2","","shy"]],{"scene":"job-cram-b","tag":["tired","scared"],"job":"cram"}],
  ["y-crm1","young","workY",["下班衝補習搞懂大魔王考題","Comprendre enfin un sujet ardu en cours du soir"],["邊工作邊準備考試的{name}，今晚在補習班終於把卡了一個月的大題徹底搞懂！","En cours du soir, {name} maîtrise enfin le chapitre qui le bloquait depuis un mois !"],[["趁記憶猶新立刻多練三題強化理解","Enchaîner trois exercices pour ancrer la méthode","每一題都順順解出來，感覺離上榜又近了一大步。","Chaque exercice passe sans accroc : le but se rapproche.","intel+1","","curious"],["把解法分享給旁邊苦惱的補習同學","Partager l'astuce avec un camarade bloqué","對方恍然大悟直說謝謝，兩個人約好一起加油。","Son voisin comprend aussitôt et le remercie chaleureusement.","moral+1,mood+2","friend+2","gentle"],["連續三個月下班準時報到毫不缺課","Assister fidèlement aux cours du soir depuis trois mois","回頭看自己的堅持，真心替自己感到驕傲。","En mesurant sa constance, il ressent une vraie fierté.","grit+1,mood+2","","stubborn"]],{"scene":"job-cram-a","tag":"study","job":"cram"}],
  ["y-crm2","young","workY",["補習名師點名稱讚思路","Félicité par le professeur en cours du soir"],["補習班老師在黑板上展示{name}的作答，稱讚他的解題架構比標準答案還俐落。","Le professeur affiche la copie de {name} au tableau et salue la clarté de sa méthode."],[["大方上台講解自己的解題邏輯","Expliquer clairement sa démarche devant la salle","講完後全場鼓掌，連原本害羞的自己都更有自信。","La salle applaudit et sa confiance en lui grandit.","charm+1","friend+2","perform"],["課後請教老師還有哪裡能再精進","Demander au professeur comment aller encore plus loin","又學到兩個關鍵技巧，筆記越積越厚實。","Il repart avec deux astuces précieuses de plus.","intel+1,mood+2","","curious"],["把誇獎收進心裡繼續每天固定刷題","Garder cet élan et continuer à s'entraîner chaque jour","不驕傲也不鬆懈，穩穩往目標邁進。","Sans relâcher l'effort, il avance droit vers son objectif.","grit+1,mood+2","","stubborn"]],{"scene":"job-cram-a","tag":"success","job":"cram"}],
  ["y-crm3","young","workB",["補習到深夜錯過末班公車","Dernier bus manqué après le cours du soir"],["留在教室多問了幾題，走出補習班時才發現末班公車剛開走，夜風冷颼颼的。","À force de poser des questions après le cours, {name} rate le dernier bus dans le vent froid."],[["索性快走回家當作晚間運動暖身","Rentrer d'un bon pas pour se réchauffer","走到家反而渾身暖呼呼的，順便把剛學的公式背熟。","La marche rapide le réchauffe tout en révisant ses formules.","stamina+1,mood-1","","sport"],["搭計程車回家早點睡覺明天才有體力","Prendre un taxi pour bien dormir et récupérer","雖然花了一筆車錢，但換來充足睡眠很值得。","Le trajet coûte un peu, mais le repos est précieux.","health+1,mood-1,money-40","","calm"],["跟同路同學合搭順便聊天互相打氣","Partager un trajet avec un camarade et discuter","一路吐苦水兼打氣，覺得重考路上有伴真好。","Partager ce retour rend la soirée bien moins pénible.","charm+1,mood-1,money-20","friend+2","social"]],{"scene":"job-cram-b","tag":["wait","tired"],"job":"cram"}],
@@ -4256,6 +4261,7 @@ function renderBoard(){
  setStageChar($("boardStage"),$("boardChar"),charAgeSrc(S.charId,G.stage,G.round),S.emotion||"calm");
  $("boardChar").alt=playerName(S);
  $("hudAttrsTitle").innerHTML=escapeHtml(playerName(S))
+   +(playerStatusTag(S,G.stage)?"<span class='statusBadge'>"+escapeHtml(playerStatusTag(S,G.stage))+"</span>":"")
    +((S.sickTurns||0)>0?"<span class='sickBadge'>"+escapeHtml(t().sick)+"</span>":"");
  renderAttrs($("attrBox"),true); /* HUD 面板窄，中法都用短標籤，完整名在結算 */
  $("zoomInBtn").title=t().zoomIn;$("zoomInBtn").setAttribute("aria-label",t().zoomIn);
@@ -4290,11 +4296,28 @@ function eventEligible(ev,p,stage,round,romMode){
  const txt=(ev[3][0]||"")+" "+(ev[4][0]||"");
  const fullTxt=txt+" "+(Array.isArray(ev[5])?ev[5].map(c=>(c[0]||"")+" "+(c[2]||"")).join(" "):"");
  const age=currentAge(stage,round);
- /* Employment & cram gating */
+ const totalR=Math.max(1,stageRounds(stage));
+ const frac=round/totalR;
+ /* Stage timeline gating: graduation/exam-result events only in final 15% (>=85%),
+    first-day/orientation events only in first 42%, thesis/internship/choice in second half */
+ const isLateGradEv=/畢業照|畢業典禮|畢業旅行|畢業後|錄取通知|慶祝錄取|第一志願|等錄取|退休前最後/.test(txt)
+   ||["h-sy5","h-sy26","h-hb4","h-ly5","h-lb3","h-lb4","h-lb6","u-sy14","a-wy6"].includes(ev[0]);
+ if(isLateGradEv&&frac<0.85)return false;
+ const isEarlyStageEv=/開學第一天|中學第一天|大學第一堂課|社團招新|生活適應/.test(txt);
+ if(isEarlyStageEv&&frac>0.42)return false;
+ const isMidLateEv=/論文|實習|志願填錯/.test(txt);
+ if(isMidLateEv&&frac<0.45)return false;
+ /* Employment, cram & vocational gating */
  const isUnempEv=(meta.job==="unemployed")||/待業|投履歷|求職|面試成功/.test(txt);
  const isCramEv=(meta.job==="cram")||/補習班|重考/.test(txt);
  if(isCramEv){if(p.job!=="cram")return false;}
- else if(p.job==="cram"&&(ev[2]==="schoolY"||ev[2]==="schoolB")&&stage==="university"){return false;}
+ else if(p.job==="cram"&&stage==="university"){
+   if(ev[2]==="schoolY"||ev[2]==="schoolB"||ev[2]==="hobbyY"||ev[2]==="hobbyB")return false;
+   if(/大學|教授|論文|交換學生|獎學金|校園祭|學士服|宿舍|社團|攀岩社|合唱團/.test(txt))return false;
+ }
+ if(p.vocational&&stage==="university"){
+   if(/大學|教授|論文|交換學生|獎學金|校園祭|學士服/.test(txt))return false;
+ }
  if(isUnempEv){if(p.employed)return false;}
  else if(meta.job&&JOBS.includes(meta.job)){if(!p.employed||p.jobId!==meta.job)return false;}
  else if(!isCramEv&&(ev[2]==="workY"||ev[2]==="workB")&&["young","family","middleage"].includes(stage)){
@@ -4553,7 +4576,7 @@ function renderEvent(){
  });
  $("plateName").textContent=playerName(S);
  const stIdx=STAGE_ORDER.indexOf(G.stage);
- const stageLabel=(stIdx>=0&&t().stages[stIdx])?t().stages[stIdx][0]:t().ageNames[cfg.age];
+ const stageLabel=playerStatusTag(S,G.stage)||((stIdx>=0&&t().stages[stIdx])?t().stages[stIdx][0]:t().ageNames[cfg.age]);
  $("plateSub").textContent=stageLabel+" · "+ageText(G.stage,G.round);
  const et=$("eventType");et.textContent=tileLabel(type);
  et.className=(type==="cloudy"||type.endsWith("B"))?"blue":"";et.id="eventType";
@@ -4776,6 +4799,19 @@ function choose(i){
                  fr:"<span class='down'>"+T.fr.sickStart+"</span>"});
    }
  }
+ if(S.job==="cram"&&G.stage==="university"){
+   S.cramRounds=(S.cramRounds||0)+1;
+   const isCramStudy=(ev[6]&&ev[6].job==="cram")||/補習班|重考/.test((ev[3][0]||"")+(ev[4][0]||""));
+   if(isCramStudy){
+     const bonus=(ev[2].endsWith("Y"))?4:2;
+     S.cramBonus=Math.min(36,(S.cramBonus||0)+bonus);
+     lines.push({zh:"<span class='up'>重考合格率 +"+bonus+"%（累計 +"+S.cramBonus+"%）</span>",
+                 fr:"<span class='up'>Bonus examen +"+bonus+" % (total +"+S.cramBonus+" %)</span>"});
+   }
+ }
+ if(S.job==="unemployed"&&["young","family","middleage"].includes(G.stage)){
+   S.unempRounds=(S.unempRounds||0)+1;
+ }
  if(ev[0]==="y-wy25"&&!S.employed){
    const bestJob=JOBS.slice().sort((a,b)=>passRate(S,JOB_WEIGHTS[b],5)-passRate(S,JOB_WEIGHTS[a],5))[0];
    S.job=bestJob;syncPlayerDerived(S);
@@ -4860,6 +4896,24 @@ function afterEvent(){
    startGate("proposal",()=>afterEvent(),[pIdx]);
    return;
  }
+ const pDone=G.turn;
+ const span=cramSpan();
+ if(S.job==="cram"&&G.stage==="university"&&(S.cramRounds||0)>=span){
+   S.cramRounds=0;save();
+   startGate("uniRetry",()=>{
+     const pl=G.players[pDone];
+     if(pl&&pl.forceJobGate){
+       pl.forceJobGate=false;save();
+       startGate("job",()=>afterEvent(),[pDone]);
+     }else afterEvent();
+   },[pDone]);
+   return;
+ }
+ if(S.job==="unemployed"&&["young","family","middleage"].includes(G.stage)&&(S.unempRounds||0)>=span){
+   S.unempRounds=0;save();
+   startGate("jobRetry",()=>afterEvent(),[pDone]);
+   return;
+ }
  const cfg=stageCfg(G.stage);
  if(G.turn<G.players.length-1){
    G.turn++;S=G.players[G.turn];
@@ -4875,18 +4929,6 @@ function afterEvent(){
    if(G.stage==="elementary"&&gradeOf(G.round+1)>gradeOf(G.round))giveAllowance();
    G.round++;G.turn=0;S=G.players[0];
    save();
-   if(G.stage==="university"&&G.round===Math.floor(stageRounds()/2)&&!G.uniRetryDone
-      &&G.players.some(p=>p.job==="cram")){
-     G.uniRetryDone=true;
-     startGate("uniRetry",()=>{renderBoard();show("board");});
-     return;
-   }
-   if(G.stage==="young"&&G.round===Math.floor(stageRounds()/2)&&!G.jobRetryDone
-      &&G.players.some(p=>!p.employed)){
-     G.jobRetryDone=true;
-     startGate("jobRetry",()=>{renderBoard();show("board");});
-     return;
-   }
    renderBoard();show("board");
  }
 }
@@ -5403,7 +5445,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.27 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.28 · 1–4 人一起玩 · 事件池 1188 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5441,7 +5483,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.27 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.28 · 1 à 4 joueurs · 1188 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
@@ -5485,7 +5527,7 @@ const MAJOR_WEIGHTS={medicine:{intel:.5,stamina:.1,charm:.1,moral:.2,grit:.1},
  humanities:{intel:.35,stamina:.05,charm:.3,moral:.15,grit:.15},
  arts:{intel:.15,stamina:.1,charm:.4,moral:.1,grit:.25},
  business:{intel:.3,stamina:.05,charm:.4,moral:.1,grit:.15}};
-const MAJOR_DIFF={medicine:-5,science:0,humanities:8,arts:10,business:5};
+const MAJOR_DIFF={medicine:-14,science:-6,business:3,humanities:6,arts:8};
 const JOB_WEIGHTS={doctor:{intel:.5,stamina:.1,charm:.1,moral:.2,grit:.1},
  nurse:{intel:.25,stamina:.25,charm:.2,moral:.2,grit:.1},
  police:{intel:.15,stamina:.35,charm:.1,moral:.3,grit:.1},
@@ -5564,6 +5606,17 @@ function jobNameOf(p){
  if(p.job==="cram")return t().cramLabel;
  return t().jobNames[p.job]||p.job;
 }
+function playerStatusTag(p,stage){
+ if(!p)return null;
+ if(p.job==="cram")return t().cramLabel;
+ if(p.job==="unemployed")return t().unemployed;
+ if(stage==="university"&&p.vocational)return t().vocational;
+ return null;
+}
+function cramSpan(){
+ const len=(G&&G.length)||360;
+ return Math.max(4,Math.round(10*len/360));
+}
 function applyEconomy(){
  if(G.econStage===G.stage)return;
  G.econStage=G.stage;
@@ -5597,9 +5650,10 @@ function enterStage(key){
 }
 /* ===== gate: exam / job roulette, one player at a time ===== */
 let gateState=null,gateSpinTimer=null;
-function passRate(p,weights,diff){
- let v=0;ATTR_KEYS.forEach(k=>{v+=(p.attrs[k]||0)*(weights[k]||0);});
- v+=diff||0;v+=passRateModifier(p);
+function passRate(p,weights,diff,extra){
+ let w=0;ATTR_KEYS.forEach(k=>{w+=(p.attrs[k]||0)*(weights[k]||0);});
+ const curved=100*Math.pow(Math.max(0,w)/100,0.60);
+ const v=curved+(diff||0)+passRateModifier(p)+(extra||0);
  return Math.max(0,Math.min(100,Math.round(v)));
 }
 function startGate(kind,after,customQueue){
@@ -5643,9 +5697,11 @@ function cpuGate(){
 function gateOptions(){
  const p=gatePlayer(),kind=gateState.kind;
  if(kind==="proposal")return [{id:"accept",label:t().proposalAccept,desc:"",rate:100},{id:"decline",label:t().proposalDecline,desc:"",rate:100}];
- if(kind==="university"||kind==="uniRetry")
+ if(kind==="university"||kind==="uniRetry"){
+   const cramExtra=kind==="uniRetry"?((p.cramBonus||0)+((p.cramFails||1)*6)):0;
    return Object.keys(MAJOR_WEIGHTS).map(m=>({id:m,label:t().majors[m],desc:t().majorDesc[m],
-     rate:passRate(p,MAJOR_WEIGHTS[m],MAJOR_DIFF[m])}));
+     rate:passRate(p,MAJOR_WEIGHTS[m],MAJOR_DIFF[m],cramExtra)}));
+ }
  const jobList=kind==="career"?JOBS.filter(j=>j!==p.job):JOBS;
  const jobs=jobList.map(j=>({id:j,label:t().jobNames[j],desc:t().jobDesc[j],
    rate:passRate(p,JOB_WEIGHTS[j],5+(p.vocational?8:0))}));
@@ -5790,12 +5846,12 @@ function gateFinishSpin(ok){
    }else{
      p.cramFails=(p.cramFails||1)+1;
      if(p.cramFails>=3){
-       p.job=null;p.major=null;p.vocational=false;syncPlayerDerived(p);
+       p.job=null;p.major=null;p.vocational=false;p.forceJobGate=true;syncPlayerDerived(p);
        addMilestone(p,"university",ag,"uniFail",ag+" 歲三次大學考試未通過，直接進入求職階段",
          "À "+ag+" ans, après trois échecs à l'examen, entrée directe dans la recherche d'emploi");
        gateState.result={ok:false,cramOut:true};
      }else{
-       p.job="cram";syncPlayerDerived(p);
+       p.job="cram";p.cramRounds=0;syncPlayerDerived(p);
        gateState.result={ok:false,cramAgain:true};
      }
    }
@@ -5827,7 +5883,7 @@ function gateFailChoice(which){
  playSfx("confirm");
  const p=gatePlayer();
  if(which==="cram"&&!p.cramUsed){
-   p.cramUsed=true;p.cramFails=1;p.job="cram";p.major=null;p.vocational=false;syncPlayerDerived(p);
+   p.cramUsed=true;p.cramFails=1;p.cramRounds=0;p.cramBonus=0;p.job="cram";p.major=null;p.vocational=false;syncPlayerDerived(p);
    addMilestone(p,"university",18,"cram","18 歲進入補習班重考，準備捲土重來",
      "À 18 ans, entrée en prépa pour repasser l'examen");
    gateState.result={ok:false,cram:true};gateState.phase="result";
