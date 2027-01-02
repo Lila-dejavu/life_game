@@ -1100,9 +1100,9 @@ function charAgeSrc(id,stageKey,round){return charSrc(id,"age",ageKeyFor(stageKe
 function isCrawling(stageKey,round){return ageKeyFor(stageKey,round)==="baby-crawl";}
 
 const T={
-zh:{title:"人生棋盤 v0.10.25",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
+zh:{title:"人生棋盤 v0.10.26",langBtn:"FR",soundOn:"聲音開",soundOff:"靜音",soundOnAria:"關閉聲音",soundOffAria:"開啟聲音",cpuNormal:"電腦：正常",cpuFast:"電腦：快轉",cpuFastAria:"切換電腦回合快轉",loading:"載入中…",growTitle:"長大了一些！",growText:"4 歲了，從站立寶寶長成學齡前的小朋友了。",growTextElem:"9 歲了，抽高了一些，變成小學高年級的樣子了。",growOk:"好耶，繼續玩",pickStage:"從哪個階段開始？",groupAlt:"十六位角色在法國小鎮廣場拿著氣球跳躍歡笑的大集結插圖",
  stages:[["嬰兒","0–2 歲"],["學齡前","3–5 歲"],["小學","6–11 歲"],["中學","12–14 歲"],["高中","15–17 歲"],["大學","18 歲起"],["青年","工作與戀愛"],["成家","結婚育兒"],["中年","事業與家庭"],["退休","退休生活"],["老年","回顧人生"]],
- playable:"開始",locked:"尚未開放",ver:"v0.10.25 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
+ playable:"開始",locked:"尚未開放",ver:"v0.10.26 · 1–4 人一起玩 · 事件池 1184 · 嬰兒＋學齡前＋小學可玩",
  continueGame:"繼續上次人生",restart:"重新開始",back:"返回",
  playAgainSame:"再用這組設定玩一次",backToSetup:"回到開局設定",
  pickGender:"選男生還是女生？",boyCard:"男生",girlCard:"女生",eightChars:"8 位角色",
@@ -1163,9 +1163,9 @@ zh:{title:"人生棋盤 v0.10.25",langBtn:"FR",soundOn:"聲音開",soundOff:"靜
   language:"喜歡聽故事、學說話",craft:"喜歡動手做東西",brave:"有點勇敢",shy:"慢熱、黏家人",curious:"什麼都想摸摸看",
   gentle:"溫柔，會注意別人的表情",stubborn:"想做的事很堅持",social:"喜歡和人在一起",calm:"安安靜靜的",perform:"喜歡表演給大家看"},
  personalityNone:"還在慢慢長出自己的樣子。"},
-fr:{title:"Le plateau de la vie v0.10.25",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
+fr:{title:"Le plateau de la vie v0.10.26",langBtn:"中文",soundOn:"Son activé",soundOff:"Muet",soundOnAria:"Couper le son",soundOffAria:"Activer le son",cpuNormal:"Ordi : normal",cpuFast:"Ordi : rapide",cpuFastAria:"Activer ou couper l'accélération des tours ordinateur",loading:"Chargement…",growTitle:"Un peu plus grand !",growText:"4 ans ! Le bébé debout est devenu un enfant de maternelle.",growTextElem:"9 ans ! Un peu plus grand, en fin de primaire.",growOk:"Super, on continue",pickStage:"Par quelle étape commencer ?",groupAlt:"Illustration des seize personnages sautant avec des ballons sur la place d'un village français",
  stages:[["Bébé","0–2 ans"],["Maternelle","3–5 ans"],["École primaire","6–11 ans"],["Collège","12–14 ans"],["Lycée","15–17 ans"],["Université","dès 18 ans"],["Jeune adulte","Travail et amour"],["Famille","Mariage et enfants"],["Âge mûr","Carrière et famille"],["Retraite","Vie de retraité"],["Vieillesse","Regard sur la vie"]],
- playable:"Commencer",locked:"À venir",ver:"v0.10.25 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
+ playable:"Commencer",locked:"À venir",ver:"v0.10.26 · 1 à 4 joueurs · 1184 événements · bébé + maternelle + primaire jouables",
  continueGame:"Continuer la vie précédente",restart:"Recommencer",back:"Retour",
  playAgainSame:"Rejouer avec ces réglages",backToSetup:"Retour à l'accueil",
  pickGender:"Garçon ou fille ?",boyCard:"Garçon",girlCard:"Fille",eightChars:"8 personnages",
@@ -2554,6 +2554,7 @@ const SETBACK_TAGS=["hurt","sick","punish","fail","argue","wait","scared","tired
 const ATTR_KEYS=["intel","stamina","charm","moral","grit"];
 const SEED_KEYS=["seedIntel","seedStamina","seedCharm","seedMoral","seedGrit"];
 const SEED_OF={seedIntel:"intel",seedStamina:"stamina",seedCharm:"charm",seedMoral:"moral",seedGrit:"grit"};
+function eventTags(ev){const t=ev[6]&&ev[6].tag;return t?(Array.isArray(t)?t:[t]):[];}
 const RECOVERY_WORDS=Array.from(new Set(["補眠","走一圈","操場","固定去","堅持三個月","健身房","跳繩","比賽","跑步機","晨跑","路跑","自己煮","煮飯","園藝","種菜","澆水","走完一圈","走回去","活動身體","陪他一起練","陪同班怕水的同學練習","放慢動作","休息","看醫生","醫生","睡","吃藥","喝水","喝湯","喝粥","請假","躺","吃好","吃飽","早睡","養傷","清洗傷口","擦藥","包紮","散步","運動","游泳","跑步","騎車","太極","瑜伽","伸展","健身","爬山","健行","午睡","泡澡","按摩","復健","營養","三餐","規律","曬太陽","深呼吸","放鬆","籃球","打球","踢球","走路","走完全程","慢慢走","提菜","背下山","撿垃圾","冰敷","調整作息","飲食","走去","公園","河邊","海邊","草地","野餐","騎","跑","游","練","玩飛盤","盪鞦韆","爬","散心","散步聊天","快走"]));
 
 const INTEREST_KEYS=["music","art","sport","nature","craft","language"];
@@ -5271,7 +5272,7 @@ window.addEventListener("resize",()=>{
 
 /* ===== v0.10.2 全階段：中學到老年 ===== */
 Object.assign(T.zh,{
- ver:"v0.10.25 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
+ ver:"v0.10.26 · 1–4 人一起玩 · 事件池 1184 · 全部階段可玩（嬰兒到老年 360 回合）",
  moneyAdult:"金錢",lengthSlow:"慢慢玩 360 回合",lengthFast:"快速 180 回合",
  enterNext:s=>"進入"+s,summaryTitleOf:s=>s+"結束了",endingTitle:"老年結算",
  partner:"伴侶",noPartner:"還沒有伴侶",children:n=>"孩子 "+n+" 人",jobLabel:"職業",majorLabel:"科系",
@@ -5309,7 +5310,7 @@ Object.assign(T.zh,{
  summaryIntroOf:(name,age)=>name+" "+age+" 歲了。",
 });
 Object.assign(T.fr,{
- ver:"v0.10.25 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
+ ver:"v0.10.26 · 1 à 4 joueurs · 1184 événements · toutes les étapes jouables (360 tours)",
  moneyAdult:"Argent",lengthSlow:"Lent, 360 tours",lengthFast:"Rapide, 180 tours",
  enterNext:s=>"Entrer : "+s,summaryTitleOf:s=>"Fin : "+s,endingTitle:"Bilan de la vieillesse",
  partner:"Partenaire",noPartner:"Pas encore de partenaire",children:n=>n+" enfant(s)",jobLabel:"Métier",majorLabel:"Filière",
